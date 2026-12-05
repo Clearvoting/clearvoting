@@ -2507,7 +2507,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T03:08:24Z",
       "updateDateIncludingText": "2026-07-13T20:07:40Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -3700,9 +3700,13 @@
         "url": "https://api.congress.gov/v3/bill/119/s/9/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-08-05T11:03:18Z",
-      "updateDateIncludingText": "2026-08-05T11:03:18Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-10-29T20:58:12Z",
+      "updateDateIncludingText": "2026-10-29T20:58:12Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/s/9/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -5049,7 +5053,7 @@
       "type": "SJRES",
       "updateDate": "2025-05-22T14:08:46Z",
       "updateDateIncludingText": "2025-05-29T16:27:14Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5136,7 +5140,7 @@
       "type": "SJRES",
       "updateDate": "2025-07-31T10:56:32Z",
       "updateDateIncludingText": "2025-07-31T10:56:32Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5326,7 +5330,7 @@
           "versionCode": "00"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5497,7 +5501,7 @@
       "type": "SJRES",
       "updateDate": "2025-06-12T10:56:22Z",
       "updateDateIncludingText": "2025-06-12T10:56:22Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5581,7 +5585,7 @@
       "type": "SJRES",
       "updateDate": "2025-06-12T10:56:23Z",
       "updateDateIncludingText": "2025-06-12T10:56:23Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5697,7 +5701,7 @@
           "versionCode": "00"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5780,7 +5784,7 @@
       "type": "SJRES",
       "updateDate": "2026-03-12T15:06:28Z",
       "updateDateIncludingText": "2026-03-12T15:06:28Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -5904,7 +5908,7 @@
       "type": "SJRES",
       "updateDate": "2026-09-08T18:03:40Z",
       "updateDateIncludingText": "2026-09-08T18:09:52Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -6910,7 +6914,7 @@
       "type": "HJRES",
       "updateDate": "2026-07-10T15:38:29Z",
       "updateDateIncludingText": "2026-07-13T19:41:07Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -7357,7 +7361,7 @@
       "type": "HR",
       "updateDate": "2026-07-23T23:06:19Z",
       "updateDateIncludingText": "2026-07-23T23:06:19Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -7599,7 +7603,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T16:43:18Z",
       "updateDateIncludingText": "2026-07-13T19:42:59Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -7719,9 +7723,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1263/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-07-10T16:43:19Z",
-      "updateDateIncludingText": "2026-07-13T19:43:16Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-13T23:33:55Z",
+      "updateDateIncludingText": "2026-11-13T23:33:55Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/1263/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -7879,7 +7887,7 @@
         "count": 2,
         "url": "https://api.congress.gov/v3/bill/119/hr/1286/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8001,7 +8009,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:09:59Z",
       "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8159,7 +8167,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T20:38:21Z",
       "updateDateIncludingText": "2026-07-13T19:44:26Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8284,7 +8292,7 @@
         "count": 1,
         "url": "https://api.congress.gov/v3/bill/119/hr/144/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8441,7 +8449,7 @@
       "type": "HR",
       "updateDate": "2026-09-03T20:07:16Z",
       "updateDateIncludingText": "2026-09-03T20:07:16Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8766,7 +8774,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T20:23:19Z",
       "updateDateIncludingText": "2026-07-13T19:45:15Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -8891,7 +8899,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T20:23:20Z",
       "updateDateIncludingText": "2026-07-13T19:45:28Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -9052,7 +9060,7 @@
       "type": "HR",
       "updateDate": "2026-08-10T11:51:27Z",
       "updateDateIncludingText": "2026-08-10T11:51:27Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -9177,7 +9185,7 @@
       "type": "HR",
       "updateDate": "2026-09-19T23:06:40Z",
       "updateDateIncludingText": "2026-09-19T23:06:40Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -9297,9 +9305,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1534/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-12T20:46:56Z",
+      "updateDateIncludingText": "2026-11-12T20:46:56Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/1534/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -9425,7 +9437,7 @@
       "type": "HR",
       "updateDate": "2026-09-19T23:07:51Z",
       "updateDateIncludingText": "2026-09-19T23:07:51Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -9578,7 +9590,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:08:35Z",
       "updateDateIncludingText": "2026-09-08T18:08:35Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -9925,9 +9937,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1709/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:03:40Z",
-      "updateDateIncludingText": "2026-09-08T18:03:40Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-23T19:14:16Z",
+      "updateDateIncludingText": "2026-11-23T19:14:16Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/1709/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -10384,9 +10400,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1804/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:08:35Z",
-      "updateDateIncludingText": "2026-09-08T18:08:35Z",
-      "fetchedDate": "2026-10-31"
+      "updateDate": "2026-11-20T16:34:44Z",
+      "updateDateIncludingText": "2026-11-20T16:34:44Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/1804/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -11110,7 +11130,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:03:40Z",
       "updateDateIncludingText": "2026-09-08T18:03:40Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -11240,7 +11260,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T19:13:19Z",
       "updateDateIncludingText": "2026-07-13T19:49:38Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -11838,7 +11858,7 @@
       "type": "HR",
       "updateDate": "2026-09-19T23:07:37Z",
       "updateDateIncludingText": "2026-09-19T23:07:37Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -13064,7 +13084,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:09:59Z",
       "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -13629,9 +13649,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/28/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-22T18:06:17Z",
-      "updateDateIncludingText": "2026-09-22T18:06:17Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-10-31T02:42:09Z",
+      "updateDateIncludingText": "2026-10-31T02:42:09Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -14466,7 +14486,7 @@
         "count": 2,
         "url": "https://api.congress.gov/v3/bill/119/hr/3095/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -15434,7 +15454,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:09:59Z",
       "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -15737,9 +15757,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/3633/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-17T17:09:18Z",
-      "updateDateIncludingText": "2026-09-17T17:09:18Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-12-05T17:56:23Z",
+      "updateDateIncludingText": "2026-12-05T17:56:23Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -15861,7 +15881,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T00:28:24Z",
       "updateDateIncludingText": "2026-07-13T20:19:27Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -16930,7 +16950,7 @@
         "count": 1,
         "url": "https://api.congress.gov/v3/bill/119/hr/495/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -17378,7 +17398,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T14:38:25Z",
       "updateDateIncludingText": "2026-07-13T18:57:43Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -18308,7 +18328,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:12:22Z",
       "updateDateIncludingText": "2026-09-08T18:12:22Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -18427,9 +18447,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/788/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-20T16:06:44Z",
+      "updateDateIncludingText": "2026-11-20T16:06:44Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/788/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -18673,9 +18697,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/818/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:08:35Z",
-      "updateDateIncludingText": "2026-09-08T18:08:35Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-20T16:04:56Z",
+      "updateDateIncludingText": "2026-11-20T16:04:56Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/818/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -18794,13 +18822,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/825/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:08:35Z",
-      "updateDateIncludingText": "2026-09-08T18:08:35Z",
+      "updateDate": "2026-11-20T15:57:54Z",
+      "updateDateIncludingText": "2026-11-20T15:57:54Z",
       "relatedBills": {
-        "count": 1,
+        "count": 2,
         "url": "https://api.congress.gov/v3/bill/119/hr/825/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -18919,9 +18947,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/832/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:08:35Z",
-      "updateDateIncludingText": "2026-09-08T18:08:35Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-20T15:33:06Z",
+      "updateDateIncludingText": "2026-11-20T15:33:06Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/832/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -19805,9 +19837,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/901/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-07-11T23:08:21Z",
-      "updateDateIncludingText": "2026-07-19T00:09:09Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-11-10T20:31:34Z",
+      "updateDateIncludingText": "2026-11-10T20:31:34Z",
+      "fetchedDate": "2026-12-05",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/901/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -20060,7 +20096,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T22:08:21Z",
       "updateDateIncludingText": "2026-07-30T16:27:18Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -20363,7 +20399,7 @@
       "updateDate": "2026-09-28T20:22:09Z",
       "updateDateIncludingText": "2026-09-28T20:22:09Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -20471,7 +20507,7 @@
           "versionCode": "07"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -20580,7 +20616,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:24:27Z",
       "updateDateIncludingText": "2026-07-19T00:19:48Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -20887,7 +20923,7 @@
       "updateDate": "2026-07-11T21:24:28Z",
       "updateDateIncludingText": "2026-07-19T00:20:23Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -21285,7 +21321,7 @@
         "count": 2,
         "url": "https://api.congress.gov/v3/bill/119/hres/352/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -22082,7 +22118,7 @@
       "updateDate": "2026-07-11T20:54:31Z",
       "updateDateIncludingText": "2026-07-19T00:22:22Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -22676,7 +22712,7 @@
       "updateDate": "2026-10-15T01:44:06Z",
       "updateDateIncludingText": "2026-10-15T01:44:06Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -22932,7 +22968,7 @@
       "type": "HRES",
       "updateDate": "2026-07-18T00:00:56Z",
       "updateDateIncludingText": "2026-07-18T00:00:56Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -23032,7 +23068,7 @@
       "updateDate": "2026-07-11T20:44:44Z",
       "updateDateIncludingText": "2026-07-19T00:22:57Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -23132,7 +23168,7 @@
       "updateDate": "2026-07-11T20:44:45Z",
       "updateDateIncludingText": "2026-07-19T00:23:04Z",
       "summaries": [],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -23461,7 +23497,7 @@
           "versionCode": "07"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -23865,7 +23901,7 @@
       "type": "SCONRES",
       "updateDate": "2026-06-10T08:07:28Z",
       "updateDateIncludingText": "2026-07-18T22:05:02Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -70691,7 +70727,7 @@
         "count": 1,
         "url": "https://api.congress.gov/v3/bill/119/hconres/61/relatedbills?format=json"
       },
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -70950,7 +70986,7 @@
       "updateDate": "2025-11-05T09:05:43Z",
       "updateDateIncludingText": "2025-11-05T09:05:43Z",
       "summaries": [],
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -71873,7 +71909,7 @@
       "type": "HR",
       "updateDate": "2026-09-07T10:56:18Z",
       "updateDateIncludingText": "2026-09-07T10:56:18Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -72195,7 +72231,7 @@
       "type": "HR",
       "updateDate": "2025-12-06T20:32:10Z",
       "updateDateIncludingText": "2026-07-13T19:41:47Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -72356,7 +72392,7 @@
       "type": "HR",
       "updateDate": "2025-12-06T09:05:26Z",
       "updateDateIncludingText": "2026-07-13T19:41:54Z",
-      "fetchedDate": "2026-10-31"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -72528,7 +72564,7 @@
       "type": "HR",
       "updateDate": "2026-11-13T23:55:48Z",
       "updateDateIncludingText": "2026-11-13T23:55:48Z",
-      "fetchedDate": "2026-11-28"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -79921,7 +79957,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T15:58:18Z",
       "updateDateIncludingText": "2026-07-13T18:49:45Z",
-      "fetchedDate": "2026-11-28"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -85321,7 +85357,7 @@
       "type": "HRES",
       "updateDate": "2025-09-24T16:57:30Z",
       "updateDateIncludingText": "2025-09-24T16:57:30Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -87278,7 +87314,7 @@
       "type": "S",
       "updateDate": "2026-08-20T22:41:40Z",
       "updateDateIncludingText": "2026-08-20T22:41:40Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -208009,7 +208045,7 @@
           "url": "https://www.cbo.gov/publication/62447"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -208877,7 +208913,7 @@
       "type": "S",
       "updateDate": "2026-09-19T23:27:02Z",
       "updateDateIncludingText": "2026-09-19T23:27:02Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -209444,7 +209480,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/sres/690/subjects?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -213555,7 +213591,7 @@
           "versionCode": "00"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -225931,7 +225967,7 @@
     },
     {
       "actions": {
-        "count": 22,
+        "count": 24,
         "url": "https://api.congress.gov/v3/bill/119/hr/2478/actions?format=json"
       },
       "cboCostEstimates": [
@@ -225961,8 +225997,8 @@
       },
       "introducedDate": "2025-03-27",
       "latestAction": {
-        "actionDate": "2026-11-20",
-        "text": "Message on Senate action sent to the House."
+        "actionDate": "2026-12-01",
+        "text": "Presented to President."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
       "number": "2478",
@@ -226104,9 +226140,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/2478/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-24T06:38:42Z",
-      "updateDateIncludingText": "2026-11-24T06:38:42Z",
-      "fetchedDate": "2026-11-28"
+      "updateDate": "2026-12-03T18:02:51Z",
+      "updateDateIncludingText": "2026-12-03T18:02:51Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -233347,7 +233383,7 @@
         "name": "Congress"
       },
       "relatedBills": {
-        "count": 3,
+        "count": 5,
         "url": "https://api.congress.gov/v3/bill/119/hr/7008/relatedbills?format=json"
       },
       "sponsors": [
@@ -233457,9 +233493,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/7008/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-10-01T10:57:12Z",
-      "updateDateIncludingText": "2026-10-01T10:57:12Z",
-      "fetchedDate": "2026-10-24"
+      "updateDate": "2026-12-04T09:06:16Z",
+      "updateDateIncludingText": "2026-12-04T09:06:16Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -234471,7 +234507,7 @@
         "count": 6,
         "url": "https://api.congress.gov/v3/bill/119/s/5271/subjects?format=json"
       },
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -237837,7 +237873,7 @@
     },
     {
       "actions": {
-        "count": 14,
+        "count": 16,
         "url": "https://api.congress.gov/v3/bill/119/hjres/210/actions?format=json"
       },
       "committees": {
@@ -237853,8 +237889,8 @@
       },
       "introducedDate": "2026-08-06",
       "latestAction": {
-        "actionDate": "2026-09-16",
-        "text": "Received in the Senate."
+        "actionDate": "2026-12-03",
+        "text": "Passed Senate without amendment by Yea-Nay Vote. 51 - 46. Record Vote Number: 288. (consideration: CR S5939)"
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210",
       "number": "210",
@@ -237864,7 +237900,7 @@
         "name": "Environmental Protection"
       },
       "relatedBills": {
-        "count": 3,
+        "count": 4,
         "url": "https://api.congress.gov/v3/bill/119/hjres/210/relatedbills?format=json"
       },
       "sponsors": [
@@ -237945,13 +237981,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hjres/210/titles?format=json"
       },
       "type": "HJRES",
-      "updateDate": "2026-10-31T02:42:08Z",
-      "updateDateIncludingText": "2026-10-31T02:42:08Z",
-      "fetchedDate": "2026-11-28"
+      "updateDate": "2026-12-04T15:41:45Z",
+      "updateDateIncludingText": "2026-12-04T15:41:45Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
-        "count": 15,
+        "count": 17,
         "url": "https://api.congress.gov/v3/bill/119/hjres/213/actions?format=json"
       },
       "committees": {
@@ -237967,8 +238003,8 @@
       },
       "introducedDate": "2026-08-10",
       "latestAction": {
-        "actionDate": "2026-09-17",
-        "text": "Received in the Senate."
+        "actionDate": "2026-12-03",
+        "text": "Passed Senate without amendment by Yea-Nay Vote. 50 - 39. Record Vote Number: 291. (consideration: CR S5949)"
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213",
       "number": "213",
@@ -238052,9 +238088,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hjres/213/titles?format=json"
       },
       "type": "HJRES",
-      "updateDate": "2026-10-31T02:42:08Z",
-      "updateDateIncludingText": "2026-10-31T02:42:08Z",
-      "fetchedDate": "2026-11-28"
+      "updateDate": "2026-12-04T15:45:16Z",
+      "updateDateIncludingText": "2026-12-04T15:45:16Z",
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -239225,8 +239261,8 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/9340/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-10-02T15:39:58Z",
-      "updateDateIncludingText": "2026-10-02T15:39:58Z",
+      "updateDate": "2026-10-31T02:37:10Z",
+      "updateDateIncludingText": "2026-11-13T17:27:32Z",
       "amendments": {
         "count": 4,
         "url": "https://api.congress.gov/v3/bill/119/hr/9340/amendments?format=json"
@@ -239237,7 +239273,7 @@
           "url": "https://api.congress.gov/v3/committee-report/119/HRPT/814?format=json"
         }
       ],
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -240142,7 +240178,7 @@
       "type": "S",
       "updateDate": "2026-10-07T11:42:24Z",
       "updateDateIncludingText": "2026-10-07T11:42:24Z",
-      "fetchedDate": "2026-10-24"
+      "fetchedDate": "2026-12-05"
     },
     {
       "actions": {
@@ -243528,7 +243564,7 @@
     },
     {
       "actions": {
-        "count": 35,
+        "count": 50,
         "url": "https://api.congress.gov/v3/bill/119/hr/2347/actions?format=json"
       },
       "amendments": {
@@ -243568,18 +243604,18 @@
       },
       "introducedDate": "2025-03-25",
       "latestAction": {
-        "actionDate": "2026-11-19",
-        "text": "Passed Senate with an amendment by Yea-Nay Vote. 62 - 33. Record Vote Number: 270."
+        "actionDate": "2026-12-03",
+        "text": "Became Public Law No: 119-155."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
       "number": "2347",
       "originChamber": "House",
       "originChamberCode": "H",
       "policyArea": {
-        "name": "Taxation"
+        "name": "Environmental Protection"
       },
       "relatedBills": {
-        "count": 1,
+        "count": 13,
         "url": "https://api.congress.gov/v3/bill/119/hr/2347/relatedbills?format=json"
       },
       "sponsors": [
@@ -243596,7 +243632,7 @@
         }
       ],
       "subjects": {
-        "count": 6,
+        "count": 53,
         "url": "https://api.congress.gov/v3/bill/119/hr/2347/subjects?format=json"
       },
       "summaries": [
@@ -243606,110 +243642,34 @@
           "text": "<p><strong>Survivor Justice Tax Prevention Act</strong></p><p>This bill excludes from gross income certain damages received by an individual due to any sexual act or sexual contact and establishes the applicable burden of proof in court proceedings regarding the characterization of such damages for federal tax purposes.&nbsp;</p><p>Under current law, amounts received as damages (other than punitive damages) from a judgment, award, or settlement of a claim may be excluded from gross income and, thus, are not subject to federal income tax, if attributable to a personal physical injury or physical sickness. The Internal Revenue Service (IRS) generally interprets <em>personal physical injury</em> to require observable bodily harm (e.g., bruising, cuts, swelling, or bleeding).</p><p>Under the bill, amounts received as damages (other than punitive damages) from a judgment, award, or settlement due to any sexual act or sexual conduct, whether or not there are medical records or observable injuries of such act or contact, may be excluded from gross income.</p><p>Further, if a judgment, award, or settlement states that damages are due to any sexual act or sexual conduct, then the IRS has the burden of proving otherwise in court proceedings related to the tax liability associated with such damages.&nbsp;</p><p>Finally, the bill requires the IRS to promote public awareness of the exclusion from gross income of damages related to any sexual act or sexual contact.</p>",
           "updateDate": "2026-04-23T14:31:37Z",
           "versionCode": "07"
+        },
+        {
+          "actionDate": "2026-11-20",
+          "actionDesc": "Passed Senate",
+          "text": "<p><strong>Bipartisan American Affordability and Jobs Act of 2026</strong></p><p>This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts.</p><p>The bill limits the scope of the National Environmental Policy Act, including by&nbsp;</p><ul><li>further limiting the&nbsp;types of federal actions that trigger environmental review, and</li><li>exempting additional types of projects from environmental review.</li></ul><p>The bill also limits permit obligations under&nbsp;the Clean Water Act, including by</p><ul><li>narrowing the scope of review for water quality certifications,</li><li>extending the term for permits issued under the National Pollutant Discharge Elimination System, and</li><li>limiting the time period for review of permits for discharges of dredged or fill materials.</li></ul><p>It also shortens timelines for certain requirements&nbsp;concerning threatened or endangered species to expedite permits.</p><p>Additionally, the bill addresses numerous aspects of energy infrastructure permitting, including by&nbsp;</p><ul><li>expanding the authority of the Federal Energy Regulatory Commission (FERC) to issue construction permits for certain interstate electricity transmission projects;&nbsp;</li><li>directing&nbsp;FERC to establish ratepayer protections related to certain large computational loads (e.g. data centers);&nbsp;</li><li>removing permit requirements for onshore oil and gas drilling on nonfederal land; and</li><li>accelerating renewable energy, geothermal, hydropower, nuclear, or offshore energy projects.</li></ul><p>It also limits the types of projects that trigger review&nbsp;under the National Historic Preservation Act.</p><p>Finally, the bill excludes from an individual's federal income tax certain damages received due to sexual acts or contact, regardless of whether there are medical records or observable injuries.&nbsp;</p>",
+          "updateDate": "2026-11-25T22:17:13Z",
+          "versionCode": "55"
         }
       ],
-      "textVersions": [
-        {
-          "date": "2026-11-19T05:00:00Z",
-          "formats": [
-            {
-              "type": "Formatted Text",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eas.htm"
-            },
-            {
-              "type": "PDF",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eas.pdf"
-            },
-            {
-              "type": "Formatted XML",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eas.xml"
-            }
-          ],
-          "type": "Engrossed Amendment Senate",
-          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 2347 Engrossed Amendment Senate (EAS)] <DOC> In the Senate of the United States, November 19, 2026. Resolved, That the bill from the House of Representatives (H.R. 2347) entitled ``An Act to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact.'', do pass with the following AMENDMENT: Strike all after the enacting clause and insert the following: SECTION 1. SHORT TITLE; TABLE OF CONTENTS. (a) Short Title.--This Act may be cited as the ``Bipartisan American Affordability and Jobs Act of 2026''. (b) Table of Contents.--The table of contents for this Act is as follows: Sec. 1. Short title; table of contents. DIVISION A--COMMITTEE ON ENVIRONMENT AND PUBLIC WORKS TITLE I--NATIONAL ENVIRONMENTAL POLICY ACT OF 1969 Subtitle A--Declaration of Environmental Policy Sec. 1101. Purposes; procedure; savings provision. Sec. 1102. Definitions. Sec. 1103. Implementing procedures. Sec. 1104. Cooperation of agencies; reports; availability of information; recommendations; international and national coordination of efforts. Sec. 1105. Procedure for determination of level of review. Sec. 1106. Timely and unified Federal reviews. Sec. 1107. Programmatic environmental document. Sec. 1108. Use of categorical exclusions by other agencies. Sec. 1109. Applications for authorizations. Sec. 1110. Judicial review. Subtitle B--Council on Environmental Quality Sec. 1121. Council on Environmental Quality. Subtitle C--Federal Permitting Improvement Sec. 1131. Definitions. Sec. 1132. Environmental Review and Permitting Tracker. Sec. 1133. Permitting Improvement Fund. Sec. 1134. Limitation on claims for FAST-41 covered projects. TITLE II--CLEAN WATER ACT Sec. 1201. Water quality criteria. Sec. 1202. Clean Water Act permitting and State certification. Sec. 1203. Permit term for NPDES permits. Sec. 1204. Permits for dredged or fill material. Sec. 1205. Judicial review timeline clarity. TITLE III--ENDANGERED SPECIES ACT OF 1973 Sec. 1301. Definitions. Sec. 1302. Timeline for Section 7 consultations. Sec. 1303. Projects in the operational right-of-way. Sec. 1304. State assumption of consultation responsibilities. Sec. 1305. Judicial review. Sec. 1306. Listing determinations. Sec. 1307. Authorization of appropriations. Sec. 1308. National Fish and Wildlife Foundation Coastal State Fund. Sec. 1309. State wildlife action plans. TITLE IV--PROJECT CERTAINTY Sec. 1401. Maintaining Federal authorizations or permits for projects with non-Federal sponsors. Sec. 1402. Ensuring fairness for specific types of covered projects. Sec. 1403. Avoiding unreasonable delays in permitting. TITLE V--NUCLEAR ENERGY LICENSING Sec. 1501. Updating Hearing Procedures. Sec. 1502. Licensing of uranium enrichment facilities. Sec. 1503. Applicability of deadlines to certain nuclear facilities. Sec. 1504. Compensation authority for career appointees. TITLE VI--OTHER ENVIRONMENTAL MATTERS Sec. 1601. Wildfire emissions prevention. Sec. 1602. Brownfields revitalization. DIVISION B--COMMITTEE ON ENERGY AND NATURAL RESOURCES TITLE I--ELECTRIC TRANSMISSION Sec. 2101. Transmission permitting. Sec. 2102. Reconductoring and other activities in existing rights-of- way. Sec. 2103. Transmission planning. Sec. 2104. Improvements relating to local transmission planning and development. Sec. 2105. Prohibition of right of first refusal. Sec. 2106. Consolidated planning process. Sec. 2107. Ratepayer protection. Sec. 2108. Dispatchable energy systems market access. Sec. 2109. Grid-enhancing advanced transmission technologies. Sec. 2110. Expediting generator interconnection queues. Sec. 2111. Grid data access. Sec. 2112. Power marketing administrations. Sec. 2113. FERC fee assessments. Sec. 2114. Collection of data on computational load entities. Sec. 2115. De novo review of civil penalties under the Natural Gas Act. Sec. 2116. Transmission Organization governance. Sec. 2117. Data Center Community Assistance Program. Sec. 2118. Conforming amendments; savings provision. TITLE II--ENERGY PERMITTING Subtitle A--Accelerating Claims Sec. 2201. Accelerating claims. Subtitle B--Federal Onshore Energy Leasing and Permitting Sec. 2211. Permitting compliance on non-Federal land. Sec. 2212. Modification of Tribal leases and rights-of-way across Indian land. Sec. 2213. Accelerating renewable energy permitting. Sec. 2214. Electric grid projects. Sec. 2215. Hardrock mining mill sites. Subtitle C--Geothermal Leasing and Permitting Sec. 2221. Geothermal observation test projects. Sec. 2222. Geothermal royalties. Sec. 2223. Geothermal leasing reform. Sec. 2224. Geothermal Ombudsman and Permitting Task Force. Sec. 2225. No Federal permit required for geothermal activities on certain land. Sec. 2226. Effect of pending civil actions on processing applications relating to geothermal leasing. Sec. 2227. Cost recovery from geothermal leasing, permitting, and inspections. Sec. 2228. Publication of Gold Book for geothermal operations on Federal land. Sec. 2229. NEPA review. Subtitle D--Hydropower Sec. 2231. Identifying and removing market barriers to hydropower. Sec. 2232. Certain conditions on issuance of licenses. Sec. 2233. Hydropower maintenance and temporary adjustments. Sec. 2234. Micro hydrokinetic energy projects. Subtitle E--Hiring and Retention Sec. 2241. Federal Energy Regulatory Commission staffing. Sec. 2242. Federal Energy Regulatory Commission personnel safety. Subtitle F--Offshore Energy Sec. 2251. Offshore energy. Sec. 2252. Offshore energy transmission. Subtitle G--Department of Energy Nuclear Transparency Act Sec. 2261. Public announcement requirements for Department of Energy actions relating to certain nuclear facilities. TITLE III--HISTORIC PRESERVATION Sec. 2301. Historic preservation. Sec. 2302. Funding for the Historic Preservation Fund; grants for Tribal Historic Preservation "
-        },
-        {
-          "date": "2026-07-14T04:00:00Z",
-          "formats": [
-            {
-              "type": "Formatted Text",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347pcs.htm"
-            },
-            {
-              "type": "PDF",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347pcs.pdf"
-            },
-            {
-              "type": "Formatted XML",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347pcs.xml"
-            }
-          ],
-          "type": "Placed on Calendar Senate"
-        },
-        {
-          "date": "2026-04-27T04:00:00Z",
-          "formats": [
-            {
-              "type": "Formatted Text",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eh.htm"
-            },
-            {
-              "type": "PDF",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eh.pdf"
-            },
-            {
-              "type": "Formatted XML",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347eh.xml"
-            }
-          ],
-          "type": "Engrossed in House"
-        },
-        {
-          "date": "2026-04-09T04:00:00Z",
-          "formats": [
-            {
-              "type": "Formatted Text",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347rh.htm"
-            },
-            {
-              "type": "PDF",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347rh.pdf"
-            },
-            {
-              "type": "Formatted XML",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347rh.xml"
-            }
-          ],
-          "type": "Reported in House"
-        },
-        {
-          "date": "2025-03-25T04:00:00Z",
-          "formats": [
-            {
-              "type": "Formatted Text",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347ih.htm"
-            },
-            {
-              "type": "PDF",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347ih.pdf"
-            },
-            {
-              "type": "Formatted XML",
-              "url": "https://www.congress.gov/119/bills/hr2347/BILLS-119hr2347ih.xml"
-            }
-          ],
-          "type": "Introduced in House"
-        }
-      ],
+      "textVersions": {
+        "count": 7,
+        "url": "https://api.congress.gov/v3/bill/119/hr/2347/text?format=json"
+      },
       "title": "Bipartisan American Affordability and Jobs Act of 2026",
       "titles": {
-        "count": 8,
+        "count": 10,
         "url": "https://api.congress.gov/v3/bill/119/hr/2347/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-21T12:08:39Z",
-      "updateDateIncludingText": "2026-11-21T16:03:49Z",
-      "fetchedDate": "2026-11-21"
+      "updateDate": "2026-12-04T19:49:12Z",
+      "updateDateIncludingText": "2026-12-04T19:49:12Z",
+      "fetchedDate": "2026-12-05",
+      "laws": [
+        {
+          "number": "119-155",
+          "type": "Public Law"
+        }
+      ]
     },
     {
       "actions": {
@@ -244836,6 +244796,1452 @@
       "updateDate": "2026-11-20T21:43:01Z",
       "updateDateIncludingText": "2026-11-20T21:43:01Z",
       "fetchedDate": "2026-11-21"
+    },
+    {
+      "actions": {
+        "count": 40,
+        "url": "https://api.congress.gov/v3/bill/119/hr/185/actions?format=json"
+      },
+      "committees": {
+        "count": 21,
+        "url": "https://api.congress.gov/v3/bill/119/hr/185/committees?format=json"
+      },
+      "congress": 119,
+      "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 1 (Friday, January 3, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. McGOVERN:\nH.R. 185.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8\nThe single subject of this legislation is:\n[Page H42]\n</pre>",
+      "introducedDate": "2025-01-03",
+      "latestAction": {
+        "actionDate": "2026-12-04",
+        "text": "Presented to President."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+      "number": "185",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Law"
+      },
+      "relatedBills": {
+        "count": 5,
+        "url": "https://api.congress.gov/v3/bill/119/hr/185/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "M000312",
+          "district": 2,
+          "firstName": "James",
+          "fullName": "Rep. McGovern, James P. [D-MA-2]",
+          "isByRequest": "N",
+          "lastName": "McGovern",
+          "middleName": "P.",
+          "party": "D",
+          "state": "MA",
+          "url": "https://api.congress.gov/v3/member/M000312?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 54,
+        "url": "https://api.congress.gov/v3/bill/119/hr/185/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2025-01-03",
+          "actionDesc": "Introduced in House",
+          "text": "<p><em>Two analyses are included below. The first, updated analysis below is based on <a href=\"https://docs.house.gov/billsthisweek/20261130/H185_SUS_xml%20(1).pdf\">draft bill text</a> that was made available by the House of Representatives and differs from the bill text as introduced. The second analysis is based on the bill text as originally introduced.</em></p><p><strong>Epstein Files Transparency Act II</strong></p><p>This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements.</p><p>EFTA, enacted in 2025, requires the Department of Justice (DOJ) to make publicly available all unclassified records in its possession related to Jeffrey Epstein, subject to limited exceptions. Among the exceptions, the law permits withholding or redacting identifying information about victims and materials that could jeopardize an active federal investigation.</p><p>This bill expressly prohibits DOJ from withholding, delaying, or redacting a file based on common law legal privileges, including attorney-client privilege and work-product privilege. The bill also requires each redaction (currently, all redactions) to have a written justification.</p><p>To enforce EFTA's disclosure requirements, the bill allows victims, state prosecutors or authorized officials, and Members of Congress to sue DOJ in federal court for failing to comply.</p><p>Under the bill, victims may access full, unredacted records related to them or the harm they suffered, including handwritten notes of Federal Bureau of Investigation (FBI) officials during witness interviews; state prosecutors or authorized officials may review full, unredacted records (including classified records) and use them in investigations and judicial proceedings; and Members of Congress may access full, unredacted versions of Epstein-related records that are made publicly available under EFTA.</p><p>Finally, the bill subjects officials or employees of the DOJ, FBI, or U.S. attorneys' offices to federal criminal penalties for concealing, removing, destroying, mutilating, falsifying, withholding, misrepresenting, or making false statements or certifications concerning Epstein-related records.</p><p><em>The analysis below is based on the bill text as originally introduced. Draft bill text would make this bill a vehicle for the Epstein Files Transparency Act II.&nbsp;</em></p><p><strong>Responsible Legislating Act</strong></p><p>This bill establishes or modifies various federal programs and requirements, including those related to retirement accounts, penalties for certain sex offenses, foreign investment and ownership, and appropriations.</p><p>The bill makes changes to retirement account contributions and distributions, including increasing the maximum amount that may be contributed to a Roth Individual Retirement Account&nbsp;(IRA) to include certain contributions to a Savings Incentive Match Plan for Employees (SIMPLE IRA) or Simplified&nbsp;Employee Pension (SEP) plan, subject to limitations.&nbsp;</p><p>The bill establishes an enhanced penalty\u2014an additional prison term of up to five years\u2014for certain interstate human trafficking offenses or coercion of sexual activity that occurs in a school zone or related area.</p><p>The Department of Commerce must report on efforts to increase foreign direct investment in semiconductor-related manufacturing and production. The Federal Maritime Commission must evaluate the effect of foreign ownership of marine terminals at the 15 largest U.S. container ports on U.S. economic security.</p><p>The bill provides additional appropriations for the Departments of Health and Human Services, Agriculture, State, Defense, Homeland Security, and Energy.</p><p>The bill extends mandatory livestock market reporting requirements through&nbsp;FY2025.</p><p>The bill revises the required frequency of meetings held by a credit union's board of directors by decreasing the frequency for existing credit unions with satisfactory soundness ratings.&nbsp;</p><p>The National Aeronautics and Space Administration's (NASA's) enhanced-use leasing authority is reauthorized through 2033.</p><p>The bill requires hearings on the bill's implementation within one year of the date of enactment.</p>",
+          "updateDate": "2026-12-01T15:40:42Z",
+          "versionCode": "00"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 185 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 185 _______________________________________________________________________ AN ACT To amend the Epstein Files Transparency Act with respect to enforcement by an attorney general of a State, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Epstein Files Transparency Act II''. SEC. 2. ENFORCEMENT TO THE EPSTEIN FILES TRANSPARENCY ACT. (a) Enforcement to the Epstein Files Transparency Act.--The Epstein Files Transparency Act (Public Law 119-38; 139 Stat. 656) is amended by adding at the end the following: ``SEC. 4. ENFORCEMENT BY ATTORNEY GENERAL OF A STATE AND BY VICTIMS. ``(a) Action Authorized.-- ``(1) In general.--The attorney general of a State, a district attorney, or other authorized State officer may bring an action on behalf of such State or the residents thereof, and a victim may bring action on behalf of such victim, against the Attorney General of the United States alleging an unlawful withholding, redaction, delay, removal, concealment, failure to publish, failure to produce, or failure to justify a withholding or redaction of a record, document, communication, or investigative material described in section 2(a), in the United States District Court for the District of Columbia, in any United States district court located in the State on behalf of which the action is brought by an attorney general of a State, district attorney, or other authorized state officer, or, in the case of an action brought by a victim, in any district court located in the State in which the victim resides, to obtain declaratory relief, injunctive relief, monetary relief, costs, reasonable attorney's fees, and any other appropriate equitable relief. ``(2) Consideration.--The court shall advance on the docket and expedite the disposition of a civil action filed under this subsection to the greatest extent practicable. ``(3) Harm.--For purposes of this subsection, a State, a resident of a State, or a State or local law enforcement agency shall be considered to have been harmed if the State, the residents of a State, or a State or local law enforcement agency have experienced harm, including investigative harm, harassment, inability to corroborate reports to law enforcement, inability to obtain a victim statement, informational injury, financial harm in excess of $100, or any other harm as a result of the noncompliance of the Attorney General of the United States with this Act. ``(4) Effect on touhy regulations.--The requirements of 28 C.F.R. Sec. Sec. 16.21-16.29 shall not apply to any request for, or production of, records pursuant to this Act. An attorney general of a State, district attorney, or other authorized State officer shall not be required to comply with any provision of such regulations as a condition of obtaining, retaining, using, or disclosing records produced under this Act, and no federal agency may invoke such regulations as grounds to withhold, redact, delay, or condition the production of any record required to be disclosed under this Act. The statutory rights and enforcement mechanisms established by this Act shall constitute the exclusive procedural framework governing State law enforcement access to records covered by this Act. ``(5) No preclusion of alternative causes of action.-- Nothing in this Act shall be construed to limit, displace, or preclude any other cause of action, claim, or remedy available to an attorney general of a State, district attorney, or other authorized State officer, or any person arising from the USDOJ's withholding, redaction, delay, removal, concealment, failure to publish, failure to produce, or failure to justify a withholding or redaction of any record, document, communication, or investigative material described in section 2(a), and the enforcement avenues provided under this Act shall be deemed cumulative of, and in addition to, any such cause of action, claim, or remedy otherwise available at law or in equity. ``(6) Applicability to existing investigations.--The provisions of this Act shall apply to all investigations currently pending before an attorney general of a State, district attorney, or other authorized State officer at the time of enactment, without regard to whether such investigation was initiated prior to the date of enactment. No provision of this Act shall be construed to limit its application solely to investigations commenced after the date of enactment, and any attorney general of a State, district attorney, or other authorized State officer with an active investigation into matters described in section 2(a) shall be entitled to the full benefit of the rights, procedures, and enforcement mechanisms established herein as of the date of enactment. ``(b) Victim Access to Unredacted Records.-- ``(1) Right of access.--Upon request by a victim, the Attorney General of the United States shall provide the victim with the full, unredacted records, documents, communications, or investigative materials described in section 2(a), including FD-302 files, that identify, describe, reference, quote, summarize, document, or otherwise relate to such victim, the parents, siblings, or legal guardians of such victim, or the harm suffered by the victim. ``(2) Protections of other victims.-- ``(A) In general.--In complying with a request of a victim under paragraph (1), the Attorney General of the United States may redact segregable portions of the records described in paragraph (1) that contain personally identifiable information of any other victim or the personal and medical files and similar files of any other victim the disclosure of which would constitute a clearly unwarranted invasion of personal privacy. ``(B) Clarification.--Nothing in paragraph (1) shall"
+        },
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185rds.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185rds.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185rds.xml"
+            }
+          ],
+          "type": "Received in Senate"
+        },
+        {
+          "date": "2025-01-03T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr185/BILLS-119hr185ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        }
+      ],
+      "title": "Epstein Files Transparency Act II",
+      "titles": {
+        "count": 7,
+        "url": "https://api.congress.gov/v3/bill/119/hr/185/titles?format=json"
+      },
+      "type": "HR",
+      "updateDate": "2026-12-05T09:05:58Z",
+      "updateDateIncludingText": "2026-12-05T09:05:58Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 17,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/actions?format=json"
+      },
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-873",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/873?format=json"
+        }
+      ],
+      "committees": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/committees?format=json"
+      },
+      "congress": 119,
+      "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 72 (Wednesday, April 30, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. FRY:\nH.R. 3100.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8 of the United States Constitution\n[Page H1776]\n</pre>",
+      "cosponsors": {
+        "count": 4,
+        "countIncludingWithdrawnCosponsors": 4,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/cosponsors?format=json"
+      },
+      "introducedDate": "2025-04-30",
+      "latestAction": {
+        "actionDate": "2026-12-01",
+        "text": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3100",
+      "number": "3100",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Crime and Law Enforcement"
+      },
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "F000478",
+          "district": 7,
+          "firstName": "Russell",
+          "fullName": "Rep. Fry, Russell [R-SC-7]",
+          "isByRequest": "N",
+          "lastName": "Fry",
+          "party": "R",
+          "state": "SC",
+          "url": "https://api.congress.gov/v3/member/F000478?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/subjects?format=json"
+      },
+      "summaries": [],
+      "textVersions": [
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rfs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rfs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rfs.xml"
+            }
+          ],
+          "type": "Referred in Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 3100 Referred in Senate (RFS)] <DOC> 119th CONGRESS 2d Session H. R. 3100 _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES December 1, 2026 Received; read twice and referred to the Committee on the Judiciary _______________________________________________________________________ AN ACT To amend the National Child Protection Act of 1993 to ensure that businesses and organizations that work with vulnerable populations are able to request background checks for their contractors who work with those populations, as well as for individuals that the businesses or organizations license or certify to provide care for those populations. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Comprehensive Health and Integrity in Licensing and Documentation Act of 2026'' or the ``CHILD Act of 2026''. SEC. 2. DEFINING ``COVERED INDIVIDUAL'' FOR PURPOSES OF BACKGROUND CHECKS UNDER THE NATIONAL CHILD PROTECTION ACT OF 1993. Section 5(9)(B) of the National Child Protection Act of 1993 (34 U.S.C. 40104(9)(B)) is amended-- (1) in clause (i)-- (A) by inserting ``, contracts with,'' after ``is employed by''; (B) by inserting ``, contract with,'' after ``be employed by''; and (C) by striking ``or'' at the end; (2) by redesignating clause (ii) as clause (iii); (3) by inserting after clause (i) the following: ``(ii) is employed by or volunteers with, or seeks to be employed by or volunteer with, an entity that is under contract with a qualified entity;''; (4) in clause (iii), as so redesignated, by adding ``or'' at the end; and (5) by adding at the end the following: ``(iv) is licensed or certified, or seeks to be licensed or certified, by a qualified entity;''. Passed the House of Representatives November 30, 2026. Attest: KEVIN F. MCCUMBER, Clerk."
+        },
+        {
+          "date": "2026-11-30T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100eh.xml"
+            }
+          ],
+          "type": "Engrossed in House"
+        },
+        {
+          "date": "2026-11-05T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        },
+        {
+          "date": "2025-04-30T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3100/BILLS-119hr3100ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        }
+      ],
+      "title": "CHILD Act of 2026",
+      "titles": {
+        "count": 9,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3100/titles?format=json"
+      },
+      "type": "HR",
+      "updateDate": "2026-12-04T04:53:27Z",
+      "updateDateIncludingText": "2026-12-04T04:53:27Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 20,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/actions?format=json"
+      },
+      "amendments": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/amendments?format=json"
+      },
+      "cboCostEstimates": [
+        {
+          "description": "As ordered reported by the House Committee on Education and Workforce on September 17, 2025",
+          "pubDate": "2026-02-03T16:03:00Z",
+          "title": "H.R. 3495, Direct Seller and Real Estate Agent Harmonization Act",
+          "url": "https://www.cbo.gov/publication/62060"
+        }
+      ],
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-494,Part 2",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/494?format=json"
+        },
+        {
+          "citation": "H. Rept. 119-494",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/494?format=json"
+        }
+      ],
+      "committees": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/committees?format=json"
+      },
+      "congress": 119,
+      "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 84 (Monday, May 19, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. KILEY of California:\nH.R. 3495.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I Section 8\n[Page H2147]\n</pre>",
+      "cosponsors": {
+        "count": 31,
+        "countIncludingWithdrawnCosponsors": 31,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/cosponsors?format=json"
+      },
+      "introducedDate": "2025-05-19",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3495",
+      "number": "3495",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Labor and Employment"
+      },
+      "relatedBills": {
+        "count": 5,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "K000401",
+          "district": 3,
+          "firstName": "Kevin",
+          "fullName": "Rep. Kiley, Kevin [R-CA-3]",
+          "isByRequest": "N",
+          "lastName": "Kiley",
+          "party": "R",
+          "state": "CA",
+          "url": "https://api.congress.gov/v3/member/K000401?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2026-02-11",
+          "actionDesc": "Reported to House",
+          "text": "<p><strong>Direct Seller and Real Estate Agent Harmonization Act</strong></p><p>This bill excludes a real estate agent or a direct seller of consumer products from the definition of an <em>employee</em> for the purpose of applying the Fair Labor Standards Act of 1938 (FLSA). Workers who are considered employees under the FLSA must be paid the&nbsp;minimum wage and are generally eligible to receive overtime compensation for hours worked in excess of a 40-hour workweek.</p>",
+          "updateDate": "2026-07-29T13:17:25Z",
+          "versionCode": "07"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-03T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 3495 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 3495 _______________________________________________________________________ AN ACT To amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Direct Seller and Real Estate Agent Harmonization Act''. SEC. 2. DEFINITION OF EMPLOYEE. Section 3(e) of the Fair Labor Standards Act of 1938 (29 U.S.C. 203(e)) is amended by inserting after paragraph (5) the following: ``(6) The term `employee' does not include any direct seller or qualified real estate agent (as such terms are defined in section 3508(b) of the Internal Revenue Code of 1986).''. Passed the House of Representatives December 3, 2026. Attest: Clerk. 119th CONGRESS 2d Session H. R. 3495 _______________________________________________________________________ AN ACT To amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes."
+        },
+        {
+          "date": "2026-02-11T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        },
+        {
+          "date": "2025-05-19T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3495/BILLS-119hr3495ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        }
+      ],
+      "title": "Direct Seller and Real Estate Agent Harmonization Act",
+      "titles": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3495/titles?format=json"
+      },
+      "type": "HR",
+      "updateDate": "2026-12-05T09:05:42Z",
+      "updateDateIncludingText": "2026-12-05T09:05:42Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 12,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/actions?format=json"
+      },
+      "committees": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/committees?format=json"
+      },
+      "congress": 119,
+      "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 120 (Monday, July 14, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. SHERMAN:\nH.R. 4382.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8, clause 5, of the Constitution\nempowers Congress to coin money.\n[Page H3245]\n</pre>",
+      "cosponsors": {
+        "count": 313,
+        "countIncludingWithdrawnCosponsors": 313,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/cosponsors?format=json"
+      },
+      "introducedDate": "2025-07-14",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4382",
+      "number": "4382",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Finance and Financial Sector"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "S000344",
+          "district": 32,
+          "firstName": "Brad",
+          "fullName": "Rep. Sherman, Brad [D-CA-32]",
+          "isByRequest": "N",
+          "lastName": "Sherman",
+          "party": "D",
+          "state": "CA",
+          "url": "https://api.congress.gov/v3/member/S000344?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2025-07-14",
+          "actionDesc": "Introduced in House",
+          "text": "<p><strong>America\u2019s Olympic and Paralympic Games Commemorative Coins Act</strong></p><p>This bill requires the Department of the Treasury to mint and issue coins in commemoration of</p><ul><li>the 2028 Olympic and&nbsp;Paralympic Games to be held in Los Angeles, California; and</li><li>the 2034 Olympic and&nbsp;Paralympic Winter Games to be held in Salt Lake City, Utah.</li></ul><p>Treasury must promptly pay the surcharges collected from the sale of the coins&nbsp;to the Olympic organizations designated by the bill for purposes related to the hosting of the games and to aid in the execution of legacy programs.</p>",
+          "updateDate": "2026-11-25T15:13:04Z",
+          "versionCode": "00"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-02T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 4382 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 4382 _______________________________________________________________________ AN ACT To require the Secretary of the Treasury to mint coins in commemoration of the 2028 Olympic and Paralympic Games in Los Angeles, California, and the 2034 Olympics and Paralympic Winter Games in Salt Lake City, Utah. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``America's Olympic and Paralympic Games Commemorative Coins Act''. SEC. 2. FINDINGS. Congress finds the following: (1) The 2028 Olympic and Paralympic Games, officially known as the Games of the XXXIV Olympiad or ``LA28'', will be held in Los Angeles, California. (2) The 2034 Olympic and Paralympic Winter Games, officially known as the XXVII Olympic Winter Games 2034, will be held in Salt Lake City, Utah. (3) This marks the return of the Olympic and Paralympic Games to the United States for the first time in 26 years, following the successful 2002 Olympic and Paralympic Winter Games in Salt Lake City. (4) The United States has hosted the modern Olympic Games 9 times, with the 2028 Games becoming the third time Los Angeles will host the summer Olympic Games and the 2034 Games becoming the second time Salt Lake City will host the Olympic Winter Games. (5) The Paralympic Games will celebrate its 80th anniversary in 2028, with Los Angeles hosting the Paralympic Games for the first time. (6) Unlike some other countries, Olympic Games in the United States are privately funded. The LA28 and Salt Lake City-Utah 2034 Games maintain this model with its revenue generated by corporate partners, broadcast rights, licensing, hospitality, and ticket sales. (7) With the Paralympic Games coming to the United States, the 2028 and 2034 Olympic and Paralympic Games Commemorative Coin Program have the opportunity to increase awareness and create more inclusivity for people with disabilities with the creation of a single, unifying coin to commemorate the Games. SEC. 3. DEFINITIONS. In this Act, the term ``Secretary'' means the Secretary of the Treasury. SEC. 4. 2028 OLYMPIC AND PARALYMPIC COIN PROGRAM. (a) Coin Specifications.-- (1) Denominations.--The Secretary shall mint and issue the following coins in commemoration of the 2028 Olympic and Paralympic Games in Los Angeles, California: (A) $5 gold coins.--Not more than 100,000 $5 coins, each of which shall-- (i) weigh 8.359 grams; (ii) have a diameter of 0.850 inches; and (iii) contain not less than 90 percent gold. (B) $1 silver coins.--Not more than 500,000 $1 coins, each of which shall-- (i) weigh 26.73 grams; (ii) have a diameter of 1.500 inches; and (iii) contain not less than 90 percent silver. (C) Half-dollar clad coins.--Not more than 300,000 half-dollar coins, each of which shall-- (i) weigh 11.34 grams; (ii) have a diameter of 1.205 inches; and (iii) be minted to the specifications for half-dollar coins contained in section 5112(b) of title 31, United States Code. (D) Proof silver $1 coins.--Not more than 100,000 proof silver $1 coins, each of which shall-- (i) weigh 5 ounces; (ii) have a diameter of 3 inches; and (iii) contain .999 fine silver. (2) Legal tender.--The coins minted under this section shall be legal tender, as provided in section 5103 of title 31, United States Code. (3) Numismatic items.--For purposes of sections 5134 and 5136 of title 31, United States Code, all coins minted under this section shall be considered to be numismatic items. (4) Mintage limit exception.--If the Secretary determines, based on independent, market-based research conducted by the U.S. Olympic and Paralympic Committee, that the mintage levels described in this section are not adequate to meet public demand, the Secretary may increase the mintage levels as the Secretary determines is necessary to meet public demand. (b) Designs of Coins.-- (1) Design requirements.-- (A) In general.--The designs of the coins minted under this section shall be emblematic of the participation of United States athletes in the LA28 Games. (B) Designation and inscriptions.--On each coin minted under this section, there shall be-- (i) a designation of the value of the coin; (ii) an inscription of the year ``2028''; and (iii) inscriptions of the words ``Liberty'', ``In God We Trust'', ``United States of America'', and ``E Pluribus Unum''. (C) Selection of designs.--The designs for the coins minted under this section shall be-- (i) selected by the Secretary after consultation with-- (I) the United States Olympic and Paralympic Properties; and (II) the Commission of Fine Arts; and (ii) reviewed by the Citizens Coinage Advisory Committee. (c) Issuance of Coins.-- (1) Quality of coins.--The Secretary may issue coins minted under this section in uncirculated and proof qualities. (2) Period of issuance.--The Secretary may issue coins minted under this section only during the 1-year period beginning on January 1, 2028. (d) Sale of Coins.-- (1) Sale price.--The coins issued under this section shall be sold by the Secretary at a price equal to the sum of-- (A) the face value of the coins; (B) the surcharge provided in subsection (e)(1) with respect to the coins; and (C) the cost of designing and issuing the coins (including labor, materials, dies, use of machinery, overhead expenses, marketing, and shipping). (2) Bulk sales.--The Secretary shall make bulk sales of the coins issued under this section at a reasonable discount. (3) Prepaid orders.-- (A) In general.--The Secretary shall accept prepaid orders for the coins minted under this section before the issuance of such coins. (B) Discount.--Sales with respect to prepaid orders under subparagraph (A) shall be at a reasonable discount. (e) Surcharges.-- (1) In general.--All sales of coins issued under this section shall include a su"
+        },
+        {
+          "date": "2025-07-14T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr4382/BILLS-119hr4382ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        }
+      ],
+      "title": "America\u2019s Olympic and Paralympic Games Commemorative Coins Act",
+      "titles": {
+        "count": 5,
+        "url": "https://api.congress.gov/v3/bill/119/hr/4382/titles?format=json"
+      },
+      "type": "HR",
+      "updateDate": "2026-12-04T11:56:36Z",
+      "updateDateIncludingText": "2026-12-04T14:49:29Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 21,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/actions?format=json"
+      },
+      "amendments": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/amendments?format=json"
+      },
+      "cboCostEstimates": [
+        {
+          "description": "As reported by the House Committee on Education and Workforce on September 8, 2026",
+          "pubDate": "2026-10-07T17:57:00Z",
+          "title": "H.R. 5267, American Franchise Act",
+          "url": "https://www.cbo.gov/publication/62842"
+        }
+      ],
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-802",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/802?format=json"
+        }
+      ],
+      "committees": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/committees?format=json"
+      },
+      "congress": 119,
+      "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 148 (Wednesday, September 10, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. HERN of Oklahoma:\nH.R. 5267.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle I, Section 8\n[Page H4239]\n</pre>",
+      "cosponsors": {
+        "count": 158,
+        "countIncludingWithdrawnCosponsors": 158,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/cosponsors?format=json"
+      },
+      "introducedDate": "2025-09-10",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Received in the Senate and Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5267",
+      "number": "5267",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Labor and Employment"
+      },
+      "relatedBills": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "H001082",
+          "district": 1,
+          "firstName": "Kevin",
+          "fullName": "Rep. Hern, Kevin [R-OK-1]",
+          "isByRequest": "N",
+          "lastName": "Hern",
+          "party": "R",
+          "state": "OK",
+          "url": "https://api.congress.gov/v3/member/H001082?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 7,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2026-09-08",
+          "actionDesc": "Reported to House",
+          "text": "<p><strong>American Franchise Act</strong></p><p>This bill explicitly states that, for purposes of requirements under the National Labor Relations Act (NLRA) and the Fair Labor Standards Act of 1938 (FLSA), franchisors are only considered to be joint employers with their franchisees if they regularly exercise direct and immediate control over the terms and conditions of employment for a franchisee's employees (e.g., directly hiring or firing employees on a regular basis). (The NLRA provides for collective bargaining rights in the private sector. The FLSA provides for a minimum wage, overtime pay, and other standards for employment.)</p><p>Specifically, the bill provides statutory authority for a 2020 <a href=\"https://www.federalregister.gov/documents/2020/02/26/2020-03373/joint-employer-status-under-the-national-labor-relations-act\">rule </a>by the National Labor Relations Board, particularly in relation to franchisors and franchisees. Under this rule, an entity is considered a joint employer of a separate employer's employees under the NLRA only if the entity exercises substantial, direct, and immediate control over one or more essential terms or conditions of employment. <em>Essential terms or conditions of employment</em> are defined to mean wages, benefits, hours of work, hiring, discharge, discipline, supervision, and direction. (In&nbsp;2026, the board reinstated the 2020 rule as the applicable standard.)&nbsp;</p><p>The bill explicitly applies this standard to franchisors and franchisees and additionally specifies conduct that does and does not meet this standard (e.g., a franchisor setting a franchisee's operating hours does not sufficiently indicate direct and immediate control over the hours of work of a franchisee's employees). The bill also applies this standard to franchisors and franchisees under the FLSA.&nbsp;</p>",
+          "updateDate": "2026-11-13T23:57:40Z",
+          "versionCode": "07"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-02T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 5267 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 5267 _______________________________________________________________________ AN ACT To preserve the franchise business model. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``American Franchise Act''. SEC. 2. FINDINGS. Congress finds the following: (1) A franchise is a commercial relationship under which a franchisee acquires the right to operate an independent business that offers, sells, or distributes goods or services using a franchisor's system of operations, which typically includes the franchisor's business system and marketing plan, and its service mark, trademark, trade dress, or trade name. (2) To protect the integrity of its system of operations, a franchisor must set and enforce uniform quality, marketing, and operational standards that govern its use. Doing so helps maintain consistency and uniformity in the nature and quality of the goods and services distributed under the franchisor's trademarks. That consistency and uniformity, in turn, help ensure that consumer expectations are satisfied, increase the value of the franchisor's brand, and enhance the recognition and profitability of individual franchises. (3) Although franchisees must comply with these standards, franchisees are independent business owners. It is the franchisee who determines how to implement the franchisor's standards, controlling on a day-to-day basis the operations of its franchise and its labor relations. (4) The economic impact of this business model has been profound. According to a September 2023 report from Oxford Economics, in 2022, the economic output of franchise establishments in the United States was approximately $825,000,000,000. During that year, franchises employed approximately 5 percent of all workers in the United States, which was approximately 8,400,000 workers. (5) Inconsistent and expansive views of what constitutes a ``joint employer'' have impacted the viability of franchising by creating joint employer liability based on the franchisor's exercise of control that is inherent in franchise relationships. SEC. 3. CLARIFICATION OF JOINT EMPLOYMENT FOR FRANCHISING. (a) National Labor Relations Act.--The National Labor Relations Act (29 U.S.C. 151 et seq.) is amended by adding at the end the following: ``SEC. 20. CLARIFICATION OF JOINT EMPLOYMENT FOR FRANCHISING. ``(a) Definitions.--In this section: ``(1) Direct and immediate control.--The term `direct and immediate control' means the following with respect to each respective essential term and condition of employment: ``(A) Wages.--A franchisor exercises direct and immediate control over wages if it actually determines the wage rates, salary, or other rate of pay that is paid to individual employees of a franchisee or job classifications of employees of a franchisee. ``(B) Benefits.--A franchisor exercises direct and immediate control over benefits if it actually determines the fringe benefits to be provided or offered to a franchisee's employees. Such direct and immediate control-- ``(i) includes selecting the benefit plans (such as health insurance plans and pension plans) or level of benefits provided to a franchisee's employees; and ``(ii) does not include permitting a franchisee, under an arm's-length contract, to participate in a benefits plan of the franchisor. ``(C) Hours of work.--A franchisor exercises direct and immediate control over hours of work if it actually determines work schedules or the work hours, including overtime, of a franchisee's employees. Such direct and immediate control does not include-- ``(i) establishing a franchisee's operating hours; or ``(ii) establishing minimum staffing levels to satisfy the franchise's service standards. ``(D) Hiring.--A franchisor exercises direct and immediate control over hiring if it actually determines which particular employees will be hired or which employees will not be hired. Such direct and immediate control does not include-- ``(i) encouraging, recommending, or requesting changes in staffing levels to accomplish tasks; or ``(ii) setting minimal recruiting and hiring standards, such as those required by law, for consumer or employee safety, or for brand protection. ``(E) Discharge.--A franchisor exercises direct and immediate control over discharge if it actually decides to terminate the employment of an employee of a franchisee. Such direct and immediate control does not include-- ``(i) bringing misconduct or poor performance to the attention of a franchisee that makes the actual discharge decision; ``(ii) expressing a negative opinion of a franchisee's employee; or ``(iii) setting minimal standards of performance or conduct, such as those required by law, for consumer or employee safety, or for brand protection. ``(F) Discipline.--A franchisor exercises direct and immediate control over discipline if it actually decides to suspend or otherwise discipline a franchisee's employee. Such direct and immediate control does not include-- ``(i) bringing misconduct or poor performance to the attention of a franchisee that makes the actual disciplinary decision; ``(ii) expressing a negative opinion of a franchisee's employee; ``(iii) refusing to allow a franchisee's employee to perform work under a franchise offer or contract; or ``(iv) setting minimal standards of performance or conduct, such as those required by law, for consumer or employee safety or for brand protection. ``(G) Supervision.--A franchisor exercises direct and immediate control over supervision by consistently and directly instructing a franchisee's employees how to perform their work or by actually issuing employee performance appraisals. Such direct and immediate control does not include-- ``(i) providing instructions to a franchisee's emp"
+        },
+        {
+          "date": "2026-09-08T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        },
+        {
+          "date": "2025-09-10T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr5267/BILLS-119hr5267ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        }
+      ],
+      "title": "American Franchise Act",
+      "titles": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/hr/5267/titles?format=json"
+      },
+      "type": "HR",
+      "updateDate": "2026-12-04T11:56:36Z",
+      "updateDateIncludingText": "2026-12-04T14:49:29Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 12,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1678/actions?format=json"
+      },
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-900",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/900?format=json"
+        }
+      ],
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1678/committees?format=json"
+      },
+      "congress": 119,
+      "introducedDate": "2026-12-01",
+      "latestAction": {
+        "actionDate": "2026-12-01",
+        "actionTime": "14:08:19",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1678",
+      "number": "1678",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Congress"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "L000600",
+          "district": 23,
+          "firstName": "Nicholas",
+          "fullName": "Rep. Langworthy, Nicholas A. [R-NY-23]",
+          "isByRequest": "N",
+          "lastName": "Langworthy",
+          "middleName": "A.",
+          "party": "R",
+          "state": "NY",
+          "url": "https://api.congress.gov/v3/member/L000600?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1678/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2026-12-01",
+          "actionDesc": "Reported to House",
+          "text": "This resolution provides for the consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact.",
+          "updateDate": "2026-12-02T09:19:48Z",
+          "versionCode": "07"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678rh.xml"
+            }
+          ],
+          "type": "Reported in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H. Res. 1678 Reported in House (RH)] <DOC> House Calendar No. 98 119th CONGRESS 2d Session H. RES. 1678 [Report No. 119-900] Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact. _______________________________________________________________________ IN THE HOUSE OF REPRESENTATIVES December 1, 2026 Mr. Langworthy, from the Committee on Rules, reported the following resolution; which was referred to the House Calendar and ordered to be printed _______________________________________________________________________ RESOLUTION Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact. Resolved, That upon adoption of this resolution it shall be in order to take from the Speaker's table the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact, with the Senate amendment thereto, and to consider in the House, without intervention of any point of order, a motion offered by the chair of the Committee on Natural Resources or his designee that the House concur in the Senate amendment. The Senate amendment and the motion shall be considered as read. The motion shall be debatable for one hour equally divided and controlled by the chair and ranking minority member of the Committee on Natural Resources or their respective designees. The previous question shall be considered as ordered on the motion to its adoption without intervening motion. House Calendar No. 98 119th CONGRESS 2d Session H. RES. 1678 [Report No. 119-900] _______________________________________________________________________ RESOLUTION Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact. _______________________________________________________________________ December 1, 2026 Referred to the House Calendar and ordered to be printed"
+        },
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hres1678/BILLS-119hres1678eh.xml"
+            }
+          ],
+          "type": "Engrossed in House"
+        }
+      ],
+      "title": "Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact.",
+      "titles": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1678/titles?format=json"
+      },
+      "type": "HRES",
+      "updateDate": "2026-12-03T15:58:47Z",
+      "updateDateIncludingText": "2026-12-03T15:58:47Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 12,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1679/actions?format=json"
+      },
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-901",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/901?format=json"
+        }
+      ],
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1679/committees?format=json"
+      },
+      "congress": 119,
+      "introducedDate": "2026-12-01",
+      "latestAction": {
+        "actionDate": "2026-12-02",
+        "actionTime": "15:02:30",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1679",
+      "number": "1679",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "policyArea": {
+        "name": "Congress"
+      },
+      "relatedBills": {
+        "count": 7,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1679/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "H001093",
+          "district": 9,
+          "firstName": "Erin",
+          "fullName": "Rep. Houchin, Erin [R-IN-9]",
+          "isByRequest": "N",
+          "lastName": "Houchin",
+          "party": "R",
+          "state": "IN",
+          "url": "https://api.congress.gov/v3/member/H001093?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1679/subjects?format=json"
+      },
+      "summaries": [],
+      "textVersions": [
+        {
+          "date": "2026-12-02T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H. Res. 1679 Engrossed in House (EH)] <DOC> H. Res. 1679 In the House of Representatives, U. S., December 2, 2026. Resolved, That upon adoption of this resolution it shall be in order to consider in the House the bill (H.R. 11142) to amend chapter 131 of title 5 to require certain restrictions on stocks for Members of Congress and their spouses and dependents, and for other purposes. All points of order against consideration of the bill are waived. The bill shall be considered as read. All points of order against provisions in the bill are waived. The previous question shall be considered as ordered on the bill and on any amendment thereto to final passage without intervening motion except: (1) one hour of debate equally divided and controlled by the chair and ranking minority member of the Committee on House Administration or their respective designees; and (2) one motion to recommit. Sec. 2. Upon adoption of this resolution it shall be in order to consider in the House the bill (H.R. 3495) to amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes. All points of order against consideration of the bill are waived. The amendment in the nature of a substitute recommended by the Committee on Education and Workforce now printed in the bill shall be considered as adopted. The bill, as amended, shall be considered as read. All points of order against provisions in the bill, as amended, are waived. The previous question shall be considered as ordered on the bill, as amended, and on any further amendment thereto, to final passage without intervening motion except: (1) one hour of debate equally divided and controlled by the chair and ranking minority member of the Committee on Education and Workforce or their respective designees; and (2) one motion to recommit. Sec. 3. Upon adoption of this resolution it shall be in order to consider in the House the bill (H.R. 5267) to preserve the franchise business model. All points of order against consideration of the bill are waived. The amendment in the nature of a substitute recommended by the Committee on Education and Workforce now printed in the bill, modified by the amendment printed in the report of the Committee on Rules accompanying this resolution, shall be considered as adopted. The bill, as amended, shall be considered as read. All points of order against provisions in the bill, as amended, are waived. The previous question shall be considered as ordered on the bill, as amended, and on any further amendment thereto, to final passage without intervening motion except: (1) one hour of debate equally divided and controlled by the chair and ranking minority member of the Committee on Education and Workforce or their respective designees; and (2) one motion to recommit. Sec. 4. House Resolution 1665 is laid on the table. Attest: Clerk."
+        },
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hres1679/BILLS-119hres1679rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        }
+      ],
+      "title": "Providing for consideration of the bill (H.R. 11142) to amend chapter 131 of title 5 to require certain restrictions on stocks for Members of Congress and their spouses and dependents, and for other purposes; providing for consideration of the bill (H.R. 3495) to amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes; providing for consideration of the bill (H.R. 5267) to preserve the franchise business model; and for other purposes.",
+      "titles": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1679/titles?format=json"
+      },
+      "type": "HRES",
+      "updateDate": "2026-12-04T04:53:30Z",
+      "updateDateIncludingText": "2026-12-04T14:49:28Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 18,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/actions?format=json"
+      },
+      "amendments": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/amendments?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 4,
+        "countIncludingWithdrawnCosponsors": 4,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/cosponsors?format=json"
+      },
+      "introducedDate": "2025-01-21",
+      "latestAction": {
+        "actionDate": "2026-12-02",
+        "actionTime": "14:45:14",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/162",
+      "number": "162",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Families"
+      },
+      "relatedBills": {
+        "count": 4,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "G000386",
+          "firstName": "Chuck",
+          "fullName": "Sen. Grassley, Chuck [R-IA]",
+          "isByRequest": "N",
+          "lastName": "Grassley",
+          "party": "R",
+          "state": "IA",
+          "url": "https://api.congress.gov/v3/member/G000386?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 8,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2025-01-21",
+          "actionDesc": "Introduced in Senate",
+          "text": "<p><strong>Recruiting Families Using Data Act of 2025</strong></p><p>This bill requires state plans for child welfare services to provide for the development and implementation of a family partnership plan to improve foster care placement stability, increase rates of kinship placements, and align the composition of foster and adoptive families with the needs of children in or entering foster care.</p><p>The Children's Bureau of the Administration for Children and&nbsp;Families also must include in its annual report information from states about the number, demographics, and characteristics of foster and adoptive families as well as a summary of the challenges related to recruiting and being foster or adoptive parents.</p>",
+          "updateDate": "2025-05-01T16:20:19Z",
+          "versionCode": "00"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-06-11T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162es.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162es.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162es.xml"
+            }
+          ],
+          "type": "Engrossed in Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S. 162 Engrossed in Senate (ES)] <DOC> 119th CONGRESS 2d Session S. 162 _______________________________________________________________________ AN ACT To amend parts B and E of title IV of the Social Security Act to improve foster and adoptive parent recruitment and retention, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Recruiting Families Using Data Act of 2025''. SEC. 2. STATE PLAN AMENDMENT. (a) In General.--Section 422 of the Social Security Act (42 U.S.C. 622) is amended-- (1) in subsection (b)(7), by inserting ``through the development and implementation of a family partnership plan which meets the requirements of subsection (d) for identification, recruitment, screening, licensing, support, and retention of foster and adoptive families'' after ``are needed''; and (2) by adding at the end the following: ``(d) Family Partnership Plan Requirements.--For purposes of subsection (b)(7), the requirements for a family partnership plan (in this subsection referred to as the `plan') are the following: ``(1) The plan is developed in consultation with birth, kinship, foster and adoptive families, community-based service providers, technical assistance providers, and youth with lived experience with foster care and adoption. ``(2) The plan describes-- ``(A) how the State plans to identify, notify, engage, and support relatives (and others connected to the child) as potential placement resources for children; ``(B) how the State plans to develop and implement child-specific recruitment plans for every child in or entering foster care who needs a foster or adoptive family; ``(C) how the State plans to authentically engage children and youth in recruitment efforts on their behalf; ``(D) how the State plans to use data to establish goals, assess needs, measure progress, reduce unnecessary placements in congregate care, increase permanency, improve placement stability, increase the rate of kinship placements, improve recruitment and retention of families for teens, sibling groups, and other special populations, and align the composition of foster and adoptive families with the needs of children in or entering foster care; and ``(E) how that State will stand up or support foster family advisory boards for the purpose of improving recruitment and retention of foster and adoptive families. ``(3) The plan provides that, not less than annually, the State shall collect and report on the State's actual foster family capacity and congregate care utilization, including the number, demographics, and characteristics of licensed foster families, including prospective adoptive families, the number of such families that haven't received a placement or are not being fully utilized and the reasons therefor, and the number, demographics, and characteristics of children placed in congregate care in-State and out-of-State. ``(4) The plan includes, and shall update not less than annually, a summary of the most recent feedback from foster and adoptive parents and youth regarding licensure, training, support, and reasons why parents stop fostering or why adoptive or legal guardianship placements out of foster care fail or foster and such adoptive of legal guardianship families struggle to meet children's needs. ``(5) The plan includes, and shall update annually, a report on the State's analysis of specific challenges or barriers to recruiting, licensing, and utilizing families who reflect the racial and ethnic background of children in foster care in the State, and the State's efforts to overcome those challenges and barriers. ``(6) The plan includes such other information relating to foster and adoptive parent recruitment and retention as the Secretary may require.''. (b) Effective Date.-- (1) In general.--Except as provided in paragraph (2), the amendment made by this subsection shall take effect on October 1, 2027. (2) Delay permitted if state legislation required.--In the case of a State plan approved under subpart 1 of part B of title IV of the Social Security Act which the Secretary of Health and Human Services determines requires State legislation (other than legislation appropriating funds) in order for the plan to meet the additional requirements imposed by this subsection, the State plan shall not be regarded as failing to comply with the requirements of such part solely on the basis of the failure of the plan to meet such additional requirements before the first day of the first calendar quarter beginning after the close of the first regular session of the State legislature that begins after the date of enactment of this subsection. For purposes of the previous sentence, in the case of a State that has a 2-year legislative session, each year of such session shall be deemed to be a separate regular session of the State legislature. SEC. 3. INCLUSION OF INFORMATION ON FOSTER AND ADOPTIVE FAMILIES IN ANNUAL CHILD WELFARE OUTCOMES REPORT TO CONGRESS. Section 479A(a) of the Social Security Act (42 U.S.C. 679b(a)) is amended-- (1) in paragraph (6)(C), by striking ``and'' after the semicolon; (2) in paragraph (7)(B), by striking the period and inserting ``; and''; and (3) by adding at the end the following: ``(8) include in the report submitted pursuant to paragraph (5) for fiscal year 2028 or any succeeding fiscal year-- ``(A) State-by-State data on the number, demographics, and characteristics of foster and adoptive families in the State, and the number of potential foster and adoptive families not being utilized in the State and the reasons why; ``(B) a summary of the challenges of, and barriers to, being a foster or adoptive parent, including with respect to recruitment, licensure, engagement, retention, and why parents stop fostering, adoptions disrupt or dissolve, or foster or adoptiv"
+        },
+        {
+          "date": "2025-01-21T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162is.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162is.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s162/BILLS-119s162is.xml"
+            }
+          ],
+          "type": "Introduced in Senate"
+        }
+      ],
+      "title": "Recruiting Families Using Data Act of 2025",
+      "titles": {
+        "count": 4,
+        "url": "https://api.congress.gov/v3/bill/119/s/162/titles?format=json"
+      },
+      "type": "S",
+      "updateDate": "2026-12-04T09:05:26Z",
+      "updateDateIncludingText": "2026-12-04T09:05:26Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 19,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/actions?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 14,
+        "countIncludingWithdrawnCosponsors": 14,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/cosponsors?format=json"
+      },
+      "introducedDate": "2026-04-27",
+      "latestAction": {
+        "actionDate": "2026-11-30",
+        "actionTime": "19:02:07",
+        "text": "Motion to reconsider laid on the table Agreed to without objection."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4394",
+      "number": "4394",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Crime and Law Enforcement"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "C001056",
+          "firstName": "John",
+          "fullName": "Sen. Cornyn, John [R-TX]",
+          "isByRequest": "N",
+          "lastName": "Cornyn",
+          "party": "R",
+          "state": "TX",
+          "url": "https://api.congress.gov/v3/member/C001056?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 10,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2026-06-10",
+          "actionDesc": "Passed Senate",
+          "text": "<p><strong>Promoting Police Leadership Act</strong></p><p>This bill directs the Department of Justice (DOJ) to develop training curricula or identify existing training curricula for command-level personnel related to leadership and strategic thinking, critical incident response and management, risk management, officer wellness, data analysis and data-driven policing tactics, evidence-based decision-making, and building community trust. The term <em>command-level personnel</em> means state, local, or tribal law enforcement officers whose responsibilities include managing, directing, or overseeing law enforcement operations in a geographic subunit of the jurisdiction.</p><p>In developing and identifying curricula, the bill requires DOJ to consult with relevant state and local law enforcement agencies, organizations and fraternal associations, universities with appropriate enforcement or leadership programs, and other entities. DOJ must also develop a process for certifying&nbsp;training programs that include the curricula.</p><p>Finally, the bill requires the Government Accountability Office to review and report on the process for developing and identifying curricula and the certification of training programs.</p>",
+          "updateDate": "2026-09-30T15:34:21Z",
+          "versionCode": "55"
+        }
+      ],
+      "textVersions": {
+        "count": 3,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/text?format=json"
+      },
+      "title": "Promoting Police Leadership Act",
+      "titles": {
+        "count": 5,
+        "url": "https://api.congress.gov/v3/bill/119/s/4394/titles?format=json"
+      },
+      "type": "S",
+      "updateDate": "2026-12-02T09:05:28Z",
+      "updateDateIncludingText": "2026-12-02T09:05:28Z",
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/actions?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 2,
+        "countIncludingWithdrawnCosponsors": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/cosponsors?format=json"
+      },
+      "introducedDate": "2026-08-03",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Motion to proceed to consideration of measure rejected in Senate by Yea-Nay Vote. 36 - 51. Record Vote Number: 292."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/204",
+      "number": "204",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Environmental Protection"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "S001150",
+          "firstName": "Adam",
+          "fullName": "Sen. Schiff, Adam B. [D-CA]",
+          "isByRequest": "N",
+          "lastName": "Schiff",
+          "middleName": "B.",
+          "party": "D",
+          "state": "CA",
+          "url": "https://api.congress.gov/v3/member/S001150?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/subjects?format=json"
+      },
+      "textVersions": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/text?format=json"
+      },
+      "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service and the National Oceanic and Atmospheric Administration relating to \"Rescinding the Definition of 'Harm' Under the Endangered Species Act\".",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/204/titles?format=json"
+      },
+      "type": "SJRES",
+      "updateDate": "2026-12-04T11:56:31Z",
+      "updateDateIncludingText": "2026-12-04T11:56:31Z",
+      "summaries": [],
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 12,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/actions?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 6,
+        "countIncludingWithdrawnCosponsors": 6,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/cosponsors?format=json"
+      },
+      "introducedDate": "2026-08-06",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Indefinitely postponed by Senate by Unanimous Consent."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/209",
+      "number": "209",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Environmental Protection"
+      },
+      "relatedBills": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "S001198",
+          "firstName": "Dan",
+          "fullName": "Sen. Sullivan, Dan [R-AK]",
+          "isByRequest": "N",
+          "lastName": "Sullivan",
+          "party": "R",
+          "state": "AK",
+          "url": "https://api.congress.gov/v3/member/S001198?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 10,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/subjects?format=json"
+      },
+      "textVersions": [
+        {
+          "date": "2026-12-02T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209pcs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209pcs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209pcs.xml"
+            }
+          ],
+          "type": "Placed on Calendar Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S.J. Res. 209 Placed on Calendar Senate (PCS)] <DOC> Calendar No. 745 119th CONGRESS 2d Session S. J. RES. 209 Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision''. _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES August 6, 2026 Mr. Sullivan (for himself, Mr. Marshall, Mr. Barrasso, Mr. Ricketts, Ms. Lummis, Mrs. Britt, and Mr. Cruz) introduced the following joint resolution; which was read twice and referred to the Committee on Environment and Public Works December 2, 2026 Committee discharged, by petition, pursuant to 5 U.S.C. 802(c), and placed on the calendar _______________________________________________________________________ JOINT RESOLUTION Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision''. Resolved by the Senate and House of Representatives of the United States of America in Congress assembled, That Congress disapproves the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Ocean- Going Vessels At-Berth; Notice of Decision'' (88 Fed. Reg. 72461 (October 20, 2023)), and such rule shall have no force or effect. Calendar No. 745 119th CONGRESS 2d Session S. J. RES. 209 _______________________________________________________________________ JOINT RESOLUTION Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision''. _______________________________________________________________________ December 2, 2026 Committee discharged, by petition, pursuant to 5 U.S.C. 802(c), and placed on the calendar"
+        },
+        {
+          "date": "2026-08-06T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209is.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209is.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/sjres209/BILLS-119sjres209is.xml"
+            }
+          ],
+          "type": "Introduced in Senate"
+        }
+      ],
+      "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\".",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/209/titles?format=json"
+      },
+      "type": "SJRES",
+      "updateDate": "2026-12-04T15:41:04Z",
+      "updateDateIncludingText": "2026-12-04T15:41:04Z",
+      "summaries": [],
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 11,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/actions?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 1,
+        "countIncludingWithdrawnCosponsors": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/cosponsors?format=json"
+      },
+      "introducedDate": "2026-08-06",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "Indefinitely postponed by Senate by Unanimous Consent."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/210",
+      "number": "210",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Environmental Protection"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "M001242",
+          "firstName": "Bernie",
+          "fullName": "Sen. Moreno, Bernie [R-OH]",
+          "isByRequest": "N",
+          "lastName": "Moreno",
+          "party": "R",
+          "state": "OH",
+          "url": "https://api.congress.gov/v3/member/M001242?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 10,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/subjects?format=json"
+      },
+      "textVersions": [
+        {
+          "date": "2026-12-03T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210pcs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210pcs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210pcs.xml"
+            }
+          ],
+          "type": "Placed on Calendar Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S.J. Res. 210 Placed on Calendar Senate (PCS)] <DOC> Calendar No. 755 119th CONGRESS 2d Session S. J. RES. 210 Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision''. _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES August 6, 2026 Mr. Moreno (for himself and Mr. Cruz) introduced the following joint resolution; which was read twice and referred to the Committee on Environment and Public Works December 3, 2026 Committee discharged, by petition, pursuant to 5 U.S.C. 802(c), and placed on the calendar _______________________________________________________________________ JOINT RESOLUTION Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision''. Resolved by the Senate and House of Representatives of the United States of America in Congress assembled, That Congress disapproves the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision'' (90 Fed. Reg. 1998 (January 10, 2025)), and such rule shall have no force or effect. Calendar No. 755 119th CONGRESS 2d Session S. J. RES. 210 _______________________________________________________________________ JOINT RESOLUTION Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to ``California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision''. _______________________________________________________________________ December 3, 2026 Committee discharged, by petition, pursuant to 5 U.S.C. 802(c), and placed on the calendar"
+        },
+        {
+          "date": "2026-08-06T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210is.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210is.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/sjres210/BILLS-119sjres210is.xml"
+            }
+          ],
+          "type": "Introduced in Senate"
+        }
+      ],
+      "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\".",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/210/titles?format=json"
+      },
+      "type": "SJRES",
+      "updateDate": "2026-12-04T15:43:15Z",
+      "updateDateIncludingText": "2026-12-05T06:48:51Z",
+      "summaries": [],
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/actions?format=json"
+      },
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/committees?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 17,
+        "countIncludingWithdrawnCosponsors": 17,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/cosponsors?format=json"
+      },
+      "introducedDate": "2026-09-14",
+      "latestAction": {
+        "actionDate": "2026-12-02",
+        "text": "Motion to proceed to consideration of measure rejected in Senate by Yea-Nay Vote. 46 - 52. Record Vote Number: 285."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/213",
+      "number": "213",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Immigration"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "D000563",
+          "firstName": "Richard",
+          "fullName": "Sen. Durbin, Richard J. [D-IL]",
+          "isByRequest": "N",
+          "lastName": "Durbin",
+          "middleName": "J.",
+          "party": "D",
+          "state": "IL",
+          "url": "https://api.congress.gov/v3/member/D000563?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 6,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/subjects?format=json"
+      },
+      "textVersions": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/text?format=json"
+      },
+      "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by U.S. Immigration and Customs Enforcement of the Department of Homeland Security relating to \"Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media\".",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sjres/213/titles?format=json"
+      },
+      "type": "SJRES",
+      "updateDate": "2026-12-03T19:18:56Z",
+      "updateDateIncludingText": "2026-12-03T19:18:56Z",
+      "summaries": [],
+      "fetchedDate": "2026-12-05"
+    },
+    {
+      "actions": {
+        "count": 10,
+        "url": "https://api.congress.gov/v3/bill/119/sres/979/actions?format=json"
+      },
+      "amendments": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sres/979/amendments?format=json"
+      },
+      "congress": 119,
+      "introducedDate": "2026-12-01",
+      "latestAction": {
+        "actionDate": "2026-12-03",
+        "text": "By unanimous consent agreement, vote 12/7/2026."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/979",
+      "number": "979",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "sponsors": [
+        {
+          "bioguideId": "T000250",
+          "firstName": "John",
+          "fullName": "Sen. Thune, John [R-SD]",
+          "isByRequest": "N",
+          "lastName": "Thune",
+          "party": "R",
+          "state": "SD",
+          "url": "https://api.congress.gov/v3/member/T000250?format=json"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-01T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/sres979/BILLS-119sres979pcs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/sres979/BILLS-119sres979pcs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/sres979/BILLS-119sres979pcs.xml"
+            }
+          ],
+          "type": "Placed on Calendar Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S. Res. 979 Placed on Calendar Senate (PCS)] <DOC> Executive Calendar No. 7 119th CONGRESS 2d Session S. RES. 979 Authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar. _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES December 1, 2026 Mr. Thune submitted the following resolution; which was ordered to lie over, under the rule _______________________________________________________________________ EXECUTIVE RESOLUTION Authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar. Resolved, That it shall be in order to move to proceed to the en bloc consideration of the following nominations on the Executive Calendar: (1) Calendar Number 911: Sean Kaufman, of Georgia, to be Assistant Secretary for Preparedness and Response, Department of Health and Human Services. (2) Calendar Number 920: Irving Dennis, of Ohio, to be Chief Financial Officer, Department of Housing and Urban Development. (3) Calendar Number 922: Brian Johnson, of Ohio, to be Director, Bureau of Consumer Financial Protection for a term of 5 years. (4) Calendar Number 947: John Peter Cronan, of New York, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2029. (5) Calendar Number 948: Jason Manion, of Ohio, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2029. (6) Calendar Number 949: Claire McCusker Murray, of Maryland, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2031. (Reappointment) (7) Calendar Number 950: Luis Felipe Restrepo, of Pennsylvania, to be a Member of the United States Sentencing Commission for a term expiring October 31, 2031. (Reappointment) (8) Calendar Number 951: Joy Lynne Pittman Thorp, of Oklahoma, to be United States Attorney for the Eastern District of Oklahoma for the term of 4 years. (9) Calendar Number 952: Steven Weinhoeft, of Illinois, to be United States Attorney for the Southern District of Illinois for the term of 4 years. (10) Calendar Number 953: William Gerald Hardy, of Alabama, to be United States Marshal for the Northern District of Alabama for the term of 4 years. (11) Calendar Number 954: Philip Lewis III, of Pennsylvania, to be United States Marshal for the Middle District of Pennsylvania for the term of 4 years. (12) Calendar Number 955: Seth Reister, of Florida, to be United States Marshal for the Northern District of Florida for the term of 4 years. (13) Calendar Number 956: Jurgen Ryan Soekhoe, of the District of Columbia, to be United States Marshal for the District of Columbia for the term of 4 years. (14) Calendar Number 957: Ge Bai, of Virginia, to be an Assistant Secretary of Health and Human Services. (15) Calendar Number 958: James Gadwood, of Maryland, to be Chief Counsel for the Internal Revenue Service and an Assistant General Counsel in the Department of the Treasury. (16) Calendar Number 959: Andrew A. De Mello, of Virginia, to be a Judge of the United States Tax Court for a term of 15 years. (17) Calendar Number 960: Gerard Klomp, of Utah, to be Deputy Secretary of Health and Human Services. (18) Calendar Number 961: Douglas Ralph, of Kentucky, to be a Member of the National Mediation Board for a term expiring July 1, 2028. (19) Calendar Number 962: Nicole Saphier, of New Jersey, to be Medical Director in the Regular Corps of the Public Health Service, subject to qualifications therefor as provided by law and regulations, and to be Surgeon General of the Public Health Service for a term of 4 years. (20) Calendar Number 963: Timothy Westlake, of Wisconsin, to be Assistant Secretary for Mental Health and Substance Use, Department of Health and Human Services. (21) Calendar Number 964: Mary Lazare, of Florida, to be Assistant Secretary for Aging, Department of Health and Human Services. (22) Calendar Number 965: Loren E. Sweatt, of Virginia, to be a Member of the National Mediation Board for a term expiring July 1, 2029. (Reappointment) (23) Calendar Number 966: Jeffrey Kaufmann, of Iowa, to be a Member of the Board of Directors of the Federal Agricultural Mortgage Corporation. (24) Calendar Number 971: Carl Bednarski, of Michigan, to be a Member of the Farm Credit Administration Board, Farm Credit Administration, for a term expiring May 21, 2028. (25) Calendar Number 972: Carl Bednarski, of Michigan, to be a Member of the Farm Credit Administration Board, Farm Credit Administration, for a term expiring May 21, 2034. (Reappointment) (26) Calendar Number 973: John Grunewald II, of Oklahoma, to be a Member of the Farm Credit Administration Board, Farm Credit Administration, for a term expiring May 21, 2032. (27) Calendar Number 974: James Russell Middleton, of Virginia, to be a Member of the Farm Credit Administration Board, Farm Credit Administration, for a term expiring October 13, 2030. (28) Calendar Number 975: Gregory Ibach, of Nebraska, to be Under Secretary of Agriculture for Trade and Foreign Agricultural Affairs. (29) Calendar Number 976: Jeffrey Ledbetter, of Virginia, to be Inspector General, Department of Housing and Urban Development. (30) Calendar Number 980: Stephen Husk, of Virginia, to be a Commissioner of the United States Parole Commission for a term of 6 years. (31) Calendar Number 981: Samuel King Lee, of Tennessee, to be United States Attorney for the Eastern District of Tennessee for the term of 4 years. (32) Calendar Number 982: Gretchen C.F. Shappert, of Virginia, to be United States Attorney for the District of Guam and concurrently United States Attorney for the District of the Northern Mariana Islands for the term of 4 years. (33) Calendar Number 983: Robert Troester, of Oklahoma, to be United States Attorney for the Western District of Oklahoma for the term of 4 years. (34) Calendar Num"
+        }
+      ],
+      "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar.",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/sres/979/titles?format=json"
+      },
+      "type": "SRES",
+      "updateDate": "2026-12-04T15:47:27Z",
+      "updateDateIncludingText": "2026-12-04T15:47:27Z",
+      "summaries": [],
+      "fetchedDate": "2026-12-05"
     }
   ]
 }
