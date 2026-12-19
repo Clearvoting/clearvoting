@@ -4,14 +4,78 @@
     119
   ],
   "stats": {
-    "total_votes": 475,
-    "yea_count": 233,
-    "nay_count": 237,
+    "total_votes": 479,
+    "yea_count": 234,
+    "nay_count": 240,
     "not_voting_count": 5,
-    "participation_rate": 98.9
+    "participation_rate": 99.0
   },
   "scorecard": [],
   "votes": [
+    {
+      "bill_number": "H.R. 11270",
+      "bill_id": "119-hr-11270",
+      "one_liner": "Farm, Food, and National Security Act of 2026",
+      "has_plain_summary": false,
+      "vote": "Nay",
+      "date": "2026-12-18T10:03:00",
+      "result": "Bill Passed (88-9)",
+      "policy_area": "Agriculture and Food",
+      "chamber": "Senate",
+      "cbo_deficit_impact": null,
+      "direction": null,
+      "congress": 119,
+      "session": 2,
+      "vote_number": 317
+    },
+    {
+      "bill_number": "H.R. 185",
+      "bill_id": "119-hr-185",
+      "one_liner": "Epstein Files Transparency Act II",
+      "has_plain_summary": false,
+      "vote": "Yea",
+      "date": "2026-12-17T13:15:00",
+      "result": "Veto Overridden (98-1, 2/3 majority required)",
+      "policy_area": "Law",
+      "chamber": "Senate",
+      "cbo_deficit_impact": null,
+      "direction": null,
+      "congress": 119,
+      "session": 2,
+      "vote_number": 316
+    },
+    {
+      "bill_number": "H.R. 11270",
+      "bill_id": "119-hr-11270",
+      "one_liner": "Farm, Food, and National Security Act of 2026",
+      "has_plain_summary": false,
+      "vote": "Nay",
+      "date": "2026-12-17T11:00:00",
+      "result": "Cloture Motion Agreed to (92-7, 3/5 majority required)",
+      "policy_area": "Agriculture and Food",
+      "chamber": "Senate",
+      "cbo_deficit_impact": null,
+      "direction": null,
+      "congress": 119,
+      "session": 2,
+      "vote_number": 315
+    },
+    {
+      "bill_number": "H.R. 11270",
+      "bill_id": "119-hr-11270",
+      "one_liner": "Farm, Food, and National Security Act of 2026",
+      "has_plain_summary": false,
+      "vote": "Nay",
+      "date": "2026-12-14T17:22:00",
+      "result": "Cloture on the Motion to Proceed Agreed to (83-6, 3/5 majority required)",
+      "policy_area": "Agriculture and Food",
+      "chamber": "Senate",
+      "cbo_deficit_impact": null,
+      "direction": null,
+      "congress": 119,
+      "session": 2,
+      "vote_number": 307
+    },
     {
       "bill_number": "H.R. 1520",
       "bill_id": "119-hr-1520",
@@ -7614,6 +7678,7 @@
     }
   ],
   "policy_areas": [
+    "Agriculture and Food",
     "Armed Forces and National Security",
     "Congress",
     "Crime and Law Enforcement",
@@ -7630,6 +7695,7 @@
     "Housing and Community Development",
     "Immigration",
     "International Affairs",
+    "Law",
     "Public Lands and Natural Resources",
     "Science, Technology, Communications",
     "Sports and Recreation",
