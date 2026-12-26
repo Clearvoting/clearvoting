@@ -3127,7 +3127,7 @@
         "name": "Armed Forces and National Security"
       },
       "relatedBills": {
-        "count": 50,
+        "count": 51,
         "url": "https://api.congress.gov/v3/bill/119/s/2296/relatedbills?format=json"
       },
       "sponsors": [
@@ -3201,9 +3201,9 @@
         "url": "https://api.congress.gov/v3/bill/119/s/2296/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-11-03T21:00:06Z",
-      "updateDateIncludingText": "2026-11-03T21:00:06Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T15:35:54Z",
+      "updateDateIncludingText": "2026-12-26T15:35:54Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -11969,7 +11969,7 @@
       "type": "HR",
       "updateDate": "2026-08-10T14:13:39Z",
       "updateDateIncludingText": "2026-08-10T14:13:39Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -15893,7 +15893,7 @@
     },
     {
       "actions": {
-        "count": 22,
+        "count": 26,
         "url": "https://api.congress.gov/v3/bill/119/hr/3937/actions?format=json"
       },
       "committeeReports": [
@@ -15910,8 +15910,8 @@
       "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 100 (Wednesday, June 11, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. TIFFANY:\nH.R. 3937.\nCongress has the power to enact this legislation pursuant\nto the following:\nForest Service land conveyance\n[Page H2656]\n</pre>",
       "introducedDate": "2025-06-11",
       "latestAction": {
-        "actionDate": "2026-07-23",
-        "text": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 494."
+        "actionDate": "2026-12-21",
+        "text": "Message on Senate action sent to the House."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3937",
       "number": "3937",
@@ -15949,6 +15949,25 @@
       ],
       "textVersions": [
         {
+          "date": "2026-12-18T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr3937/BILLS-119hr3937eas.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr3937/BILLS-119hr3937eas.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr3937/BILLS-119hr3937eas.xml"
+            }
+          ],
+          "type": "Engrossed Amendment Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 3937 Engrossed Amendment Senate (EAS)] <DOC> In the Senate of the United States, December 18, 2026. Resolved, That the bill from the House of Representatives (H.R. 3937) entitled ``An Act to provide for the conveyance of certain Federal land in Chequamegon-Nicolet National Forest, and for other purposes.'', do pass with the following AMENDMENTS: (1)On page 4, between lines 22 and 23, insert the following: (e) Disposition and Use of Proceeds.-- (1) In general.--The Secretary shall deposit any amounts received by the Secretary under this section in the fund established under Public Law 90-171 (commonly known as the ``Sisk Act'') (16 U.S.C. 484a). (2) Use.--Amounts deposited under paragraph (1) shall be made available to the Secretary without further appropriation for the acquisition of land or interests in land in the State of Wisconsin. (2)On page 4, line 23, strike [(e)] and insert (f). Attest: Secretary. 119th Congress 2d Session H.R. 3937 _______________________________________________________________________ AMENDMENTS"
+        },
+        {
           "date": "2026-07-23T04:00:00Z",
           "formats": [
             {
@@ -15964,8 +15983,7 @@
               "url": "https://www.congress.gov/119/bills/hr3937/BILLS-119hr3937rs.xml"
             }
           ],
-          "type": "Reported to Senate",
-          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 3937 Reported in Senate (RS)] <DOC> Calendar No. 494 119th CONGRESS 2d Session H. R. 3937 _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES July 23, 2025 Received; read twice and referred to the Committee on Energy and Natural Resources July 23, 2026 Reported by Mr. Lee, without amendment _______________________________________________________________________ AN ACT To provide for the conveyance of certain Federal land in Chequamegon- Nicolet National Forest, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Wabeno Economic Development Act''. SEC. 2. CONVEYANCE OF CERTAIN NATIONAL FOREST SYSTEM LAND IN THE CHEQUAMEGON-NICOLET NATIONAL FOREST TO TONY'S WABENO REDI-MIX, LLC. (a) Conveyance Required.--If, during the 180-day period beginning on the date of Federal approval of the appraisal under subsection (d), Tony's Wabeno Redi-Mix, LLC submits to the Secretary an offer to acquire the property described in subsection (b) for market value, as determined by such appraisal, the Secretary shall, not later than 180 days after receiving such offer, convey to Tony's Wabeno Redi-Mix, LLC all right, title, and interest of the United States, including mineral rights, in and to the property described in subsection (b). (b) Description of Property.-- (1) In general.--The property referred to in subsection (a) is the parcel of real property, including all land and improvements, generally depicted as ``Federal Parcel to be Conveyed'' on the Map, consisting of approximately 14 acres of National Forest System land located in the Chequamegon-Nicolet National Forest in Wisconsin. (2) Map.-- (A) Minor errors.--The Secretary may correct minor errors in the Map. (B) Availability.--A copy of the Map shall be on file and available for public inspection in the appropriate office of the Forest Service. (3) Survey.--The exact acreage and legal description of the National Forest System land to be conveyed under subsection (a) shall be determined by a survey satisfactory to the Secretary. (c) Terms and Conditions of the Conveyance.-- (1) Requirements.--The conveyance under subsection (a) shall be-- (A) subject to valid existing rights; (B) made by quitclaim deed; and (C) subject to such other terms and conditions as the Secretary considers to be appropriate to protect the interests of the United States. (2) Costs.--As a condition of the conveyance under subsection (a), Tony's Wabeno Redi-Mix, LLC shall pay to the Secretary-- (A) an amount equal to the market value of the land to be conveyed under subsection (a), as determined by the appraisal under subsection (d); and (B) all costs associated with the conveyance, including the cost of-- (i) a survey, if necessary, under subsection (b)(3); (ii) conducting the appraisal under subsection (d); and (iii) any environmental analysis or resource survey required under Federal law. (d) Appraisal.-- (1) In general.--Not later than 300 days after the date of enactment of this Act, the Secretary shall complete an appraisal to determine the market value of the land to be conveyed under subsection (a). (2) Standards.--The appraisal under paragraph (1) shall be conducted in accordance with-- (A) the Uniform Appraisal Standards for Federal Land Acquisitions; and (B) the Uniform Standards of Professional Appraisal Practice. (e) Definitions.--In this section: (1) Map.--The term ``Map'' means the map entitled ``Conveyance of Federal Parcel Chequamegon-Nicolet National Forest'' and dated September 27, 2023. (2) Secretary.--The term ``Secretary'' means the Secretary of Agriculture, acting through the Chief of the Forest Service. SEC. 3. COMPREHENSIVE REVIEW OF FEDERAL PERMITTING PROCESSES FOR STONE, SAND, AND GRAVEL DEVELOPMENT ON FEDERAL LANDS. (a) Review.--The Secretary of the Interior, in consultation with the heads of other relevant Federal agencies, industry stakeholders, and State permitting authorities, shall conduct a comprehensive review of the Federal permitting processes for the development of stone, sand, and gravel on Federal lands. (b) Report.--Not later than 180 days after the date of enactment of this Act, the Secretary of the Interior, in consultation with the entities referred to in subsection (a), shall submit to the Committee on Natural Resources of the House of Representatives and the Committee on Energy and Natural Resources of the Senate, and make publicly available on the website of the Department of the Interior a report that includes-- (1) a detailed description of the current Federal permitting process for stone, sand, and gravel development, including average timelines from initial application to final approval; (2) an analysis identifying potential inefficiencies and duplicative steps in such permitting process and the impact of such inefficiencies and duplicative steps on project timelines; (3) the Secretary's recommendations for legislative or administrative actions to streamline such permitting process; and (4) a summary of the economic impacts associated with current permitting timelines under such permitting process, specifically focusing on the stone, sand, and gravel sectors. Calendar No. 494 119th CONGRESS 2d Session H. R. 3937 _______________________________________________________________________ AN ACT To provide for the conveyance of certain Federal land in Chequamegon- Nicolet National Forest, and for other purposes. _______________________________________________________________________ July 23, 2026 Reported without amendment"
+          "type": "Reported to Senate"
         },
         {
           "date": "2025-07-23T04:00:00Z",
@@ -16028,8 +16046,8 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/3937/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-03T20:21:07Z",
-      "updateDateIncludingText": "2026-11-03T20:21:07Z",
+      "updateDate": "2026-12-26T15:35:46Z",
+      "updateDateIncludingText": "2026-12-26T15:35:46Z",
       "cboCostEstimates": [
         {
           "description": "As reported by the Senate Committee on Energy and Natural Resources on July 23, 2026",
@@ -16038,7 +16056,15 @@
           "url": "https://www.cbo.gov/publication/62897"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26",
+      "amendments": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3937/amendments?format=json"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/3937/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -16168,7 +16194,7 @@
       "type": "HR",
       "updateDate": "2026-07-10T23:58:21Z",
       "updateDateIncludingText": "2026-07-13T18:37:49Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -16722,7 +16748,7 @@
       "type": "HR",
       "updateDate": "2026-07-18T00:00:29Z",
       "updateDateIncludingText": "2026-07-18T00:00:29Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -19924,10 +19950,121 @@
           "versionCode": "00"
         }
       ],
-      "textVersions": {
-        "count": 6,
-        "url": "https://api.congress.gov/v3/bill/119/hr/973/text?format=json"
-      },
+      "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
+        {
+          "date": "2025-04-29T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rds.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rds.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rds.xml"
+            }
+          ],
+          "type": "Received in Senate"
+        },
+        {
+          "date": "2025-04-28T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973eh.xml"
+            }
+          ],
+          "type": "Engrossed in House"
+        },
+        {
+          "date": "2025-04-24T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        },
+        {
+          "date": "2025-02-04T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr973/BILLS-119hr973ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        },
+        {
+          "date": "2026-12-10T04:59:59Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/plaws/publ156/PLAW-119publ156.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/plaws/publ156/PLAW-119publ156.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/plaws/publ156/PLAW-119publ156_uslm.xml"
+            }
+          ],
+          "type": "Public Law",
+          "text": "[119th Congress Public Law 156] [From the U.S. Government Publishing Office] [[Page 140 STAT. 1324]] Public Law 119-156 119th Congress An Act To establish consumer standards for lithium-ion batteries. <<NOTE: Dec. 9, 2026 - [H.R. 973]>> Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, <<NOTE: Setting Consumer Standards for Lithium-Ion Batteries Act.>> SECTION 1. <<NOTE: 15 USC 2051 note.>> SHORT TITLE. This Act may be cited as the ``Setting Consumer Standards for Lithium-Ion Batteries Act''. SEC. 2. <<NOTE: 15 USC 2056g.>> CONSUMER PRODUCT SAFETY STANDARD FOR CERTAIN BATTERIES. (a) <<NOTE: Deadline.>> Consumer Product Safety Standard Required.--Not later than 180 days after the date of the enactment of this Act, the Consumer Product Safety Commission (referred to in this section as the ``Commission'') shall promulgate, under section 553 of title 5, United States Code, the provisions of ANSI/CAN/UL 2271-Standard for Batteries for Use in Light Electric Vehicle Applications, ANSI/CAN/ UL 2849-Standard for Safety for Electrical Systems for eBikes, and ANSI/ CA/UL 2272-Standard for Electrical Systems for Personal E-Mobility Devices, as in effect on the date of enactment of this Act, as final consumer product safety standards. (b) Consumer Product Safety Commission Determination of Scope.--In adopting the standards under subsection (a), the Commission shall limit the application of such standards to consumer products as defined in section 3(a)(5) of the Consumer Product Safety Act (15 U.S.C. 2052(a)(5)). (c) Revision of Voluntary Standards.-- (1) Notice to commission.--If the provisions of ANSI/CAN/UL 2271-Standard for Batteries for Use in Light Electric Vehicle Applications, ANSI/CAN/UL 2849-Standard for Safety for Electrical Systems for eBikes, or ANSI/CAN/UL 2272-Standard for Electrical Systems for Personal E-Mobility Devices, are revised following the enactment of this Act, the organization that revised the requirements of such standard shall notify the Commission after the final approval of the revision. (2) <<NOTE: Effective date. Notification. Deadline. Determination.>> Treatment of revision.--The revised voluntary standard shall be considered to be a consumer product safety standard issued by the Commission under section 9 of the Consumer Product Safety Act (15 U.S.C. 2058), effective 180 days after the date on which the organization notifies the Commission (or such later date specified by the Commission in the Federal Register) unless, within 90 days after receiving that notice, the Commission notifies the organization that it has determined that the proposed revision, in whole or in [[Page 140 STAT. 1325]] part, does not improve the safety of the consumer product covered by the standard and that the Commission is retaining the existing consumer product safety standard. (d) Treatment of Standard.--A standard promulgated under this section, including a revision of such standard adopted by the Commission, shall be treated as a consumer product safety rule promulgated under section 9 of the Consumer Product Safety Act (15 U.S.C. 2058). (e) Report to Congress.-- (1) <<NOTE: Time period.>> In general.--Not later than 5 years after the date of enactment of this Act, the Commission shall submit to the Committee on Commerce, Science, and Transportation of the Senate and the Committee on Energy and Commerce of the House of Representatives, a report regarding fires, explosions, and other hazards relating to lithium-ion batteries used in micromobility products during the period beginning on the date of enactment of this Act and ending on the report date. (2) Content.--The report required by paragraph (1) shall describe, at a minimum-- (A) the source of the information that was provided to the Commission regarding the fire, explosion, or other hazard; (B) the make and model of the lithium-ion battery and micromobility product that resulted in a fire, explosion, or other hazard, if known; (C) whether a lithium-ion battery involved in a fire, explosion, or other hazard complied with the standard required by this section, if known; and (D) if known, the manufacturer and country of manufacture of a lithium-ion battery that resulted in a fire, explosion, or other hazard. Approved December 9, 2026. LEGISLATIVE HISTORY--H.R. 973 (S. 389): --------------------------------------------------------------------------- HOUSE REPORTS: No. 119-77 (Comm. on Energy and Commerce). SENATE REPORTS: No. 119-50 (Comm. on Commerce, Science, and Transportation) accompanying S. 389. CONGRESSIONAL RECORD: Vol. 171 (2025): Apr. 28, considered and passed House. Vol. 172 (2026): Nov. 19, considered and passed Senate. <all>"
+        }
+      ],
       "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
       "titles": {
         "count": 7,
@@ -20691,7 +20828,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:24:27Z",
       "updateDateIncludingText": "2026-07-19T00:19:54Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -21182,7 +21319,7 @@
           "versionCode": "00"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -21389,7 +21526,7 @@
       "updateDate": "2026-07-11T21:09:29Z",
       "updateDateIncludingText": "2026-07-19T00:21:17Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -23279,7 +23416,7 @@
         "name": "Congress"
       },
       "relatedBills": {
-        "count": 11,
+        "count": 10,
         "url": "https://api.congress.gov/v3/bill/119/hres/672/relatedbills?format=json"
       },
       "sponsors": [
@@ -23356,7 +23493,7 @@
           "versionCode": "07"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -72398,7 +72535,7 @@
         "name": "Water Resources Development"
       },
       "relatedBills": {
-        "count": 4,
+        "count": 5,
         "url": "https://api.congress.gov/v3/bill/119/hr/131/relatedbills?format=json"
       },
       "sponsors": [
@@ -72530,9 +72667,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/131/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-13T23:55:48Z",
-      "updateDateIncludingText": "2026-11-13T23:55:48Z",
-      "fetchedDate": "2026-12-19"
+      "updateDate": "2026-12-23T09:06:13Z",
+      "updateDateIncludingText": "2026-12-23T09:06:13Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -72573,7 +72710,7 @@
         "name": "Environmental Protection"
       },
       "relatedBills": {
-        "count": 6,
+        "count": 7,
         "url": "https://api.congress.gov/v3/bill/119/hr/1366/relatedbills?format=json"
       },
       "sponsors": [
@@ -72684,9 +72821,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1366/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-14T00:31:08Z",
-      "updateDateIncludingText": "2026-11-14T00:31:08Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-03T16:18:01Z",
+      "updateDateIncludingText": "2026-12-03T16:18:01Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -72844,7 +72981,7 @@
         "count": 1,
         "url": "https://api.congress.gov/v3/bill/119/hr/1531/relatedbills?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -73286,7 +73423,7 @@
       "updateDate": "2026-09-08T19:31:27Z",
       "updateDateIncludingText": "2026-09-08T19:31:27Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -73335,7 +73472,7 @@
         "name": "Energy"
       },
       "relatedBills": {
-        "count": 2,
+        "count": 6,
         "url": "https://api.congress.gov/v3/bill/119/hr/1949/relatedbills?format=json"
       },
       "sponsors": [
@@ -73445,9 +73582,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1949/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-07-17T23:59:48Z",
-      "updateDateIncludingText": "2026-07-17T23:59:48Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T15:50:25Z",
+      "updateDateIncludingText": "2026-12-26T15:50:25Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -73588,9 +73725,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/2189/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-07-18T00:02:40Z",
-      "updateDateIncludingText": "2026-09-17T16:27:22Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T15:50:23Z",
+      "updateDateIncludingText": "2026-12-26T15:50:23Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -73640,7 +73777,7 @@
         "name": "Labor and Employment"
       },
       "relatedBills": {
-        "count": 2,
+        "count": 5,
         "url": "https://api.congress.gov/v3/bill/119/hr/2262/relatedbills?format=json"
       },
       "sponsors": [
@@ -73714,9 +73851,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/2262/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-05T21:42:13Z",
-      "updateDateIncludingText": "2026-11-05T21:42:13Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-23T02:41:17Z",
+      "updateDateIncludingText": "2026-12-23T02:41:17Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -74237,9 +74374,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/261/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:03:40Z",
-      "updateDateIncludingText": "2026-09-08T18:03:40Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T15:50:23Z",
+      "updateDateIncludingText": "2026-12-26T15:50:23Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -75355,7 +75492,7 @@
         "name": "Energy"
       },
       "relatedBills": {
-        "count": 2,
+        "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hr/3109/relatedbills?format=json"
       },
       "sponsors": [
@@ -75466,9 +75603,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/3109/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-15T17:53:14Z",
+      "updateDateIncludingText": "2026-12-15T17:53:14Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -75622,7 +75759,7 @@
       "type": "HR",
       "updateDate": "2026-02-05T04:23:16Z",
       "updateDateIncludingText": "2026-07-13T20:13:03Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -76899,7 +77036,7 @@
         "name": "Energy"
       },
       "relatedBills": {
-        "count": 2,
+        "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hr/3617/relatedbills?format=json"
       },
       "sponsors": [
@@ -77009,9 +77146,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/3617/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-17T18:25:24Z",
+      "updateDateIncludingText": "2026-12-17T18:25:24Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -77796,7 +77933,7 @@
       "type": "HR",
       "updateDate": "2026-10-14T18:14:47Z",
       "updateDateIncludingText": "2026-10-14T18:14:47Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -78256,7 +78393,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:09:59Z",
       "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -79191,9 +79328,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/4626/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T14:50:27Z",
+      "updateDateIncludingText": "2026-12-26T14:50:27Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -79238,7 +79375,7 @@
         "name": "Energy"
       },
       "relatedBills": {
-        "count": 1,
+        "count": 2,
         "url": "https://api.congress.gov/v3/bill/119/hr/4758/relatedbills?format=json"
       },
       "sponsors": [
@@ -79349,9 +79486,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/4758/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:09:59Z",
-      "updateDateIncludingText": "2026-09-08T18:09:59Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-17T18:55:51Z",
+      "updateDateIncludingText": "2026-12-17T18:55:51Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -79925,7 +80062,7 @@
       "type": "HR",
       "updateDate": "2026-07-11T15:58:18Z",
       "updateDateIncludingText": "2026-07-13T18:49:45Z",
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -80069,7 +80206,7 @@
       "type": "HR",
       "updateDate": "2026-06-11T23:26:34Z",
       "updateDateIncludingText": "2026-07-13T18:50:16Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -80731,7 +80868,7 @@
           "versionCode": "07"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -81385,7 +81522,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:08:35Z",
       "updateDateIncludingText": "2026-09-08T18:08:35Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -81620,9 +81757,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/6329/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-02-28T06:38:19Z",
-      "updateDateIncludingText": "2026-07-13T19:01:29Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-11-17T21:46:33Z",
+      "updateDateIncludingText": "2026-11-17T21:46:33Z",
+      "fetchedDate": "2026-12-26",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/6329/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -81936,7 +82077,7 @@
       "type": "HR",
       "updateDate": "2026-06-11T23:26:38Z",
       "updateDateIncludingText": "2026-07-13T19:02:55Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -82186,7 +82327,7 @@
     },
     {
       "actions": {
-        "count": 17,
+        "count": 28,
         "url": "https://api.congress.gov/v3/bill/119/hr/6504/actions?format=json"
       },
       "cboCostEstimates": [
@@ -82216,8 +82357,9 @@
       },
       "introducedDate": "2025-12-09",
       "latestAction": {
-        "actionDate": "2026-01-13",
-        "text": "Received in the Senate and Read twice and referred to the Committee on Finance."
+        "actionDate": "2026-12-21",
+        "actionTime": "16:41:56",
+        "text": "On motion that the House suspend the rules and agree to the Senate amendments Failed by the Yeas and Nays: (2/3 required): 182 - 150 (Roll no. 383)."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6504",
       "number": "6504",
@@ -82227,7 +82369,7 @@
         "name": "Foreign Trade and International Finance"
       },
       "relatedBills": {
-        "count": 1,
+        "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hr/6504/relatedbills?format=json"
       },
       "sponsors": [
@@ -82259,6 +82401,25 @@
       ],
       "textVersions": [
         {
+          "date": "2026-12-11T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr6504/BILLS-119hr6504eas.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr6504/BILLS-119hr6504eas.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr6504/BILLS-119hr6504eas.xml"
+            }
+          ],
+          "type": "Engrossed Amendment Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 6504 Engrossed Amendment Senate (EAS)] <DOC> In the Senate of the United States, December 11 (legislative day, December 9), 2026. Resolved, That the bill from the House of Representatives (H.R. 6504) entitled ``An Act to extend duty-free treatment provided with respect to imports from Haiti under the Caribbean Basin Economic Recovery Act, and for other purposes.'', do pass with the following AMENDMENTS: Strike all after the enacting clause and insert the following: SECTION 1. TREATMENT OF TEXAS SMOKEHOUSE CREEK FIRE AND TEXAS WINDY DEUCE FIRE AS QUALIFIED WILDFIRE DISASTERS. For purposes of section 139M of the Internal Revenue Code of 1986-- (1) the Texas Smokehouse Creek Fire with respect to which a Fire Management Assistance Declaration was issued on February 27, 2024, and the Texas Windy Deuce Fire with respect to which a Fire Management Assistance Declaration was issued on such date shall be treated as qualified wildfire disasters, and (2) any amount described in section 139M(b)(1) of such Code which is received in a taxable year beginning after December 31, 2023, and before January 1, 2026, as a result of such fires shall be treated as a payment received in a taxable year beginning after December 31, 2025, solely for purposes of applying section 3(c) of the Doug LaMalfa Federal Disaster Tax Relief Certainty Act. Amend the title so as to read: ``An Act to treat amounts received as a result of the Texas Smokehouse Creek Fire and the Texas Windy Deuce Fire as qualified wildfire relief payments.''. Attest: Secretary. 119th CONGRESS 2d Session H.R. 6504 _______________________________________________________________________ AMENDMENTS"
+        },
+        {
           "date": "2026-01-13T05:00:00Z",
           "formats": [
             {
@@ -82274,8 +82435,7 @@
               "url": "https://www.congress.gov/119/bills/hr6504/BILLS-119hr6504rfs.xml"
             }
           ],
-          "type": "Referred in Senate",
-          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 6504 Referred in Senate (RFS)] &lt;DOC&gt; 119th CONGRESS 2d Session H. R. 6504 _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES January 13, 2026 Received; read twice and referred to the Committee on Finance _______________________________________________________________________ AN ACT To extend duty-free treatment provided with respect to imports from Haiti under the Caribbean Basin Economic Recovery Act, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Haiti Economic Lift Program Extension Act''. SEC. 2. EXTENSION OF SPECIAL RULES FOR HAITI UNDER CARIBBEAN BASIN ECONOMIC RECOVERY ACT. Section 213A of the Caribbean Basin Economic Recovery Act (19 U.S.C. 2703a) is amended-- (1) in subsection (b)-- (A) in paragraph (1)-- (i) by amending subparagraph (B)(v)(I) to read as follows: ``(I) Applicable percentage.--The term `applicable percentage' means 60 percent or more on and after December 20, 2017.''; and (ii) by amending subparagraph (C) to read as follows: ``(C) Quantitative limitations.--The preferential treatment described in subparagraph (A) shall be extended, during each period after the initial applicable 1-year period, to not more than 1.25 percent of the aggregate square meter equivalents of all apparel articles imported into the United States in the most recent 12-month period for which data are available.''; and (B) in paragraph (2), by striking ``in each of the 16 succeeding 1-year periods'' each place it appears and inserting ``in any of the succeeding 1-year periods''; and (2) by amending subsection (h) to read as follows: ``(h) Termination.--The duty-free treatment provided under this section shall remain in effect until December 31, 2028.''. SEC. 3. RESTORATION OF ELIGIBILITY OF CERTAIN ARTICLES FOR PREFERENTIAL TREATMENT. (a) In General.--The President shall proclaim such modifications to the Harmonized Tariff Schedule of the United States as may be necessary to restore the eligibility of articles described in subsection (b) for preferential treatment under section 213A of the Caribbean Basin Economic Recovery Act (19 U.S.C. 2703a). (b) Articles Described.--An article described in this subsection is an article that-- (1) was eligible for preferential treatment under section 213A of the Caribbean Basin Economic Recovery Act (19 U.S.C. 2703a) on December 20, 2006; and (2) became ineligible for such treatment after that date and before the date of the enactment of this Act as a result of revisions to the Harmonized Tariff Schedule. (c) Effective Date of Proclamation.--A proclamation under subsection (a) shall take effect not earlier than 2 business days after the President submits to the Committee on Finance of the Senate and the Committee on Ways and Means of the House of Representatives a report on the proclamation and the reasons for the modifications to the Harmonized Tariff Schedule under the proclamation. SEC. 4. RETROACTIVE APPLICATION. (a) In General.--Notwithstanding section 514 of the Tariff Act of 1930 (19 U.S.C. 1514) or any other provision of law, and subject to paragraph (2), any entry of a covered article to which duty-free treatment or other preferential treatment under the Caribbean Basin Economic Recovery Act (19 U.S.C. 2701 et seq.) would have applied if the entry had been made before September 30, 2025, that was made-- (1) on or after September 30, 2025, and (2) before the date of the enactment of this Act, shall be liquidated or reliquidated as though such entry occurred on the date of the enactment of this Act. (b) Requests.--A liquidation or reliquidation may be made under paragraph (1) with respect to an entry only if a request therefor is filed with the Commissioner of U.S. Customs and Border Protection not later than 180 days after the date of the enactment of this Act that contains sufficient information to enable such Commissioner-- (1) to locate the entry; or (2) to reconstruct the entry if it cannot be located. (c) Payment of Amounts Owed.--Any amounts owed by the United States pursuant to the liquidation or reliquidation of an entry of a covered article under paragraph (1) shall be paid, without interest of any kind, not later than 90 days after the date of the liquidation or reliquidation (as the case may be). (d) Definitions.--In this section: (1) Covered article.--The term ``covered article'' means an article from Haiti. (2) Entry.--The term ``entry'' includes a withdrawal from warehouse for consumption. Passed the House of Representatives January 12, 2026. Attest: KEVIN F. MCCUMBER, Clerk."
+          "type": "Referred in Senate"
         },
         {
           "date": "2026-01-12T05:00:00Z",
@@ -82332,15 +82492,19 @@
           "type": "Introduced in House"
         }
       ],
-      "title": "Haiti Economic Lift Program Extension Act",
+      "title": "An act to treat amounts received as a result of the Texas Smokehouse Creek Fire and the Texas Windy Deuce Fire as qualified wildfire relief payments.",
       "titles": {
-        "count": 7,
+        "count": 8,
         "url": "https://api.congress.gov/v3/bill/119/hr/6504/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-06-11T05:06:22Z",
-      "updateDateIncludingText": "2026-07-13T19:03:27Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-22T22:28:44Z",
+      "updateDateIncludingText": "2026-12-22T22:28:44Z",
+      "fetchedDate": "2026-12-26",
+      "amendments": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/hr/6504/amendments?format=json"
+      }
     },
     {
       "actions": {
@@ -83051,7 +83215,7 @@
       "type": "HR",
       "updateDate": "2026-06-11T05:06:24Z",
       "updateDateIncludingText": "2026-07-13T19:12:01Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -83165,7 +83329,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T19:31:27Z",
       "updateDateIncludingText": "2026-09-08T19:31:27Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -83722,7 +83886,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T19:31:27Z",
       "updateDateIncludingText": "2026-09-08T19:31:27Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84031,7 +84195,7 @@
       "type": "HR",
       "updateDate": "2026-02-05T04:08:16Z",
       "updateDateIncludingText": "2026-07-19T00:15:34Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84359,7 +84523,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1032/subjects?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84450,7 +84614,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1042/subjects?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84562,7 +84726,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1057/subjects?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84671,7 +84835,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1075/subjects?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84779,7 +84943,7 @@
         "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1095/subjects?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84883,7 +85047,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:59:40Z",
       "updateDateIncludingText": "2026-07-19T00:16:33Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -84963,7 +85127,7 @@
           "versionCode": "00"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85174,7 +85338,7 @@
           "versionCode": "07"
         }
       ],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85275,7 +85439,7 @@
       "updateDate": "2026-07-11T20:39:32Z",
       "updateDateIncludingText": "2026-07-19T00:24:14Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85462,7 +85626,7 @@
       "type": "HRES",
       "updateDate": "2026-06-29T11:28:27Z",
       "updateDateIncludingText": "2026-07-13T18:33:50Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85562,7 +85726,7 @@
       "updateDate": "2026-07-10T14:58:30Z",
       "updateDateIncludingText": "2026-07-13T18:33:50Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85773,7 +85937,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T20:24:37Z",
       "updateDateIncludingText": "2026-07-19T00:25:32Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -85900,7 +86064,7 @@
         "name": "Congress"
       },
       "relatedBills": {
-        "count": 18,
+        "count": 17,
         "url": "https://api.congress.gov/v3/bill/119/hres/879/relatedbills?format=json"
       },
       "sponsors": [
@@ -85968,7 +86132,7 @@
       "updateDate": "2026-07-10T14:58:30Z",
       "updateDateIncludingText": "2026-07-13T18:33:51Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -87440,7 +87604,7 @@
       "type": "S",
       "updateDate": "2026-09-08T18:03:40Z",
       "updateDateIncludingText": "2026-09-08T18:03:40Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -88096,13 +88260,13 @@
         "url": "https://api.congress.gov/v3/bill/119/sjres/104/titles?format=json"
       },
       "type": "SJRES",
-      "updateDate": "2026-05-13T20:21:18Z",
-      "updateDateIncludingText": "2026-05-13T20:21:18Z",
+      "updateDate": "2026-12-07T16:58:23Z",
+      "updateDateIncludingText": "2026-12-07T16:58:23Z",
       "relatedBills": {
-        "count": 15,
+        "count": 17,
         "url": "https://api.congress.gov/v3/bill/119/sjres/104/relatedbills?format=json"
       },
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -97029,9 +97193,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/1958/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-08-10T11:51:27Z",
-      "updateDateIncludingText": "2026-08-10T11:51:27Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T14:50:27Z",
+      "updateDateIncludingText": "2026-12-26T14:50:27Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -97176,7 +97340,7 @@
       "type": "HR",
       "updateDate": "2026-09-08T18:03:40Z",
       "updateDateIncludingText": "2026-09-08T18:03:40Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -97225,7 +97389,7 @@
         "name": "Public Lands and Natural Resources"
       },
       "relatedBills": {
-        "count": 3,
+        "count": 7,
         "url": "https://api.congress.gov/v3/bill/119/hr/556/relatedbills?format=json"
       },
       "sponsors": [
@@ -97336,9 +97500,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/556/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:12:22Z",
-      "updateDateIncludingText": "2026-09-08T18:12:22Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-26T15:35:53Z",
+      "updateDateIncludingText": "2026-12-26T15:35:53Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -97446,7 +97610,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:59:40Z",
       "updateDateIncludingText": "2026-07-19T00:16:41Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -141820,7 +141984,7 @@
       "updateDate": "2026-06-16T14:42:04Z",
       "updateDateIncludingText": "2026-06-16T14:42:04Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -186357,7 +186521,7 @@
       "type": "HR",
       "updateDate": "2026-06-24T14:23:29Z",
       "updateDateIncludingText": "2026-07-30T16:27:18Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -186500,9 +186664,13 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/6422/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-09-08T18:12:22Z",
-      "updateDateIncludingText": "2026-09-08T18:12:22Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-22T22:35:39Z",
+      "updateDateIncludingText": "2026-12-22T22:35:39Z",
+      "fetchedDate": "2026-12-26",
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/hr/6422/relatedbills?format=json"
+      }
     },
     {
       "actions": {
@@ -186858,7 +187026,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:54:20Z",
       "updateDateIncludingText": "2026-07-19T00:16:46Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -186966,7 +187134,7 @@
       "type": "HRES",
       "updateDate": "2026-07-11T21:54:20Z",
       "updateDateIncludingText": "2026-07-19T00:16:48Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -222963,7 +223131,7 @@
       "type": "S",
       "updateDate": "2026-03-12T15:09:20Z",
       "updateDateIncludingText": "2026-03-12T15:09:20Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -223146,7 +223314,7 @@
       "type": "S",
       "updateDate": "2026-03-30T18:55:08Z",
       "updateDateIncludingText": "2026-03-30T18:55:08Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -223237,7 +223405,7 @@
       "type": "S",
       "updateDate": "2026-03-12T15:10:00Z",
       "updateDateIncludingText": "2026-03-12T15:10:00Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -223320,7 +223488,7 @@
       "type": "S",
       "updateDate": "2026-03-12T15:10:01Z",
       "updateDateIncludingText": "2026-07-30T16:27:18Z",
-      "fetchedDate": "2026-11-14"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -226065,10 +226233,121 @@
           "versionCode": "55"
         }
       ],
-      "textVersions": {
-        "count": 6,
-        "url": "https://api.congress.gov/v3/bill/119/hr/2478/text?format=json"
-      },
+      "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
+        {
+          "date": "2026-07-13T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rfs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rfs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rfs.xml"
+            }
+          ],
+          "type": "Referred in Senate"
+        },
+        {
+          "date": "2026-06-25T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478eh.xml"
+            }
+          ],
+          "type": "Engrossed in House"
+        },
+        {
+          "date": "2025-11-04T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478rh.xml"
+            }
+          ],
+          "type": "Reported in House"
+        },
+        {
+          "date": "2025-03-27T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478ih.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478ih.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2478/BILLS-119hr2478ih.xml"
+            }
+          ],
+          "type": "Introduced in House"
+        },
+        {
+          "date": "2026-12-10T04:59:59Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/plaws/publ159/PLAW-119publ159.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/plaws/publ159/PLAW-119publ159.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/plaws/publ159/PLAW-119publ159_uslm.xml"
+            }
+          ],
+          "type": "Public Law",
+          "text": "[119th Congress Public Law 159] [From the U.S. Government Publishing Office] [[Page 1327]] FINANCIAL EXPLOITATION PREVENTION ACT OF 2025 [[Page 140 STAT. 1328]] Public Law 119-159 119th Congress An Act To amend the Investment Company Act of 1940 to postpone the date of payment or satisfaction upon redemption of certain securities in the case of the financial exploitation of specified adults, and for other purposes. <<NOTE: Dec. 9, 2026 - [H.R. 2478]>> Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, <<NOTE: Financial Exploitation Prevention Act of 2025.>> SECTION 1. <<NOTE: 15 USC 80a-51 note.>> SHORT TITLE. This Act may be cited as the ``Financial Exploitation Prevention Act of 2025''. SEC. 2. REDEMPTION OF CERTAIN SECURITIES POSTPONED. (a) In General.--Section 22 of the Investment Company Act of 1940 (15 U.S.C. 80a-22) is amended by adding at the end the following: ``(h) Requirements With Respect to Non-institutional Direct At-fund Accounts.-- ``(1) <<NOTE: Notification.>> Election.-- ``(A) In general.--A registered open-end investment company and a transfer agent described under paragraph (2) may elect to comply with the requirements under paragraph (2) and subsection (i) by notifying the Commission of such election. ``(B) <<NOTE: Applicability.>> Effect of election.--Paragraph (2) and subsection (i) shall only apply to a registered open-end investment company and a transfer agent that have made the election under subparagraph (A). ``(2) Requirements.--In the case of a customer who is a holder of a non-institutional account held directly with a registered open-end investment company and serviced by a transfer agent (a `direct-at-fund account'), the company and transfer agent shall-- ``(A) request from such customer the name and contact information of at least one individual who-- ``(i) is at the time of such request an adult; and ``(ii) may be contacted with respect to such account; ``(B) <<NOTE: Records.>> document and retain the information received pursuant to subparagraph (A); and ``(C) disclose to such customer in writing (including through electronic delivery) that such company or transfer agent may contact an individual specified pursuant to subparagraph (A) with respect to the account of such customer to-- ``(i) address possible financial exploitation of such customer; [[Page 140 STAT. 1329]] ``(ii) confirm the contact information or health status of the customer; or ``(iii) identify any legal guardian, executor, trustee, or holder of a power of attorney of the customer. ``(i) Redemption of Certain Securities Postponed.-- ``(1) In general.--Notwithstanding subsection (e), a registered open-end investment company or a transfer agent acting on behalf of such company may postpone the date of payment or satisfaction upon redemption of any redeemable security in accordance with its terms for more than seven days after the tender of such security to such company or its agent designated for that purpose for redemption if such company or agent reasonably believes that-- ``(A) the redemption is requested by a security holder who is a specified adult; and ``(B) financial exploitation has occurred, is occurring, or has been attempted with respect to such redemption. ``(2) Duration.-- ``(A) In general.--Except as provided in subparagraphs (B) and (C), a registered open-end investment company or a transfer agent acting on behalf of such company may postpone the date of payment or satisfaction upon redemption of a redeemable security under paragraph (1) for a period of not more than 15 business days. ``(B) Extension upon determination of exploitation.--The period described in subparagraph (A) may be extended by an additional 10 business days if the registered open-end investment company or a transfer agent acting on behalf of such company-- ``(i) reasonably believes that-- ``(I) the redemption is requested by a security holder who is a specified adult; and ``(II) financial exploitation has occurred, is occurring, or has been attempted with respect to such redemption; ``(ii) <<NOTE: Deadline. Determination. Notificatio n.>> subject to subparagraph (D), not later than 2 days after making a determination under clause (i), notifies the individuals specified by such security holder under subsection (h)(2)(A) in writing (including through electronic delivery) of the extension of the period described in subparagraph (A) under this subparagraph and the reason for such extension; ``(iii) <<NOTE: Review.>> initiates an internal review of the facts and circumstances relating to the determination under clause (i); ``(iv) holds amounts related to the delayed payment or satisfaction upon redemption of the redeemable security in a demand deposit account; and ``(v) <<NOTE: Records.>> documents and retains records related to carrying out clause (iv) and includes such records in the first required account statement of the security holder provided after the date on which the determination is made under clause (i). ``(C) Extension by government.--A State regulator, administrative agency of competent jurisdiction, or court of competent jurisdiction may extend the period described in subparagraph (A). [[Page 140 STAT. 1330]] ``(D) Notification.-- ``(i) Exception.--Subparagraph (B)(ii) shall not apply if a registered open-end investment company or transfer agent acting on behalf of such company reasonably believes that an individual required to be notified under such subparagraph is, has been, or will subject the security holder who identified such individual under subsection (h)(2)(A) to financial exploitation. ``(ii) Reasonable efforts.--An open-end investment company or transfer agent acting on behalf of such company shall be considered in compliance with subparagraph (B)(ii) if such company or transfer agent makes a reasonable effort to contact the individuals specified by a security holder under subsection (h)(2)(A). ``(E) Internal procedures.--A"
+        }
+      ],
       "title": "Financial Exploitation Prevention Act of 2025",
       "titles": {
         "count": 8,
@@ -231934,11 +232213,11 @@
     },
     {
       "actions": {
-        "count": 12,
+        "count": 13,
         "url": "https://api.congress.gov/v3/bill/119/s/4784/actions?format=json"
       },
       "amendments": {
-        "count": 885,
+        "count": 886,
         "url": "https://api.congress.gov/v3/bill/119/s/4784/amendments?format=json"
       },
       "committeeReports": [
@@ -231954,8 +232233,8 @@
       "congress": 119,
       "introducedDate": "2026-06-15",
       "latestAction": {
-        "actionDate": "2026-07-27",
-        "text": "Motion to proceed to consideration of measure made in Senate. (CR S4276)"
+        "actionDate": "2026-12-20",
+        "text": "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4784",
       "number": "4784",
@@ -231965,7 +232244,7 @@
         "name": "Armed Forces and National Security"
       },
       "relatedBills": {
-        "count": 29,
+        "count": 36,
         "url": "https://api.congress.gov/v3/bill/119/s/4784/relatedbills?format=json"
       },
       "sponsors": [
@@ -232012,8 +232291,8 @@
         "url": "https://api.congress.gov/v3/bill/119/s/4784/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-11-18T12:08:42Z",
-      "updateDateIncludingText": "2026-11-18T12:08:42Z",
+      "updateDate": "2026-12-26T14:50:22Z",
+      "updateDateIncludingText": "2026-12-26T14:50:22Z",
       "summaries": [
         {
           "actionDate": "2026-06-15",
@@ -232031,7 +232310,7 @@
           "url": "https://www.cbo.gov/publication/62781"
         }
       ],
-      "fetchedDate": "2026-11-28"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -240024,7 +240303,7 @@
     },
     {
       "actions": {
-        "count": 51,
+        "count": 58,
         "url": "https://api.congress.gov/v3/bill/119/s/4668/actions?format=json"
       },
       "amendments": {
@@ -240051,8 +240330,8 @@
       },
       "introducedDate": "2026-06-02",
       "latestAction": {
-        "actionDate": "2026-12-17",
-        "text": "Motion by Senator Thune to refer to Senate Committee on Commerce, Science, and Transportation the House message to accompany S. 4668 with instructions to report back forthwith with the following amendment (SA 7117) made in Senate."
+        "actionDate": "2026-12-21",
+        "text": "Message on Senate action sent to the House."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4668",
       "number": "4668",
@@ -240062,7 +240341,7 @@
         "name": "Sports and Recreation"
       },
       "relatedBills": {
-        "count": 4,
+        "count": 6,
         "url": "https://api.congress.gov/v3/bill/119/s/4668/relatedbills?format=json"
       },
       "sponsors": [
@@ -240099,12 +240378,41 @@
         {
           "actionDate": "2026-09-29",
           "actionDesc": "Passed Senate",
-          "text": "<p><em>The following analysis is based on <a href=\"https://rules.house.gov/sites/evo-subsites/republicans-rules.house.gov/files/documents/rcp_s4668_xml.pdf\">draft bill text</a> that was made available by the House of Representatives and may differ from the bill text as passed by the Senate.</em></p><p><strong>Protect College Sports Act of 2026</strong></p><p>This bill establishes requirements for name, image, or likeness (NIL) agreements for college student athletes and provides a limited antitrust exemption for schools and conferences to pool and sell certain college sports media rights. The requirements address elements of the court-approved agreement to settle&nbsp;<em>In re College Athlete NIL Litigation</em> (i.e., <em>House</em> <a href=\"https://www.congress.gov/crs-product/LSB11349\">settlement</a>).&nbsp;The bill also provides competitive grants to eligible Historically Black Colleges and Universities for improvements to broadband, information technology, and media infrastructure.</p><p>First, the bill statutorily prohibits institutions, conferences, or intercollegiate athletic associations (e.g., the National Collegiate Athletic Association [NCAA]) from restricting student athletes from entering NIL agreements (subject to specified limitations).<br/><br/>The bill generally provides student athletes with five years of athletic eligibility and one penalty-free transfer.</p><p>The bill requires congressional approval to extend the 2035 expiration of the revenue share cap established under the <em>House</em> settlement.</p><p>Additionally, the bill establishes (subject to specified conditions) a limited antitrust exemption for institutions or conferences that form joint agreements to transfer their sports telecasting rights to a third party.&nbsp;Specifically, the bill prohibits conferences with more than $600 million in annual revenue (e.g., Power Four conferences) from merging with another such conference unless the new conference includes at least 75% of the institutions in the Football Bowl Subdivision (FBS). Further, a Power Four conference may not acquire the assets or media rights of a non-Power Four conference unless the number of institutions in the Power Four conference remains at 22 or fewer.</p>",
-          "updateDate": "2026-12-07T21:05:52Z",
+          "text": "<p><em>The following analysis is based on <a href=\"https://rules.house.gov/sites/evo-subsites/republicans-rules.house.gov/files/documents/rcp_s4668_xml.pdf\">draft bill text</a> that was made available by the House of Representatives and may differ from the bill text as passed by the Senate.</em></p><p><strong>Protect College Sports Act of&nbsp;2026</strong></p><p>This bill establishes requirements for name, image, or likeness (NIL) agreements for college student athletes and provides a limited antitrust exemption for schools and conferences to pool and sell certain college sports media rights. The requirements address elements of the court-approved agreement to settle&nbsp;<em>In re College Athlete NIL Litigation</em> (i.e., <em>House</em> <a href=\"https://www.congress.gov/crs-product/LSB11349\">settlement</a>).&nbsp;The bill also provides competitive grants to eligible Historically Black Colleges and Universities for improvements to broadband, information technology, and media infrastructure.</p><p>First, the bill statutorily prohibits institutions, conferences, or intercollegiate athletic associations (e.g., the National Collegiate Athletic Association [NCAA]) from restricting student athletes from entering NIL agreements (subject to specified limitations).<br/><br/>The bill generally provides student athletes with five years of athletic eligibility and one penalty-free transfer.</p><p>The bill requires congressional approval to extend the 2035 expiration of the revenue share cap established under the <em>House</em> settlement.<br/><br/>Additionally, the bill establishes (subject to specified conditions) a limited antitrust exemption for institutions or conferences that form joint agreements to transfer their sports telecasting rights to a third party.&nbsp;Specifically, the bill prohibits conferences with more than $600 million in annual revenue (e.g., the Power Four conferences) from merging with another such conference unless the new conference includes at least 75% of the institutions in the Football Bowl Subdivision (FBS). Further, a Power Four conference may not acquire the assets or media rights of a non-Power Four conference unless the number of institutions in the Power Four conference remains at 22 or fewer.</p><p></p>",
+          "updateDate": "2026-12-23T22:31:38Z",
           "versionCode": "55"
+        },
+        {
+          "actionDate": "2026-12-16",
+          "actionDesc": "Passed House",
+          "text": "<p><em></em><strong>Protect College Sports Act of 2026</strong></p><p>This bill establishes requirements for name, image, or likeness (NIL) agreements for college student athletes and provides a limited antitrust exemption for schools and conferences to pool and sell certain college sports media rights. The requirements address elements of the court-approved agreement to settle&nbsp;<em>In re College Athlete NIL Litigation</em> (i.e., <em>House</em> <a href=\"https://www.congress.gov/crs-product/LSB11349\">settlement</a>).&nbsp;The bill also provides competitive grants to eligible Historically Black Colleges and Universities for improvements to broadband, information technology, and media infrastructure.</p><p>First, the bill statutorily prohibits institutions, conferences, or intercollegiate athletic associations (e.g., the National Collegiate Athletic Association [NCAA]) from restricting student athletes from entering NIL agreements (subject to specified limitations).<br/><br/>The bill generally provides student athletes with five years of athletic eligibility and one penalty-free transfer.</p><p>The bill requires congressional approval to extend the 2035 expiration of the revenue share cap established under the <em>House</em> settlement.</p><p>Additionally, the bill establishes (subject to specified conditions) a limited antitrust exemption for institutions or conferences that form joint agreements to transfer their sports telecasting rights to a third party.&nbsp;Specifically, the bill prohibits conferences with more than $600 million in annual revenue (e.g., Power Four conferences) from merging with another such conference unless the new conference includes at least 75% of the institutions in the Football Bowl Subdivision (FBS). Further, a Power Four conference may not acquire the assets or media rights of a non-Power Four conference unless the number of institutions in the Power Four conference remains at 22 or fewer.</p>",
+          "updateDate": "2026-12-23T20:52:35Z",
+          "versionCode": "53"
         }
       ],
       "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s4668/BILLS-119s4668enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s4668/BILLS-119s4668enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/s4668/BILLS-119s4668enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s4668/BILLS-119s4668enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
         {
           "date": "2026-12-15T05:00:00Z",
           "formats": [
@@ -240181,13 +240489,13 @@
       ],
       "title": "Protect College Sports Act of 2026",
       "titles": {
-        "count": 8,
+        "count": 12,
         "url": "https://api.congress.gov/v3/bill/119/s/4668/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-12-19T14:50:23Z",
-      "updateDateIncludingText": "2026-12-19T14:50:23Z",
-      "fetchedDate": "2026-12-19"
+      "updateDate": "2026-12-26T14:50:24Z",
+      "updateDateIncludingText": "2026-12-26T14:50:24Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -243380,6 +243688,25 @@
       ],
       "textVersions": [
         {
+          "date": "2026-11-12T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr1013/BILLS-119hr1013rfs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr1013/BILLS-119hr1013rfs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr1013/BILLS-119hr1013rfs.xml"
+            }
+          ],
+          "type": "Referred in Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 1013 Referred in Senate (RFS)] <DOC> 119th CONGRESS 2d Session H. R. 1013 _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES November 12, 2026 Received; read twice and referred to the Committee on Banking, Housing, and Urban Affairs _______________________________________________________________________ AN ACT To amend the Federal securities laws to enhance 403(b) plans, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Retirement Fairness for Charities and Educational Institutions Act of 2025''. SEC. 2. ENHANCEMENT OF 403(B) PLANS. (a) Amendments to the Investment Company Act of 1940.--Section 3(c)(11) of the Investment Company Act of 1940 (15 U.S.C. 80a-3(c)(11)) is amended to read as follows: ``(11) Any-- ``(A) trust forming part of an employee's stock bonus, pension, or profit-sharing plan which meets the requirements for qualification under section 401 of the Internal Revenue Code of 1986; ``(B) custodial account meeting the requirements of section 403(b)(7) of such Code; ``(C) governmental plan described in section 3(a)(2)(C) of the Securities Act of 1933 (15 U.S.C. 77c(a)(2)(C)); ``(D) collective trust fund maintained by a bank consisting solely of assets of one or more-- ``(i) trusts described in subparagraph (A); ``(ii) governmental plans described in subparagraph (C); ``(iii) church plans, companies, or accounts that are excluded from the definition of an investment company under paragraph (14) of this subsection; or ``(iv) plans which meet the requirements of section 403(b) of the Internal Revenue Code of 1986-- ``(I) if-- ``(aa) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.); ``(bb) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose; or ``(cc) such plan is a governmental plan (as defined in section 414(d) of such Code); and ``(II) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under such plan described under subclause (I)(cc) prior to the investment being offered to participants in the plan; or ``(E) separate account the assets of which are derived solely from-- ``(i) contributions under pension or profit-sharing plans which meet the requirements of section 401 of the Internal Revenue Code of 1986 or the requirements for deduction of the employer's contribution under section 404(a)(2) of such Code; ``(ii) contributions under governmental plans in connection with which interests, participations, or securities are exempted from the registration provisions of section 5 of the Securities Act of 1933 (15 U.S.C. 77e) by section 3(a)(2)(C) of such Act (15 U.S.C. 77c(a)(2)(C)); ``(iii) advances made by an insurance company in connection with the operation of such separate account; and ``(iv) contributions to a plan described in clause (iii) or (iv) of subparagraph (D).''. (b) Amendments to the Securities Act of 1933.--Section 3(a)(2) of the Securities Act of 1933 (15 U.S.C. 77c(a)(2)) is amended-- (1) by striking ``beneficiaries, or (D)'' and inserting ``beneficiaries, (D) a plan which meets the requirements of section 403(b) of such Code (i) if (I) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.), (II) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose, or (III) such plan is a governmental plan (as defined in section 414(d) of such Code), and (ii) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under any plan described under clause (i)(III) prior to the investment being offered to participants in the plan, or (E)''; (2) by striking ``(C), or (D)'' and inserting ``(C), (D), or (E)''; and (3) by striking ``(iii) which is a plan funded'' and all that follows through ``retirement income account).'' and inserting ``(iii) in the case of a plan not described in subparagraph (D) or (E), which is a plan funded by an annuity contract described in section 403(b) of such Code.''. (c) Amendments to the Securities Exchange Act of 1934.--Section 3(a)(12)(C) of the Securities Exchange Act of 1934 (15 U.S.C. 78c(a)(12)(C)) is amended-- (1) by striking ``or (iv)'' and inserting ``(iv) a plan which meets the requirements of section 403(b) of such Code (I) if (aa) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.), (bb) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose, or (cc) such plan is a governmental plan (as defined in section 414(d) of such Code), and (II) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under any plan described under subclause (I)(cc) prior to the investment being offered to participants in the plan, or (v)''; (2) by striking ``(ii), or (iii)'' and inserting ``(ii), (iii), or (iv)''; and (3) by striking ``(II) is a plan funded'' and inserting ``(II) in the case of a plan not described in clause (iv), is a plan funded''. (d) Conforming Amendment to the Securities Exchange Act of 1934.-- Section 12(g)(2)(H) of the Securities Exchange Act of 1934 (15 U.S.C. 78l(g)(2)(H)) is amended by striking ``or (iii)'' and inserting ``(iii) a plan described in"
+        },
+        {
           "date": "2026-11-11T05:00:00Z",
           "formats": [
             {
@@ -243395,8 +243722,7 @@
               "url": "https://www.congress.gov/119/bills/hr1013/BILLS-119hr1013eh.xml"
             }
           ],
-          "type": "Engrossed in House",
-          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 1013 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 1013 _______________________________________________________________________ AN ACT To amend the Federal securities laws to enhance 403(b) plans, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Retirement Fairness for Charities and Educational Institutions Act of 2025''. SEC. 2. ENHANCEMENT OF 403(B) PLANS. (a) Amendments to the Investment Company Act of 1940.--Section 3(c)(11) of the Investment Company Act of 1940 (15 U.S.C. 80a-3(c)(11)) is amended to read as follows: ``(11) Any-- ``(A) trust forming part of an employee's stock bonus, pension, or profit-sharing plan which meets the requirements for qualification under section 401 of the Internal Revenue Code of 1986; ``(B) custodial account meeting the requirements of section 403(b)(7) of such Code; ``(C) governmental plan described in section 3(a)(2)(C) of the Securities Act of 1933 (15 U.S.C. 77c(a)(2)(C)); ``(D) collective trust fund maintained by a bank consisting solely of assets of one or more-- ``(i) trusts described in subparagraph (A); ``(ii) governmental plans described in subparagraph (C); ``(iii) church plans, companies, or accounts that are excluded from the definition of an investment company under paragraph (14) of this subsection; or ``(iv) plans which meet the requirements of section 403(b) of the Internal Revenue Code of 1986-- ``(I) if-- ``(aa) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.); ``(bb) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose; or ``(cc) such plan is a governmental plan (as defined in section 414(d) of such Code); and ``(II) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under such plan described under subclause (I)(cc) prior to the investment being offered to participants in the plan; or ``(E) separate account the assets of which are derived solely from-- ``(i) contributions under pension or profit-sharing plans which meet the requirements of section 401 of the Internal Revenue Code of 1986 or the requirements for deduction of the employer's contribution under section 404(a)(2) of such Code; ``(ii) contributions under governmental plans in connection with which interests, participations, or securities are exempted from the registration provisions of section 5 of the Securities Act of 1933 (15 U.S.C. 77e) by section 3(a)(2)(C) of such Act (15 U.S.C. 77c(a)(2)(C)); ``(iii) advances made by an insurance company in connection with the operation of such separate account; and ``(iv) contributions to a plan described in clause (iii) or (iv) of subparagraph (D).''. (b) Amendments to the Securities Act of 1933.--Section 3(a)(2) of the Securities Act of 1933 (15 U.S.C. 77c(a)(2)) is amended-- (1) by striking ``beneficiaries, or (D)'' and inserting ``beneficiaries, (D) a plan which meets the requirements of section 403(b) of such Code (i) if (I) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.), (II) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose, or (III) such plan is a governmental plan (as defined in section 414(d) of such Code), and (ii) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under any plan described under clause (i)(III) prior to the investment being offered to participants in the plan, or (E)''; (2) by striking ``(C), or (D)'' and inserting ``(C), (D), or (E)''; and (3) by striking ``(iii) which is a plan funded'' and all that follows through ``retirement income account).'' and inserting ``(iii) in the case of a plan not described in subparagraph (D) or (E), which is a plan funded by an annuity contract described in section 403(b) of such Code.''. (c) Amendments to the Securities Exchange Act of 1934.--Section 3(a)(12)(C) of the Securities Exchange Act of 1934 (15 U.S.C. 78c(a)(12)(C)) is amended-- (1) by striking ``or (iv)'' and inserting ``(iv) a plan which meets the requirements of section 403(b) of such Code (I) if (aa) such plan is subject to title I of the Employee Retirement Income Security Act of 1974 (29 U.S.C. 1001 et seq.), (bb) any employer making such plan available agrees to serve as a fiduciary for the plan with respect to the selection of the plan's investments among which participants can choose, or (cc) such plan is a governmental plan (as defined in section 414(d) of such Code), and (II) if the employer, a fiduciary of the plan, or another person acting on behalf of the employer reviews and approves each investment alternative offered under any plan described under subclause (I)(cc) prior to the investment being offered to participants in the plan, or (v)''; (2) by striking ``(ii), or (iii)'' and inserting ``(ii), (iii), or (iv)''; and (3) by striking ``(II) is a plan funded'' and inserting ``(II) in the case of a plan not described in clause (iv), is a plan funded''. (d) Conforming Amendment to the Securities Exchange Act of 1934.-- Section 12(g)(2)(H) of the Securities Exchange Act of 1934 (15 U.S.C. 78l(g)(2)(H)) is amended by striking ``or (iii)'' and inserting ``(iii) a plan described in section 3(a)(12)(C)(iv) of this Act, or (iv)''. Passed the House of Representatives November 11, 2026. Attest: Clerk. 119th CONGRESS 2d Session H. R. 1013 ____________________________________________________________"
+          "type": "Engrossed in House"
         },
         {
           "date": "2025-11-28T05:00:00Z",
@@ -243437,13 +243763,13 @@
       ],
       "title": "Retirement Fairness for Charities and Educational Institutions Act of 2025",
       "titles": {
-        "count": 6,
+        "count": 7,
         "url": "https://api.congress.gov/v3/bill/119/hr/1013/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-13T11:57:00Z",
-      "updateDateIncludingText": "2026-11-13T18:03:46Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-23T02:41:17Z",
+      "updateDateIncludingText": "2026-12-23T02:41:17Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -243510,7 +243836,7 @@
         }
       ],
       "subjects": {
-        "count": 1,
+        "count": 4,
         "url": "https://api.congress.gov/v3/bill/119/hr/2102/subjects?format=json"
       },
       "summaries": [
@@ -243528,6 +243854,25 @@
           "formats": [
             {
               "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hr2102/BILLS-119hr2102rfs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hr2102/BILLS-119hr2102rfs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hr2102/BILLS-119hr2102rfs.xml"
+            }
+          ],
+          "type": "Referred in Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 2102 Referred in Senate (RFS)] <DOC> 119th CONGRESS 2d Session H. R. 2102 _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES November 12, 2026 Received; read twice and referred to the Committee on Armed Services _______________________________________________________________________ AN ACT To amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Major Richard Star Act''. SEC. 2. EXPANSIONS OF ELIGIBILITY TO CERTAIN MILITARY RETIREES FOR CONCURRENT RECEIPT OF VETERANS' DISABILITY COMPENSATION AND RETIRED PAY OR COMBAT-RELATED SPECIAL COMPENSATION. (a) Inclusion of Chapter 61 Disability Retirees With Fewer Than 20 Years of Service Who Are Eligible for Combat-Related Special Compensation.--Section 1413a(b)(3) of title 10, United States Code, is amended-- (1) in subparagraph (A), by striking ``In'' and inserting ``Subject to subparagraph (B), in''; and (2) in subparagraph (B), by striking ``In the case of'' and all that follows and inserting ``The retired pay of an eligible combat-related disabled uniformed services retiree, who is retired under chapter 61 of this title with fewer than 20 years of creditable service, is not subject to reduction under sections 5304 and 5305 of title 38.''. (b) Technical and Conforming Amendments.-- (1) Section heading.--The heading of section 1414 of such title is amended to read as follows: ``Sec. 1414. Members eligible for retired pay who are also eligible for veterans' disability compensation: concurrent receipt''. (2) Table of sections.--The item relating to such section 1414 in the table of sections at the beginning of chapter 71 of such title is amended to read as follows: ``1414. Members eligible for retired pay who are also eligible for veterans' disability compensation: concurrent receipt.''. (3) Conforming amendments reflecting end of concurrent receipt phase-in period.--Such section 1414 is further amended-- (A) in subsection (a)(1)-- (i) by striking the second sentence; and (ii) by striking subparagraphs (A) and (B); (B) by striking subsection (c) and redesignating subsections (d) and (e) as subsections (c) and (d), respectively; and (C) in subsection (d), as redesignated, by striking paragraphs (3) and (4). (c) Effective Date.--The amendments made by this section shall take effect on the first day of the first month beginning after the date of the enactment of this Act and shall apply to payments for months beginning on or after such date. Passed the House of Representatives November 12, 2026. Attest: KEVIN F. MCCUMBER, Clerk."
+        },
+        {
+          "date": "2026-11-12T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
               "url": "https://www.congress.gov/119/bills/hr2102/BILLS-119hr2102eh.htm"
             },
             {
@@ -243539,8 +243884,7 @@
               "url": "https://www.congress.gov/119/bills/hr2102/BILLS-119hr2102eh.xml"
             }
           ],
-          "type": "Engrossed in House",
-          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H.R. 2102 Engrossed in House (EH)] <DOC> 119th CONGRESS 2d Session H. R. 2102 _______________________________________________________________________ AN ACT To amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Major Richard Star Act''. SEC. 2. EXPANSIONS OF ELIGIBILITY TO CERTAIN MILITARY RETIREES FOR CONCURRENT RECEIPT OF VETERANS' DISABILITY COMPENSATION AND RETIRED PAY OR COMBAT-RELATED SPECIAL COMPENSATION. (a) Inclusion of Chapter 61 Disability Retirees With Fewer Than 20 Years of Service Who Are Eligible for Combat-Related Special Compensation.--Section 1413a(b)(3) of title 10, United States Code, is amended-- (1) in subparagraph (A), by striking ``In'' and inserting ``Subject to subparagraph (B), in''; and (2) in subparagraph (B), by striking ``In the case of'' and all that follows and inserting ``The retired pay of an eligible combat-related disabled uniformed services retiree, who is retired under chapter 61 of this title with fewer than 20 years of creditable service, is not subject to reduction under sections 5304 and 5305 of title 38.''. (b) Technical and Conforming Amendments.-- (1) Section heading.--The heading of section 1414 of such title is amended to read as follows: ``Sec. 1414. Members eligible for retired pay who are also eligible for veterans' disability compensation: concurrent receipt''. (2) Table of sections.--The item relating to such section 1414 in the table of sections at the beginning of chapter 71 of such title is amended to read as follows: ``1414. Members eligible for retired pay who are also eligible for veterans' disability compensation: concurrent receipt.''. (3) Conforming amendments reflecting end of concurrent receipt phase-in period.--Such section 1414 is further amended-- (A) in subsection (a)(1)-- (i) by striking the second sentence; and (ii) by striking subparagraphs (A) and (B); (B) by striking subsection (c) and redesignating subsections (d) and (e) as subsections (c) and (d), respectively; and (C) in subsection (d), as redesignated, by striking paragraphs (3) and (4). (c) Effective Date.--The amendments made by this section shall take effect on the first day of the first month beginning after the date of the enactment of this Act and shall apply to payments for months beginning on or after such date. Passed the House of Representatives November 12, 2026. Attest: Clerk. 119th CONGRESS 2d Session H. R. 2102 _______________________________________________________________________ AN ACT To amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+          "type": "Engrossed in House"
         },
         {
           "date": "2025-03-14T04:00:00Z",
@@ -243563,13 +243907,13 @@
       ],
       "title": "Major Richard Star Act",
       "titles": {
-        "count": 5,
+        "count": 6,
         "url": "https://api.congress.gov/v3/bill/119/hr/2102/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-14T09:06:01Z",
-      "updateDateIncludingText": "2026-11-14T09:06:01Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-11-17T09:09:36Z",
+      "updateDateIncludingText": "2026-11-17T09:09:36Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -243682,7 +244026,7 @@
     },
     {
       "actions": {
-        "count": 18,
+        "count": 20,
         "url": "https://api.congress.gov/v3/bill/119/hr/3978/actions?format=json"
       },
       "committees": {
@@ -243709,7 +244053,7 @@
         "name": "Energy"
       },
       "relatedBills": {
-        "count": 2,
+        "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hr/3978/relatedbills?format=json"
       },
       "sponsors": [
@@ -243737,6 +244081,13 @@
           "text": "<p><em>The following analysis is based on <a href=\"https://docs.house.gov/billsthisweek/20261109/H.R.%203978,%20Nuclear%20REFUEL%20Act.pdf\">draft bill text</a> that was made available by the House of Representatives and may differ from the bill text as introduced.</em></p><p><strong>Nuclear REFUEL (Recycling Efficient Fuels Utilizing Expedited Licensing) Act</strong></p><p>This bill directs the Nuclear Regulatory Commission (NRC) to license future recycling facilities that reprocess certain spent nuclear fuel&nbsp;(i.e., radioactive waste) under&nbsp;<a href=\"https://www.ecfr.gov/current/title-10/chapter-I/part-70\">regulations</a> for special nuclear material rather&nbsp;than <a href=\"https://www.ecfr.gov/current/title-10/chapter-I/part-50\">regulations</a> for production and utilization facilities. The bill applies to domestic facilities that reprocess spent nuclear fuel in a manner that does not isolate plutonium. Generally, such recycling facilities reprocess spent nuclear fuel into materials that may be reused as nuclear fuel for electricity.</p><p>While there are no commercial reprocessing facilities currently operating in the United States, the bill specifies which regulatory framework the NRC must use when issuing licenses to future facilities by excluding such facilities from the statutory definition of <em>production facility</em>. The licensing process under regulations for special nuclear material has&nbsp;fewer steps than the licensing process under regulations for production and utilization facilities.</p>",
           "updateDate": "2026-11-04T20:13:02Z",
           "versionCode": "00"
+        },
+        {
+          "actionDate": "2026-11-10",
+          "actionDesc": "Passed House",
+          "text": "<p><em></em><strong>Nuclear REFUEL (Recycling Efficient Fuels Utilizing Expedited Licensing) Act</strong></p><p>This bill directs the Nuclear Regulatory Commission (NRC) to license future recycling facilities that reprocess certain spent nuclear fuel&nbsp;(i.e., radioactive waste) under&nbsp;<a href=\"https://www.ecfr.gov/current/title-10/chapter-I/part-70\">regulations</a> for special nuclear material rather&nbsp;than <a href=\"https://www.ecfr.gov/current/title-10/chapter-I/part-50\">regulations</a> for production and utilization facilities. The bill applies to domestic facilities that reprocess spent nuclear fuel in a manner that does not isolate plutonium. Generally, such recycling facilities reprocess spent nuclear fuel into materials that may be reused as nuclear fuel for electricity.</p><p>While there are no commercial reprocessing facilities currently operating in the United States, the bill specifies which regulatory framework the NRC must use when issuing licenses to future facilities by excluding such facilities from the statutory definition of <em>production facility</em>. The licensing process under regulations for special nuclear material has&nbsp;fewer steps than the licensing process under regulations for production and utilization facilities.</p>",
+          "updateDate": "2026-12-23T15:49:24Z",
+          "versionCode": "53"
         }
       ],
       "textVersions": [
@@ -243820,13 +244171,19 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/3978/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-13T07:08:33Z",
-      "updateDateIncludingText": "2026-11-13T07:19:31Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-23T15:49:31Z",
+      "updateDateIncludingText": "2026-12-23T15:49:31Z",
+      "fetchedDate": "2026-12-26",
+      "committeeReports": [
+        {
+          "citation": "H. Rept. 119-871",
+          "url": "https://api.congress.gov/v3/committee-report/119/HRPT/871?format=json"
+        }
+      ]
     },
     {
       "actions": {
-        "count": 18,
+        "count": 20,
         "url": "https://api.congress.gov/v3/bill/119/hr/9612/actions?format=json"
       },
       "committeeReports": [
@@ -243877,11 +244234,11 @@
       },
       "summaries": [
         {
-          "actionDate": "2026-07-09",
-          "actionDesc": "Introduced in House",
-          "text": "<p><em>The following analysis is based on <a href=\"https://docs.house.gov/billsthisweek/20261109/H.R.%209612,%20American%20Enrichment%20Deployment%20Act.pdf\">draft bill text</a> that was made available by the House of Representatives and may differ from the bill text as introduced.</em></p><p><strong>American Enrichment Deployment Act</strong></p><p>This bill allows for the construction of a uranium enrichment facility before a license is issued by the Nuclear Regulatory Commission (NRC).</p><p>Under current law, a license is required from the NRC prior to the construction of a uranium enrichment facility. Under the bill, uranium enrichment facilities are allowed to be constructed under the same terms and conditions applicable to other fuel cycle facilities (i.e., uranium conversion and fuel fabrication facilities). Such facilities must be licensed by the NRC to process and handle special nuclear material and source&nbsp;material.</p><p>NRC must issue or revise regulations to carry out this bill not later than 180 days after enactment.&nbsp;</p>",
-          "updateDate": "2026-11-05T14:55:29Z",
-          "versionCode": "00"
+          "actionDate": "2026-11-10",
+          "actionDesc": "Passed House",
+          "text": "<p><em></em><strong>American Enrichment Deployment Act</strong></p><p>This bill allows for the construction of a uranium enrichment facility before a license is issued by the Nuclear Regulatory Commission (NRC).</p><p>Under current law, a license is required from the NRC prior to the construction of a uranium enrichment facility. Under the bill, uranium enrichment facilities are allowed to be constructed under the same terms and conditions applicable to other fuel cycle facilities (i.e., uranium conversion and fuel fabrication facilities). Such facilities must be licensed by the NRC to process and handle special nuclear material and source&nbsp;material.</p><p>NRC must issue or revise regulations to carry out this bill not later than 180 days after enactment.&nbsp;</p>",
+          "updateDate": "2026-12-18T16:04:33Z",
+          "versionCode": "53"
         }
       ],
       "textVersions": [
@@ -243965,9 +244322,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/9612/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-11-13T21:06:29Z",
-      "updateDateIncludingText": "2026-11-13T21:06:29Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-23T02:41:17Z",
+      "updateDateIncludingText": "2026-12-23T02:41:17Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -244015,7 +244372,7 @@
         }
       ],
       "subjects": {
-        "count": 1,
+        "count": 3,
         "url": "https://api.congress.gov/v3/bill/119/hres/1247/subjects?format=json"
       },
       "summaries": [
@@ -244072,9 +244429,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hres/1247/titles?format=json"
       },
       "type": "HRES",
-      "updateDate": "2026-11-13T16:23:50Z",
-      "updateDateIncludingText": "2026-11-14T07:48:53Z",
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-11-16T15:58:57Z",
+      "updateDateIncludingText": "2026-11-16T15:58:57Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -244172,14 +244529,22 @@
         "url": "https://api.congress.gov/v3/bill/119/hres/1650/titles?format=json"
       },
       "type": "HRES",
-      "updateDate": "2026-11-12T15:24:19Z",
-      "updateDateIncludingText": "2026-11-12T15:24:19Z",
-      "summaries": [],
-      "fetchedDate": "2026-11-14"
+      "updateDate": "2026-12-23T02:41:17Z",
+      "updateDateIncludingText": "2026-12-23T02:41:17Z",
+      "summaries": [
+        {
+          "actionDate": "2026-11-09",
+          "actionDesc": "Reported to House",
+          "text": "This resolution provides for the consideration of the bill (H.R. 1013) to amend the Federal securities laws to enhance 403(b) plans, and for other purposes.",
+          "updateDate": "2026-11-10T14:19:38Z",
+          "versionCode": "07"
+        }
+      ],
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
-        "count": 7,
+        "count": 10,
         "url": "https://api.congress.gov/v3/bill/119/hres/1655/actions?format=json"
       },
       "committees": {
@@ -244216,10 +244581,10 @@
         "url": "https://api.congress.gov/v3/bill/119/hres/1655/titles?format=json"
       },
       "type": "HRES",
-      "updateDate": "2026-11-12T15:27:51Z",
-      "updateDateIncludingText": "2026-11-12T15:27:51Z",
+      "updateDate": "2026-12-17T18:36:36Z",
+      "updateDateIncludingText": "2026-12-17T18:36:36Z",
       "summaries": [],
-      "fetchedDate": "2026-11-14",
+      "fetchedDate": "2026-12-26",
       "textVersions": [
         {
           "date": "2026-11-10T05:00:00Z",
@@ -244240,7 +244605,14 @@
           "type": "Introduced in House",
           "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H. Res. 1655 Introduced in House (IH)] <DOC> 119th CONGRESS 2d Session H. RES. 1655 Impeaching Peter Brian Hegseth, Secretary of Defense, for high crimes and misdemeanors. _______________________________________________________________________ IN THE HOUSE OF REPRESENTATIVES November 10, 2026 Mr. Massie submitted the following resolution November 10, 2026 By motion of the House, referred to the Committee on the Judiciary _______________________________________________________________________ RESOLUTION Impeaching Peter Brian Hegseth, Secretary of Defense, for high crimes and misdemeanors. Resolved, That Peter Brian Hegseth, Secretary of Defense, also referred to as Secretary of War by the Administration, is impeached for high crimes and misdemeanors and that the following articles of impeachment be exhibited to the United States Senate: Articles of impeachment exhibited by the House of Representatives of the United States of America in the name of itself and of the people of the United States of America, against Peter Brian Hegseth, Secretary of Defense, in maintenance and support of its impeachment against him for high crimes and misdemeanors. article i: waging war in contravention of the war powers resolution of 1973 section 2(c) The Constitution provides that the House of Representatives ``shall have the sole Power of Impeachment'' and that civil officers of the United States, including the Secretary of Defense, ``shall be removed from Office on Impeachment for, and Conviction of, Treason, Bribery, or other high Crimes and Misdemeanors.'' In his conduct while Secretary of Defense, Peter Brian Hegseth, in violation of his oath to support and defend the Constitution of the United States, and in violation of his constitutional duty to take care that the laws be faithfully executed-- especially with regard to the commission of war--has abused the powers of the Department of Defense in that: The Declare War Clause of the United States Constitution--Article I, Section 8, Clause 11--vests in Congress the exclusive initiatory powers of war, while the Military, Administrative, and Clemency Clause of the United States Constitution--Article II, Section 2, Clause 1-- establishes the President as the Commander-in-Chief of the Armed Forces and vests in him operational control over wars lawfully authorized by Congress. In an effort to statutorily delineate the circumstances under which the President may introduce United States Armed Forces into hostilities absent congressional authorization, the 93d Congress of the United States enacted into law House Joint Resolution 542, the War Powers Resolution of 1973 (Public Law 93-148), by overriding the veto of President Richard Nixon. Peter Brian Hegseth, in his capacity as Secretary of Defense, has executed unlawful orders in contravention of Section 2(c) of the War Powers Resolution of 1973, section 1541(c) of title 50, United States Code. Section 2(c) provides that ``the constitutional powers of the President as Commander-in-Chief to introduce United States Armed Forces into hostilities, or into situations where imminent involvement in hostilities is clearly indicated by the circumstances, are exercised only pursuant to (1) a declaration of war, (2) specific statutory authorization, or (3) a national emergency created by attack upon the United States, its territories or possessions, or its armed forces.''. The War Powers Resolution further expressly provides that nothing contained therein ``shall be construed as granting any authority to the President'' to introduce United States Armed Forces into hostilities which the President would not otherwise possess in the absence of the Resolution. Accordingly, the reporting and termination procedures subsequently established by the Resolution do not themselves constitute affirmative statutory authorization to commence hostilities; rather, the introduction of United States Armed Forces into hostilities must rest upon one of the authorities or circumstances identified in section 2(c) in order for a conflict to be considered lawful. With respect to United States Armed Forces being entered into hostilities in the Islamic Republic of Iran on February 28, 2026, Secretary Hegseth directed and caused United States Armed Forces to be introduced into hostilities against the Islamic Republic of Iran notwithstanding that-- (1) Congress had not declared war against the Islamic Republic of Iran; (2) Congress had not enacted any specific statutory authorization for the introduction of United States Armed Forces into hostilities against the Islamic Republic of Iran; and (3) no national emergency had been created by an attack by the Islamic Republic of Iran upon the United States, its territories or possessions, or its Armed Forces. Furthermore, no imminent attack upon the United States, its territories or possessions, or its Armed Forces existed, as affirmed in the March 17, 2026, resignation letter of Joe Kent, then-Director of the National Counterterrorism Center, in which he stated: ``I cannot in good conscience support the ongoing war in Iran. Iran posed no imminent threat to our nation.''. The introduction of United States Armed Forces into hostilities against the Islamic Republic of Iran therefore satisfied none of the circumstances expressly identified in section 2(c) of the War Powers Resolution and was undertaken, from its inception, without congressional authorization or independent Article II authority, thereby rendering both the initial introduction of United States Armed Forces into hostilities, and all subsequent actions taken thereafter, unlawful. Secretary Hegseth nevertheless knowingly executed and implemented the order to commence such hostilities, employing the powers, personnel, weapons, and resources of the Department of Defense to initiate military action against another sovereign nation, in violation of section 1541(c) of t"
         }
-      ]
+      ],
+      "policyArea": {
+        "name": "Government Operations and Politics"
+      },
+      "subjects": {
+        "count": 28,
+        "url": "https://api.congress.gov/v3/bill/119/hres/1655/subjects?format=json"
+      }
     },
     {
       "actions": {
@@ -245883,7 +246255,7 @@
       "type": "S",
       "updateDate": "2026-12-19T09:07:28Z",
       "updateDateIncludingText": "2026-12-19T09:07:28Z",
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -246676,7 +247048,7 @@
         "name": "Agriculture and Food"
       },
       "relatedBills": {
-        "count": 84,
+        "count": 90,
         "url": "https://api.congress.gov/v3/bill/119/hr/11270/relatedbills?format=json"
       },
       "sponsors": [
@@ -246790,9 +247162,9 @@
         "url": "https://api.congress.gov/v3/bill/119/hr/11270/titles?format=json"
       },
       "type": "HR",
-      "updateDate": "2026-12-19T12:08:33Z",
-      "updateDateIncludingText": "2026-12-19T12:08:33Z",
-      "fetchedDate": "2026-12-19",
+      "updateDate": "2026-12-24T12:08:20Z",
+      "updateDateIncludingText": "2026-12-24T12:08:20Z",
+      "fetchedDate": "2026-12-26",
       "amendments": {
         "count": 26,
         "url": "https://api.congress.gov/v3/bill/119/hr/11270/amendments?format=json"
@@ -247551,7 +247923,7 @@
       "type": "S",
       "updateDate": "2026-12-19T09:07:27Z",
       "updateDateIncludingText": "2026-12-19T09:07:27Z",
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -247697,7 +248069,7 @@
       "type": "S",
       "updateDate": "2026-12-19T09:07:06Z",
       "updateDateIncludingText": "2026-12-19T09:07:06Z",
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -247876,9 +248248,9 @@
         "url": "https://api.congress.gov/v3/bill/119/s/675/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-12-19T09:07:02Z",
-      "updateDateIncludingText": "2026-12-19T09:07:02Z",
-      "fetchedDate": "2026-12-19"
+      "updateDate": "2026-12-23T02:41:16Z",
+      "updateDateIncludingText": "2026-12-23T02:41:16Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -249455,7 +249827,28 @@
       "updateDate": "2026-12-16T09:05:27Z",
       "updateDateIncludingText": "2026-12-16T09:05:27Z",
       "summaries": [],
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-19",
+      "textVersions": [
+        {
+          "date": "2026-12-14T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/hres1697/BILLS-119hres1697eh.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/hres1697/BILLS-119hres1697eh.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/hres1697/BILLS-119hres1697eh.xml"
+            }
+          ],
+          "type": "Engrossed in House",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [H. Res. 1697 Engrossed in House (EH)] <DOC> H. Res. 1697 In the House of Representatives, U. S., December 14, 2026. Resolved, That upon the adoption of this resolution, the House shall be considered to have taken from the Speaker's table the bill, H.R. 2290, with the Senate amendments thereto, and to have-- (1) concurred in the Senate amendment numbered (2); and (2) concurred in the Senate amendments numbered (1) and (3) with the following amendments: In the matter proposed to be inserted by the Senate amendment numbered (1), strike section 2 and insert the following: SEC. 2. LOCATION OF COMMEMORATIVE WORK. Notwithstanding section 8908(c) of title 40, United States Code, the commemorative work to commemorate the commitment and service of the women who worked on the home front during World War II authorized by section 702 of division DD of the Consolidated Appropriations Act, 2023 (40 U.S.C. 8903 note; Public Law 117-328), may be located within-- (1) Area I, as depicted on the map entitled ``Commemorative Areas Washington, DC and Environs'', numbered 869/86501 B, and dated June 24, 2003; or (2) the Reserve, as defined in section 8902(a)(3) of title 40, United States Code. In the matter proposed to be inserted by the Senate amendment numbered (3), strike subsection (c) and insert the following: (c) Notification.--Not later than 30 days after the date on which the final site and design of the commemorative work described in section 2 are approved by the Secretary of the Interior, the National Capital Planning Commission, and the Commission of Fine Arts, in accordance with chapter 89 of title 40, United States Code, the Secretary of the Interior or the Administrator of General Services, as appropriate, shall submit to the Committee on Energy and Natural Resources of the Senate and the Committee on Natural Resources of the House of Representatives a description of the approved final site and design. DIVISION A--HEALTH CARE EXTENDERS AND IMPROVEMENT ACT SECTION 1. SHORT TITLE. This division may be cited as the ``Health Care Extenders and Improvement Act''. SEC. 2. TABLE OF CONTENTS. The table of contents for this division is as follows: Sec. 1. Short title. Sec. 2. Table of contents. Sec. 3. References. TITLE I--MEDICAID Sec. 101. Extension of increase in FMAP for Puerto Rico. Sec. 102. Extension of cap increases for Puerto Rico. Sec. 103. Delaying DSH reductions. Sec. 104. Extension of Medicaid protections against spousal impoverishment for recipients of home and community-based services. Sec. 105. Reauthorization of Money Follows the Person Rebalancing Demonstration. Sec. 106. Temporary relief for the Northern Mariana Islands. Sec. 107. State option to provide qualifying community-based mobile crisis intervention services. Sec. 108. Tennessee DSH Allotment for Fiscal Year 2028 and Succeeding Fiscal Years. Sec. 109. Establishing a Minimum Medicaid DSH Allotment. Sec. 110. Establishing a Medicaid prospective payment system for certified community behavioral health clinics. Sec. 111. Enabling State Medicaid programs to provide care through health homes to individuals with sickle cell disease. Sec. 112. Promoting Hepatitis C Virus Infection Testing and Treatment. Sec. 113. Ensuring accurate payments to pharmacies and preventing abusive spread pricing in Medicaid. Sec. 114. Implementation funding. TITLE II--MEDICARE Sec. 201. Extension of the work geographic index floor. Sec. 202. Extension of temporary inclusion of authorized oral antiviral drugs as covered part D drugs. Sec. 203. Revising phase-in of clinical laboratory test payment changes under Medicare. Sec. 204. Extending incentive payments for participation in eligible alternative payment models. Sec. 205. Temporary payment increase under the Medicare physician fee schedule. Sec. 206. Extension of the Medicare-dependent hospital (MDH) program. Sec. 207. Extension of increased inpatient hospital payment adjustment for certain low-volume hospitals. Sec. 208. Extension of funding for quality measure endorsement, input, and selection. Sec. 209. Extending adjustment to calculation of hospice cap amount under Medicare. Sec. 210. Multiyear contracting authority for MedPAC and MACPAC. Sec. 211. Expediting coverage of certain breakthrough devices under the Medicare program. Sec. 212. Updating the budget neutrality threshold. Sec. 213. Timely updates to direct costs used to calculate practice expense RVUs. Sec. 214. Limitation on year-to-year conversion factor variance. Sec. 215. Ensuring transparency in the national coverage determination process under the Medicare program. Sec. 216. Improving access to items and services under Medicare local coverage determinations. Sec. 217. Coverage of pharmacist services under Medicare part B. Sec. 218. Medicare incentives for behavioral health integration with primary care. Sec. 219. Adjusting long-term care hospital payment rates under the Medicare program. Sec. 220. Extension of Frontier Community Health Integration Project Demonstration. Sec. 221. Medically Tailored Home-Delivered Meals Program. Sec. 222. Establishing requirements with respect to the use of prior authorization under Medicare Advantage plans. Sec. 223. Requiring the inclusion of certain information in encounter data. Sec. 224. Increasing data transparency for supplemental benefits under Medicare Advantage. Sec. 225. Expanding number of additional residency positions. Sec. 226. Medicare sequestration. Sec. 227. Medicare Improvement Fund. TITLE III--HUMAN SERVICES Sec. 301. Sexual risk avoidance education extension. Sec. 302. Personal responsibility education extension. Sec. 303. Extension of funding for family-to-family health information centers. Sec. 304. Extension of maternal, infant, and early childhood home visiting programs. TITLE IV--PUBLIC HEALTH Sec. 401. Extension for community health centers and National Health Service Corps. Sec. 402. Extension of t"
+        }
+      ]
     },
     {
       "actions": {
@@ -249710,7 +250103,7 @@
     },
     {
       "actions": {
-        "count": 24,
+        "count": 32,
         "url": "https://api.congress.gov/v3/bill/119/s/1353/actions?format=json"
       },
       "amendments": {
@@ -249737,8 +250130,8 @@
       },
       "introducedDate": "2025-04-08",
       "latestAction": {
-        "actionDate": "2026-12-17",
-        "text": "Motion by Senator Thune to refer to Senate Committee on Energy and Natural Resources the House message to accompany S. 1353 with instructions to report back forthwith with the following amendment (SA 7122) made in Senate."
+        "actionDate": "2026-12-21",
+        "text": "Presented to President."
       },
       "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1353",
       "number": "1353",
@@ -249777,6 +250170,28 @@
         }
       ],
       "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s1353/BILLS-119s1353enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s1353/BILLS-119s1353enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/s1353/BILLS-119s1353enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s1353/BILLS-119s1353enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
         {
           "date": "2026-11-12T05:00:00Z",
           "formats": [
@@ -249839,9 +250254,9 @@
         "url": "https://api.congress.gov/v3/bill/119/s/1353/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-12-19T14:50:22Z",
-      "updateDateIncludingText": "2026-12-19T14:50:22Z",
-      "fetchedDate": "2026-12-19"
+      "updateDate": "2026-12-26T14:50:22Z",
+      "updateDateIncludingText": "2026-12-26T14:50:22Z",
+      "fetchedDate": "2026-12-26"
     },
     {
       "actions": {
@@ -249949,10 +250364,264 @@
         "url": "https://api.congress.gov/v3/bill/119/s/6019/titles?format=json"
       },
       "type": "S",
-      "updateDate": "2026-12-19T09:07:00Z",
-      "updateDateIncludingText": "2026-12-19T09:07:00Z",
+      "updateDate": "2026-12-22T18:35:40Z",
+      "updateDateIncludingText": "2026-12-22T18:35:40Z",
+      "summaries": [
+        {
+          "actionDate": "2026-12-16",
+          "actionDesc": "Passed House",
+          "text": "<p><strong>James T. Woods Act</strong></p><p>This bill expands the federal framework for combating the online exploitation of children. Among its provisions, the bill establishes new criminal offenses, expands reporting requirements, and facilitates the prosecution and sentencing of offenders.&nbsp;&nbsp;</p><p>TITLE I\u2014SAFE ACT</p><p><em>Sentencing Accountability For Exploitation Act or the SAFE Act</em></p><p>This title directs the U.S. Sentencing Commission to review and amend its guidelines and policy statements applicable to federal criminal offenses involving the production, receipt, transport, shipment, or distribution of child sexual abuse material to (1) account for the actual and potential harm from the offense and changes since the last amendments with respect to the typical offense behavior and modern technologies, and (2) better reflect the spectrum of offender culpability.</p><p>TITLE II\u2014ENDING COERCION OF CHILDREN AND HARM ONLINE</p><p><em>Ending Coercion of Children and Harm Online Act or the ECCHO Act</em></p><p>This title establishes a federal framework to combat the online coercion of minors to commit harm. The title creates new criminal offenses, expands reporting of instances involving the online coercion of minors, facilitates the prosecution of offenders, and expands protections for minors who testify in court.<br/>&nbsp;<br/>TITLE III\u2014STOP SEXTORTION</p><p><em>Stop Sextortion Act</em></p><p>This title criminalizes threats to distribute child sexual abuse material to intimidate, coerce, extort, or cause substantial emotional distress. This practice is commonly referred to as <em>sextortion</em>. The title also increases criminal penalties for related offenses that involve the use of child sexual abuse material to intimidate, coerce, extort, or cause substantial emotional distress.</p>",
+          "updateDate": "2026-12-22T18:34:42Z",
+          "versionCode": "53"
+        }
+      ],
+      "fetchedDate": "2026-12-26",
+      "relatedBills": {
+        "count": 5,
+        "url": "https://api.congress.gov/v3/bill/119/s/6019/relatedbills?format=json"
+      }
+    },
+    {
+      "actions": {
+        "count": 20,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/actions?format=json"
+      },
+      "amendments": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/amendments?format=json"
+      },
+      "cboCostEstimates": [
+        {
+          "description": "As reported by the Senate Committee on Agriculture, Nutrition, and Forestry on October 27, 2025",
+          "pubDate": "2026-09-28T20:46:00Z",
+          "title": "S. 2440, a bill to direct the Secretary of Agriculture to convey certain National Forest System land located in Franklin County, Mississippi, and for other purposes",
+          "url": "https://www.cbo.gov/publication/62812"
+        }
+      ],
+      "committees": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/committees?format=json"
+      },
+      "congress": 119,
+      "introducedDate": "2025-07-24",
+      "latestAction": {
+        "actionDate": "2026-12-21",
+        "actionTime": "16:26:48",
+        "text": "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 159 - 173 (Roll no. 381)."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2440",
+      "number": "2440",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Public Lands and Natural Resources"
+      },
+      "relatedBills": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/relatedbills?format=json"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "H001079",
+          "firstName": "Cindy",
+          "fullName": "Sen. Hyde-Smith, Cindy [R-MS]",
+          "isByRequest": "N",
+          "lastName": "Hyde-Smith",
+          "party": "R",
+          "state": "MS",
+          "url": "https://api.congress.gov/v3/member/H001079?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 7,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/subjects?format=json"
+      },
+      "summaries": [
+        {
+          "actionDate": "2025-10-27",
+          "actionDesc": "Reported to Senate",
+          "text": "<p>This bill directs the Forest Service to convey approximately 310.7 acres of land within the&nbsp;Homochitto National Forest in Franklin County, Mississippi, to&nbsp;the Scenic Rivers Development Alliance, an instrumentality of the State of Mississippi. The alliance must use the land for public recreation and fish and wildlife habitat.</p><p>The alliance must pay for the land in cash in an amount equal to the fair market value of the land. The alliance must also pay at closing any reasonable appraisal, survey, and closing costs.</p><p>The alliance may not subsequently convey the land to a nonpublic entity, nor subdivide&nbsp;the land into residential lots.</p><p>The conveyance must be subject to a written agreement under which the alliance (1) agrees to cover the costs of upkeep and maintenance of the&nbsp;Okhissa Lake Dam, and (2) assumes responsibility and liability for compliance with all federal and state dam safety laws and regulations. Under the agreement, the Forest Service must also reserve (1) easements on the land for certain public roads and trails; and (2) all mineral rights, oil and gas rights, and all other subsurface rights in the conveyed land.</p><p>Proceeds from the sale of the land must be deposited into a fund&nbsp;for the acquisition of land and interests in land for the National Forest System.</p><p>The bill exempts the Forest Service from certain environmental&nbsp;review requirements when carrying&nbsp;out the conveyance.</p>",
+          "updateDate": "2026-12-21T16:32:40Z",
+          "versionCode": "25"
+        }
+      ],
+      "textVersions": [
+        {
+          "date": "2026-12-17T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440es.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440es.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440es.xml"
+            }
+          ],
+          "type": "Engrossed in Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S. 2440 Engrossed in Senate (ES)] <DOC> 119th CONGRESS 2d Session S. 2440 _______________________________________________________________________ AN ACT To direct the Secretary of Agriculture to convey certain National Forest System land located in Franklin County, Mississippi, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. OKHISSA LAKE RURAL ECONOMIC DEVELOPMENT LAND CONVEYANCE. (a) Definitions.--In this section: (1) Alliance.--The term ``Alliance'' means the Scenic Rivers Development Alliance, an instrumentality of the State of Mississippi. (2) Secretary.--The term ``Secretary'' means the Secretary of Agriculture. (b) Conveyance.--Subject to the requirements of this section, not later than 180 days after the completion of the appraisal under subsection (d)(2) and the written agreement under subsection (e)(2), the Secretary shall convey by quitclaim deed to the Alliance all right, title, and interest of the United States in and to the surface estate of the National Forest System land generally described in subsection (c). (c) Land to Be Conveyed.-- (1) In general.--The National Forest System land referred to in subsection (b) is-- (A) the approximately 137.7 acres of real property located in secs. 5 and 6, T. 5 N., R. 4 E., and sec. 31, T. 6 N., R. 4 E., Franklin County, Mississippi, as depicted on the map prepared for the Alliance by Marling Surveying, LLC, entitled ``Map of Survey of a 137.70 Acre Tract, a Portion of U.S. Department of Agriculture Forest Service Homochitto National Forest Tracts H-41g & H-307'', and dated September 16, 2024; and (B) the approximately 173 acres of real property located in secs. 5, 6, 7, and 8, T. 5 N., R. 4 E., Franklin County, Mississippi, as depicted on the map prepared for the Alliance by Marling Surveying, LLC, entitled ``Map of Survey of a +/- 173 Acre Tract, a Portion of U.S. Department of Agriculture Forest Service Homochitto National Forest Tracts H-1, H-3b, H- 41g & H-307'', and dated September 16, 2024. (2) Survey.--The exact acreage and legal description of the National Forest System land to be conveyed under this section shall be determined by a survey satisfactory to the Secretary. (d) Consideration.--The consideration for the conveyance of any National Forest System land under this section shall be-- (1) provided in the form of cash; and (2) in an amount equal to the fair market value of the National Forest System land being conveyed, as determined by an appraisal conducted in accordance with the Uniform Appraisal Standards for Federal Land Acquisitions and approved by the Secretary. (e) Terms and Conditions.--The conveyance under this section shall be subject to-- (1) valid existing rights; (2) a written agreement entered into between the Secretary and the Alliance, under which the Alliance-- (A) agrees to cover the costs of upkeep and maintenance of the Okhissa Lake Dam, including the dam, spillway, and related water control facilities; and (B) assumes responsibility and liability for compliance with all Federal and State dam safety laws and regulations; (3) the reservations in the United States of easements for public roads and trails, including-- (A) a perpetual, nonexclusive road right-of-way 30 feet in width for ingress and egress over all portions of Forest Service Road 149A within any of the conveyed land; and (B) such road and trail rights-of-way as the Secretary may determine to be necessary or desirable to retain public and administrative access to Okhissa Lake and appurtenant National Forest System land; (4) the reservation in the United States of all mineral rights, oil and gas rights, and all other subsurface rights in the conveyed land; (5) a right of re-entry reserving to the Secretary the right to retake possession and title to the conveyed land in the event the land is subsequently conveyed to a nonpublic entity or used for purposes other than public recreation and fish and wildlife habitat, subject to the condition that, in the event the Secretary exercises such a right of re-entry, the Alliance shall remain liable for the abatement and clean-up of hazardous substances, oil, and any other contaminants; (6) a restrictive covenant against the subdivision of the conveyed land into residential lots; and (7) such other terms and conditions as the Secretary considers to be appropriate to protect the interests of the United States. (f) Proceeds From Sale.--The Secretary shall deposit the proceeds of the conveyance of any National Forest System land under this section in the fund established under Public Law 90-171 (commonly known as the ``Sisk Act'') (16 U.S.C. 484a). (g) Costs.--As a condition for the conveyance under this section, the Secretary shall require the Alliance to pay at closing any reasonable appraisal, survey, and closing costs. (h) Requirements.-- (1) In general.--Notwithstanding any other provision of law, the Secretary shall use the final environmental impact statement entitled ``Porter Creek Recreational Lake and Complex, Implementation, Homochitto National Forest, Homochitto Ranger District, Franklin County, MI'' (63 Fed. Reg. 33651 (June 19, 1998)), and subsequent environmental site assessments carried out for the approximately 150-acre tract transfer authorized under section 8631 of the Agriculture Improvement Act of 2018 (Public Law 115-334; 132 Stat. 4869), to satisfy any further environmental analysis required by the National Environmental Policy Act of 1969 (42 U.S.C. 4321 et seq.) for the conveyance under subsection (b). (2) Conveyance.--The conveyance under subsection (b) shall occur without any further appraisal (other than any appraisal under subsection (d)(2)) or report by the Secretary. (i) Hazardous Materials.--For purposes of the conveyance under this section, the Secretary-- (1) shall meet disclosure requirements "
+        },
+        {
+          "date": "2025-10-27T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440rs.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440rs.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440rs.xml"
+            }
+          ],
+          "type": "Reported to Senate"
+        },
+        {
+          "date": "2025-07-24T04:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440is.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440is.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s2440/BILLS-119s2440is.xml"
+            }
+          ],
+          "type": "Introduced in Senate"
+        }
+      ],
+      "title": "A bill to direct the Secretary of Agriculture to convey certain National Forest System land located in Franklin County, Mississippi, and for other purposes.",
+      "titles": {
+        "count": 2,
+        "url": "https://api.congress.gov/v3/bill/119/s/2440/titles?format=json"
+      },
+      "type": "S",
+      "updateDate": "2026-12-26T14:50:22Z",
+      "updateDateIncludingText": "2026-12-26T14:50:22Z",
+      "fetchedDate": "2026-12-26"
+    },
+    {
+      "actions": {
+        "count": 16,
+        "url": "https://api.congress.gov/v3/bill/119/s/6088/actions?format=json"
+      },
+      "congress": 119,
+      "cosponsors": {
+        "count": 7,
+        "countIncludingWithdrawnCosponsors": 7,
+        "url": "https://api.congress.gov/v3/bill/119/s/6088/cosponsors?format=json"
+      },
+      "introducedDate": "2026-12-20",
+      "latestAction": {
+        "actionDate": "2026-12-21",
+        "text": "Presented to President."
+      },
+      "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+      "number": "6088",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "policyArea": {
+        "name": "Foreign Trade and International Finance"
+      },
+      "sponsors": [
+        {
+          "bioguideId": "C001095",
+          "firstName": "Tom",
+          "fullName": "Sen. Cotton, Tom [R-AR]",
+          "isByRequest": "N",
+          "lastName": "Cotton",
+          "party": "R",
+          "state": "AR",
+          "url": "https://api.congress.gov/v3/member/C001095?format=json"
+        }
+      ],
+      "subjects": {
+        "count": 1,
+        "url": "https://api.congress.gov/v3/bill/119/s/6088/subjects?format=json"
+      },
+      "textVersions": [
+        {
+          "date": null,
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088enr.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088enr.pdf"
+            },
+            {
+              "type": "United States Legislative Markup",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088enr_uslm.xml"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088enr.xml"
+            }
+          ],
+          "type": "Enrolled Bill"
+        },
+        {
+          "date": "2026-12-20T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088cps.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088cps.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088cps.xml"
+            }
+          ],
+          "type": "Considered and Passed Senate",
+          "text": "[Congressional Bills 119th Congress] [From the U.S. Government Publishing Office] [S. 6088 Considered and Passed Senate (CPS)] <DOC> 119th CONGRESS 2d Session S. 6088 To require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes. _______________________________________________________________________ IN THE SENATE OF THE UNITED STATES December 20 (legislative day, December 19), 2026 Mr. Cotton (for himself, Mr. Ricketts, Mr. Banks, Mr. Kennedy, Mr. McCormick, Mr. Schumer, Ms. Warren, and Mr. Kim) introduced the following bill; which was read twice, considered, read the third time, and passed _______________________________________________________________________ A BILL To require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, SECTION 1. SHORT TITLE. This Act may be cited as the ``Export Controls Modernization Act of 2026''. SEC. 2. LICENSE REQUIREMENT FOR EXPORTS OF COVERED INTEGRATED CIRCUITS TO COUNTRIES OF CONCERN. The Export Controls Act of 2018 (50 U.S.C. 4811 et seq.) is amended by inserting after section 1758 the following: ``SEC. 1758A. CONTROL OF EXPORTS OF COVERED INTEGRATED CIRCUITS. ``(a) License Requirement.-- ``(1) In general.--Beginning on the date of the enactment of this section, the Under Secretary of Commerce for Industry and Security, in consultation with each agency that is part of the Operating Committee for Export Policy, shall require a license for the export, reexport, or in-country transfer of a covered integrated circuit or a restricted integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern. ``(2) General license prohibited.--The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1). ``(b) Certification to Congress.--Not fewer than 15 days prior to approving any license for the export, reexport, or in-country transfer of a covered integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern, the Under Secretary of Commerce for Industry and Security, in consultation with each agency that is part of the Operating Committee for Export Policy, shall submit to the appropriate congressional committees a copy of the license application and proposed license, including-- ``(1) the quantity of the covered integrated circuit, identified by an Export Control Classification Number, as applicable, and by technical parameters of the covered integrated circuit; ``(2) the ultimate consignee or end-user of the covered integrated circuit; ``(3) the quantity of the covered integrated circuit that has been shipped to end-users in the United States at the time of the license application; and ``(4) any and all license conditions, which shall include a certification with necessary supporting data submitted as part of the license application that-- ``(A) the covered integrated circuit is not prohibited under subsection (d) and specify how many units of the items have been shipped to a customer within the United States at the time of the license application; ``(B) there is sufficient supply of the covered integrated circuit in the United States such that export of the covered integrated circuit authorized by the license would not result in any delay in fulfilling any existing or new orders of covered integrated circuits from customers in the United States for end use in the United States (taking into account normal lead times); ``(C) global foundry capacity that would otherwise be used to produce similar node or more covered integrated circuits for end users in the United States will not be diverted to produce the commodities authorized by the license for exports to the People's Republic of China; ``(D) the aggregate shipments of the covered integrated circuit to the People's Republic of China and Macau will be not more than 50 percent of the total covered integrated circuits shipped to customers for end use in the United States of that covered integrated circuit; ``(E) the transaction is not prohibited by end user, end use controls, or controls for nonmilitary end uses or end users; ``(F) the license applicant, ultimate consignee, and end user will employ rigorous know your customer procedures to screen and prevent unauthorized remote access to unauthorized parties (such as prohibited parties under part 744 of title 15, Code of Federal Regulations, or successor regulations); ``(G) the license applicant has provided the Under Secretary with a list of remote end users located in Belarus, China, Cuba, Iran, Macau, North Korea, and Russia, or whose ultimate parent company is headquartered in any such country; and ``(H) appropriate safeguards have been put in place to ensure the export authorized by the license will not adversely impact the national security or technology leadership of the United States. ``(c) American Artificial Intelligence Victory Strategy.--Not later than 180 days after the date of the enactment of this section, the Under Secretary of Commerce for Industry and Security, in consultation with each agency that is part of the Operating Committee for Export Policy, shall submit to the appropriate congressional committees an American Artificial Intelligence Victory Strategy, that details-- ``(1) a whole-of-government framework to win the artificial intelligence race; ``(2) the effect that access by countries of concern to covered integrated circuits would have on the artificial intelligence race, the capabilities of the People's Republic of China, and Unit"
+        },
+        {
+          "date": "2026-12-20T05:00:00Z",
+          "formats": [
+            {
+              "type": "Formatted Text",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088es.htm"
+            },
+            {
+              "type": "PDF",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088es.pdf"
+            },
+            {
+              "type": "Formatted XML",
+              "url": "https://www.congress.gov/119/bills/s6088/BILLS-119s6088es.xml"
+            }
+          ],
+          "type": "Engrossed in Senate"
+        }
+      ],
+      "title": "Export Controls Modernization Act of 2026",
+      "titles": {
+        "count": 4,
+        "url": "https://api.congress.gov/v3/bill/119/s/6088/titles?format=json"
+      },
+      "type": "S",
+      "updateDate": "2026-12-23T09:06:01Z",
+      "updateDateIncludingText": "2026-12-24T07:48:22Z",
       "summaries": [],
-      "fetchedDate": "2026-12-19"
+      "fetchedDate": "2026-12-26"
     }
   ]
 }
