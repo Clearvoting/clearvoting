@@ -17,10 +17,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "senate/119_2_00317",
-        "bill_id": "119-hr-11270",
-        "position": "Yea",
-        "date": "2026-12-18"
+        "rc": "senate/119_2_00339",
+        "bill_id": "119-s-1353",
+        "position": "Nay",
+        "date": "2026-12-20"
       }
     },
     {
@@ -42,10 +42,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "senate/119_2_00317",
-        "bill_id": "119-hr-11270",
+        "rc": "senate/119_2_00339",
+        "bill_id": "119-s-1353",
         "position": "Yea",
-        "date": "2026-12-18"
+        "date": "2026-12-20"
       }
     }
   ],
@@ -64,10 +64,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -84,10 +84,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Nay",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -104,10 +104,10 @@
       ],
       "partyName": "Independent",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -124,10 +124,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -144,10 +144,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Nay",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -164,10 +164,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -184,10 +184,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -204,10 +204,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -224,10 +224,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -244,10 +244,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -264,10 +264,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -284,10 +284,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -304,10 +304,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -324,10 +324,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -344,10 +344,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -364,10 +364,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -384,10 +384,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -404,10 +404,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Nay",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -424,10 +424,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -444,10 +444,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
         "position": "Yea",
-        "date": "2026-12-17"
+        "date": "2026-12-21"
       }
     },
     {
@@ -464,10 +464,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -489,10 +489,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
         "position": "Yea",
-        "date": "2026-12-17"
+        "date": "2026-12-21"
       }
     },
     {
@@ -509,10 +509,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Nay",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -529,10 +529,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -549,10 +549,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -569,10 +569,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -589,10 +589,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Not Voting",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -609,10 +609,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -629,10 +629,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -649,10 +649,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -674,10 +674,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -694,10 +694,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -714,10 +714,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -734,10 +734,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -754,10 +754,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -774,10 +774,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -794,10 +794,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -814,10 +814,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -834,10 +834,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
         "position": "Yea",
-        "date": "2026-12-17"
+        "date": "2026-12-21"
       }
     },
     {
@@ -854,10 +854,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -874,10 +874,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -894,10 +894,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -914,10 +914,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -934,10 +934,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -954,10 +954,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
         "position": "Not Voting",
-        "date": "2026-12-17"
+        "date": "2026-12-21"
       }
     },
     {
@@ -974,10 +974,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -999,10 +999,10 @@
       ],
       "partyName": "Republican",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -1019,10 +1019,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -1039,10 +1039,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Nay",
+        "date": "2026-12-21"
       }
     },
     {
@@ -1059,10 +1059,10 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     },
     {
@@ -1079,13 +1079,13 @@
       ],
       "partyName": "Democratic",
       "latest_vote": {
-        "rc": "house/119_2_00380",
-        "bill_id": "119-hr-8730",
-        "position": "Yea",
-        "date": "2026-12-17"
+        "rc": "house/119_2_00383",
+        "bill_id": "119-hr-6504",
+        "position": "Not Voting",
+        "date": "2026-12-21"
       }
     }
   ],
   "districts_expected": 52,
-  "generated_at": "2026-12-19T15:19:50+00:00"
+  "generated_at": "2026-12-26T16:00:57+00:00"
 }
