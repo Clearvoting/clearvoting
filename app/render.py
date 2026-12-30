@@ -487,6 +487,19 @@ def ordinal(n) -> str:
     return f"{n}{suffix}"
 
 
+def congress_of_year(year: int) -> int:
+    """The Congress whose term covers most of `year`: 2025 and 2026 -> 119, 2027 -> 120."""
+    return (int(year) - 1789) // 2 + 1
+
+
+def current_congress(now: datetime) -> int:
+    """The Congress in office at `now`. One begins at noon Eastern on January 3 of an odd year;
+    January is always standard time there, so that is 17:00 UTC and needs no tz database."""
+    now = now.replace(tzinfo=timezone.utc) if now.tzinfo is None else now.astimezone(timezone.utc)
+    started = now >= datetime(now.year, 1, 3, 17, tzinfo=timezone.utc)
+    return congress_of_year(now.year if started else now.year - 1)
+
+
 def display_name(name: str | None) -> str:
     """'Schumer, Charles E.' -> 'Charles E. Schumer'. members.json has no
     directOrderName, so this is the only path from the stored name to a display name."""
@@ -546,6 +559,21 @@ _SEAT_SEALS = {
 # ZIP crosswalk and members.json are 119th-Congress districts, so a district shown there may
 # not be the reader's 2026 district, and its seal says the lines are new.
 NEW_MAP_STATES = frozenset({"CA", "FL", "TX"})
+
+# From the start of the 120th Congress the ZIP crosswalk's 119th-Congress lines no longer say who
+# represents a ZIP in those states, so a ZIP or a district URL there shows the two senators and
+# this note, never a House member. site.js holds the same states, moment and sentence
+# (tests/test_congress_120.py keeps them equal). Remove this rule when zip_districts.json is
+# rebuilt from the Census file for the 120th Congress; districts that browsers saved before the
+# rebuild must stay ignored then, because they name the old lines.
+NEW_LINES_FROM = datetime(2027, 1, 3, 17, tzinfo=timezone.utc)
+NEW_LINES_NOTE = "District lines changed in January 2027. Confirm your representative on house.gov."
+
+
+def new_lines_in_force(state_code: str | None, now: datetime | None) -> bool:
+    """True when a ZIP or district in this state can no longer name a House member. None means
+    the caller passed no clock, and the older behaviour stands."""
+    return now is not None and str(state_code or "").upper() in NEW_MAP_STATES and now >= NEW_LINES_FROM
 
 
 def house_seat_2026(state_code: str | None) -> str:
@@ -834,7 +862,12 @@ _SEAL_VARIANTS = ("final", "moving", "pending", "ballot")
 # hres/sres, which the text alone cannot tell (T1.2 bill_status decides it from the type).
 _FINAL_SEAL_PREFIXES = ("Became law", "Passed both chambers")
 _SIMPLE_RESOLUTIONS = ("hres", "sres")
-_PENDING_SEAL_TEXT = "No plain-English summary yet"
+
+
+def no_summary_label(withheld: bool = False) -> str:
+    """The label beside an official title: the summary was written and withheld, or never written.
+    site.js noSummaryLabel is its twin for the rows JS builds."""
+    return "Plain-English summary withheld" if withheld else "No plain-English summary yet"
 
 
 def _record_href(congress, bill_type, number) -> str:
@@ -958,7 +991,7 @@ def render_latest_vote_card(vote: dict | None, ai_updated: str | None = None) ->
     else:
         title = bill.get("title") or format_bill_code(str(bill["type"]).lower(), bill["number"])
         headline = (f'<p class="card-headline official clamp2">{h(title)}</p>'
-                    f'<p class="card-seal">{render_seal(_PENDING_SEAL_TEXT, "pending")}</p>')
+                    f'<p class="card-seal">{render_seal(no_summary_label(vote.get("summary_withheld")), "pending")}</p>')
         link_text = "See the vote and the official summary →"
         attribution = ""
     seal_text = vote.get("outcome") or ""
@@ -1030,7 +1063,7 @@ def _record_lead(bill: dict) -> str:
         parts += [
             f'<p class="lead-headline official"><a href="{h(href)}">{h(headline)}</a></p>',
             _full_title(title) if capped else "",
-            f"<p>{render_seal(_PENDING_SEAL_TEXT, 'pending')}</p>",
+            f"<p>{render_seal(no_summary_label(bill.get('summary_withheld')), 'pending')}</p>",
         ]
     return f'<article class="record-lead">{"".join(parts)}</article>'
 
@@ -1044,8 +1077,9 @@ def _record_row(bill: dict) -> str:
     if bill.get("one_liner"):
         headline = f'<span class="row-headline">{h(bill["one_liner"])}</span>'
     else:
+        seal = render_seal(no_summary_label(bill.get("summary_withheld")), "pending")
         headline = (f'<span class="row-headline row-headline--official">{h(bill.get("title") or code)}</span>'
-                    f'<span class="row-seal">{render_seal(_PENDING_SEAL_TEXT, "pending")}</span>')
+                    f'<span class="row-seal">{seal}</span>')
     return (
         f'<li><a class="bill-row" href="{h(href)}">'
         f'<span class="row-meta"><span class="kicker">{h(code)}</span>'
@@ -1085,9 +1119,9 @@ def render_record(bills: list | None, last_sync: str | None, since: str | None =
     stamp = f"As of {h(format_date(last_sync[:10]))} · {scope}" if last_sync else scope[0].upper() + scope[1:]
     stamp += ", newest activity first"
     if missing == 1:
-        stamp += f" · 1 of the {len(rows)} bills below doesn't have a plain-English summary yet and shows its official title"
+        stamp += f" · 1 of the {len(rows)} bills below shows its official title instead of a plain-English summary"
     elif missing:
-        stamp += f" · {missing} of the {len(rows)} bills below don't have a plain-English summary yet and show their official title"
+        stamp += f" · {missing} of the {len(rows)} bills below show their official title instead of a plain-English summary"
     parts = [opening, head, f'<p class="stamp meta">{stamp}.</p>', _record_lead(rows[0])]
     if len(rows) > 1:
         parts.append(f'<ul class="record-list">{"".join(_record_row(b) for b in rows[1:])}</ul>')
@@ -1125,7 +1159,6 @@ def render_home(counts: dict, coverage: dict, vote: dict | None, bills: list | N
 COVERED_STATE_NAMES = dict(COVERED_STATES)
 HOUSE_LOOKUP_URL = "https://www.house.gov/representatives/find-your-representative"
 _DELEGATION_SITE_URL = "https://clearvoting.org"
-_PENDING_SEAL = "No plain-English summary yet"
 _COUNT_WORDS = {2: "two", 3: "three", 4: "four"}
 _NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 _BILL_ID_RE = re.compile(r"^(\d+)-([a-z]+)-(\d+)$")
@@ -1174,7 +1207,7 @@ def _latest_vote_fields(latest: dict | None, ds) -> dict | None:
         "bill_url": f"/bill?congress={congress}&type={quote(bill_type)}&number={number}",
         "headline": one_liner or _bill_title(ds, congress, bill_type, number) or code,
         "displayable": bool(one_liner),
-        "seal": "" if one_liner else _PENDING_SEAL,
+        "seal": "" if one_liner else no_summary_label(ds.summary_withheld(latest["bill_id"])),
         "chip": chip["text"],
         "chip_class": f"chip--{chip['variant']}",
         "date_short": format_date(date, short=True) if date else "",
@@ -1230,7 +1263,7 @@ def _signal_line(signal: dict | None) -> str:
         headline = h(signal.get("headline") or "")
     else:
         headline = (f'<span class="official">{h(signal.get("headline") or "")}</span> '
-                    f'<span class="seal seal--pending">{h(signal.get("seal") or _PENDING_SEAL)}</span>')
+                    f'<span class="seal seal--pending">{h(signal.get("seal") or no_summary_label())}</span>')
     dated = f' · {h(signal["date_short"])}' if signal.get("date_short") else ""
     chip_class = h(signal.get("chip_class") or "chip--other")
     return (f'<span class="person-signal">Latest final vote{dated} · {headline} — '
@@ -1291,6 +1324,23 @@ def _vacant_row(state_code: str, district: int, *, report: bool = False, mine: b
             f'<span class="person-body">{body}</span>{mine_link}</div>')
 
 
+def _zip_outside_para(zip_result: dict) -> str:
+    outside = round((1 - float(zip_result.get("covered_share") or 0)) * 100)
+    return (f"<p>About {outside} % of ZIP {h(zip_result.get('zip') or '')}'s land area is outside California, "
+            "Florida, New York and Texas; if you live in that part, we don't cover your state yet.</p>")
+
+
+def _new_lines_note(zip_result: dict | None) -> str:
+    """What stands in place of a House member once new_lines_in_force(). `zip_result` is the
+    lookup_zip result, or None on a district URL."""
+    paras = [f"<p>{h(NEW_LINES_NOTE)}</p>"]
+    if zip_result and float(zip_result.get("covered_share") or 0) < 0.95:  # data_service.ZIP_COVERED_SHARE
+        paras.append(_zip_outside_para(zip_result))
+    paras.append(f'<p><a class="source-link" href="{HOUSE_LOOKUP_URL}" rel="noopener">'
+                 "Look up your district by street address on house.gov →</a></p>")
+    return '<div class="note">' + "".join(paras) + "</div>"
+
+
 def _zip_note(zip_result: dict, matches: list[dict]) -> str:
     zip5 = h(zip_result.get("zip") or "")
     paras = []
@@ -1308,9 +1358,7 @@ def _zip_note(zip_result: dict, matches: list[dict]) -> str:
         paras.append(f"<p>ZIP {zip5} spans {word} House districts — {shares}. "
                      f"{shown}; your street address decides which is yours.</p>")
     if zip_result.get("kind") == "partial":
-        outside = round((1 - float(zip_result.get("covered_share") or 0)) * 100)
-        paras.append(f"<p>About {outside} % of ZIP {zip5}'s land area is outside California, Florida, "
-                     "New York and Texas; if you live in that part, we don't cover your state yet.</p>")
+        paras.append(_zip_outside_para(zip_result))
     paras.append(f'<p><a class="source-link" href="{HOUSE_LOOKUP_URL}" rel="noopener">'
                  "Not sure? Look up your district by street address on house.gov →</a></p>")
     return '<div class="note">' + "".join(paras) + "</div>"
@@ -1362,12 +1410,15 @@ def _state_header(code: str, state_name: str, count: int, roster_as_of, district
 
 def _yours_section(code: str, senators: list[dict], by_district: dict[int, list[dict]],
                    district: int | None, zip_result: dict | None, matches: list[dict],
-                   now: datetime | None = None) -> str:
+                   now: datetime | None = None, *, new_lines: bool = False) -> str:
+    senator_rows = [render_person_row(m, m.get("latest_vote"), state_code=code) for m in senators]
+    if new_lines:
+        return ('<section class="yours" aria-labelledby="yours-h"><h2 id="yours-h">Your senators</h2>'
+                f'{_row_list(senator_rows, "reps")}{_new_lines_note(zip_result)}</section>')
     # The page h1 already reads "Your representatives", so the block says who is in it
     # (plural only when a ZIP offers more than one House district).
     members = "House members" if district is None and len(matches) > 1 else "House member"
     parts = [f'<section class="yours" aria-labelledby="yours-h"><h2 id="yours-h">Your senators and {members}</h2>']
-    senator_rows = [render_person_row(m, m.get("latest_vote"), state_code=code) for m in senators]
     if district is not None:
         house_rows = [render_person_row(m, m.get("latest_vote"), state_code=code)
                       for m in by_district.get(district, [])]
@@ -1390,8 +1441,10 @@ def _yours_section(code: str, senators: list[dict], by_district: dict[int, list[
 
 def _senate_section(code: str, state_name: str, senators: list[dict]) -> str:
     rows = [render_person_row(m, m.get("latest_vote"), state_code=code) for m in senators]
+    # A seat can be empty, or its new senator not yet listed by Congress.gov.
+    represents = "Both represent" if len(senators) == 2 else "Represents"
     return ('<section class="senate" aria-labelledby="senate-h"><h2 id="senate-h">U.S. Senate</h2>'
-            f'<p class="kicker">Both represent all of {h(state_name)}</p>{_row_list(rows, "reps")}</section>')
+            f'<p class="kicker">{represents} all of {h(state_name)}</p>{_row_list(rows, "reps")}</section>')
 
 
 def _house_section(code: str, state_name: str, house: list[dict], by_district: dict[int, list[dict]],
@@ -1418,7 +1471,11 @@ def _state_foot(state_name: str, roster_as_of) -> str:
     roster = "Roster from Congress.gov"
     if roster_as_of:
         roster += f", as of {h(format_date(str(roster_as_of)[:10]))}"
-    query = json.dumps({"congress": 119, "member-state": state_name}, separators=(",", ":"))
+    # The link opens the Congress the roster belongs to, by the roster's own date.
+    query = {"member-state": state_name}
+    if as_of := _trust_iso(roster_as_of):
+        query = {"congress": current_congress(datetime.fromisoformat(f"{as_of}T23:59:59+00:00")), **query}
+    query = json.dumps(query, separators=(",", ":"))
     congress_url = f"https://www.congress.gov/members?q={quote(query)}"
     foot_form = render_zip_form(compact=True, form_id="zip-foot",
                                 label="Don't know your district? Enter your ZIP")
@@ -1436,8 +1493,10 @@ def render_state_page(overview: dict, district: int | None = None, zip_result: d
                       error: str = "", *, ds=None, zip_value: str = "", now: datetime | None = None) -> str:
     """The delegation page body (§4.2): header, Your representatives (district or ZIP URLs
     only), U.S. Senate (plain URLs only), The House by district, foot. `district` is an int
-    from the query string or None. `zip_result` is a lookup_zip result of kind split or
-    partial for this state, or None. `now` is the request clock for the seat seals (F066)."""
+    from the query string or None. `zip_result` is a lookup_zip result of kind split, partial
+    or new_lines for this state, or None. `now` is the request clock for the seat seals (F066)
+    and for new_lines_in_force(), which also covers district URLs: bookmarks, saved districts
+    and redirects cached before the switch."""
     code = str(overview.get("state") or "").upper()
     state_name = str(overview.get("state_name") or COVERED_STATE_NAMES.get(code, code))
     senators = sorted((overview_member_fields(m, ds, now, code) for m in overview.get("senators") or []),
@@ -1454,17 +1513,22 @@ def render_state_page(overview: dict, district: int | None = None, zip_result: d
     if district is not None and not 1 <= district <= expected:
         missing_district, district = district, None
     matches = [m for m in (zip_result or {}).get("matches") or [] if m.get("state") == code]
-    personal = district is not None or bool(matches)
+    unmapped = new_lines_in_force(code, now) and (district is not None or bool(zip_result))
+    if unmapped:
+        district, matches = None, []
+    personal = unmapped or district is not None or bool(matches)
 
     blocks = [_state_header(code, state_name, len(senators) + len(house), overview.get("roster_as_of"),
                             district, personal, zip_value, error)]
     if missing_district is not None:
         blocks.append(f"<p class=\"note\">We don't have a District {int(missing_district)} in {h(state_name)}</p>")
     if personal:
-        blocks.append(_yours_section(code, senators, by_district, district, zip_result, matches, now))
+        blocks.append(_yours_section(code, senators, by_district, district, zip_result, matches, now,
+                                     new_lines=unmapped))
     else:
         blocks.append(_senate_section(code, state_name, senators))
-    blocks.append(_house_section(code, state_name, house, by_district, expected, personal, now))
+    blocks.append(_house_section(code, state_name, house, by_district, expected,
+                                 personal and not unmapped, now))
     blocks.append(_state_foot(state_name, overview.get("roster_as_of")))
     return '<div class="delegation">' + "".join(blocks) + "</div>"
 
@@ -1619,7 +1683,7 @@ def _methodology_ai(counts: dict, rules: dict) -> str:
         f"<p>{_trust_count(counts['shown'])} of {_trust_count(counts['bills'])} bills have a "
         f"plain-English summary. {_trust_count(counts['missing'])} have none yet, and "
         f"{_trust_count(counts['withheld'])} summaries are withheld because they did not pass our "
-        f"automated accuracy check; those bills show their official title.{updated_txt}</p>"
+        f"accuracy checks; those bills show their official title.{updated_txt}</p>"
         f"<p>{_trust_count(counts['audited'])} summaries were spot-checked by a second AI review.</p>"
         "<p>Member summaries are withdrawn until they can be rewritten without stance labels.</p>"
         "<p>We do not publish arguments for or against a bill. An earlier version showed AI-drafted "
@@ -1661,7 +1725,7 @@ def _methodology_counts() -> str:
     ))
 
 
-def _methodology_zip(sources: dict) -> str:
+def _methodology_zip(sources: dict, now: datetime | None = None) -> str:
     source_p = ""
     if sources.get("name"):
         retrieved = _trust_long_date(sources.get("retrieved"))
@@ -1684,6 +1748,10 @@ def _methodology_zip(sources: dict) -> str:
         "Texas, we take you straight to that district. When two to four districts match, we show "
         "each one with its share and you choose. When less than 95 % of the ZIP's land is in our four "
         "states, we show the match with a note and remember it only if you choose it.</p>"
+        + ("<p>California, Florida and Texas elected their House members on new district lines that took "
+           "effect in January 2027. Our ZIP table still uses the old lines, so a ZIP in those states shows "
+           "the two senators and a link to house.gov, not a House member.</p>"
+           if now is not None and now >= NEW_LINES_FROM else "") +
         # Same link and copy as T4.1's split/partial note (spec §5.5: rel=noopener, same tab).
         f'<p><a class="source-link" href="{HOUSE_LOOKUP_URL}" rel="noopener">'
         "Not sure? Look up your district by street address on house.gov →</a></p>"
@@ -1691,6 +1759,10 @@ def _methodology_zip(sources: dict) -> str:
 
 
 def _methodology_ballot(counts: dict, senate: dict, now: datetime | None = None) -> str:
+    # The section names the senators whose seats were up in 2026 as members we cover. They can
+    # leave when the 120th Congress begins, so it goes then.
+    if now is not None and now >= NEW_LINES_FROM:
+        return ""
     day = _trust_long_date(senate.get("election_day"))
     if not day:
         return _trust_section("ballot", "Seats on the ballot",
@@ -1734,13 +1806,14 @@ def render_methodology(counts: dict, sources: dict, rules: dict[str, list[str]],
     counts: main._trust_counts(); sources: DataService._crosswalk_source (the _source block of
     zip_districts.json); rules: prompt_rules(SYSTEM_PROMPT); senate_source: DataService._senate_file
     (the whole senate_2026.json). All three data inputs were loaded at startup. now: the
-    request clock, which puts the ballot block in the past tense after Election Day (F066)."""
+    request clock, which puts the ballot block in the past tense after Election Day (F066). From
+    January 3, 2027 the ZIP block names the new district lines and the ballot block is gone."""
     return "".join([
         _methodology_coverage(counts),
         _methodology_ai(counts, rules),
         _methodology_recent_votes(),
         _methodology_counts(),
-        _methodology_zip(sources),
+        _methodology_zip(sources, now),
         _methodology_ballot(counts, senate_source, now),
     ])
 
@@ -1779,7 +1852,6 @@ _MP_RC_KEY = re.compile(r"^(house|senate)/(\d{1,3})_(\d)_(\d{1,5})$")
 _MP_FEC_ID = re.compile(r"^[HSP][0-9A-Z]{8}$")
 _MP_NAME_SUFFIXES = frozenset({"Jr.", "Sr.", "II", "III", "IV"})
 _MP_TOTAL_KEYS = ("total_receipts", "total_individual", "total_pac", "total_disbursements")
-_MP_PENDING = "No plain-English summary yet"
 
 
 def _mp_join(*parts: str) -> str:
@@ -2058,7 +2130,7 @@ def render_sponsored(bills: list, name: str, bioguide: str, total: int | None = 
         one_liner = bill.get("one_liner")
         headline = one_liner or bill.get("title") or ""
         head_class = "row-headline" if one_liner else "row-headline row-headline--official"
-        pending = "" if one_liner else render_seal(_MP_PENDING, "pending")
+        pending = "" if one_liner else render_seal(no_summary_label(bill.get("summary_withheld")), "pending")
         introduced = _mp_short_date(bill.get("introduced_date"))
         intro = f'<span class="meta">Introduced {h(introduced)}</span>' if introduced else ""
         status = bill.get("status") or {}
@@ -2211,7 +2283,7 @@ def _mp_bill_group_node(group: dict) -> dict:
     lead = group.get("lead") or {}
     displayable = bool(group.get("displayable"))
     href = _mp_bill_href(group.get("congress"), group.get("bill_type"), group.get("bill_number"))
-    pending = None if displayable else render_seal_node(_MP_PENDING, "pending")
+    pending = None if displayable else render_seal_node(no_summary_label(group.get("summary_withheld")), "pending")
     meta = [format_bill_code(group.get("bill_type"), group.get("bill_number")),
             _mp_phrase(lead), _mp_short_date(lead.get("date"))]
     row = render_vote_row_node(href, _mp_chip_node(lead.get("vote")), group.get("headline") or "",
@@ -2451,6 +2523,40 @@ def _head_outcome(head: dict) -> str:
     return "The latest recorded vote: " + sentence[:1].lower() + sentence[1:]
 
 
+# Bills whose whole text was replaced on the floor while their Congress.gov page kept its number
+# and, for some of them, a name from another version. Facts from the Congress.gov summaries, text versions and
+# roll calls in bills.json and votes/. The sentence stands under the title and is the page's
+# share description.
+TEXT_REPLACED = {
+    "119-s-1383": "The House replaced this bill's text before its vote on February 11, 2026. The version it "
+                  "passed is the Safeguard American Voter Eligibility Act, or SAVE America Act. Every vote on "
+                  "this page came after that change.",
+    "119-s-1318": "The House replaced this bill's text before its vote on April 29, 2026. The version it passed "
+                  "is the Foreign Intelligence Accountability Act and the Anti-CBDC Surveillance State Act. "
+                  "Every vote on this page came after that change.",
+    # The two votes on each side of the change are on the page; the August 7 vote on the substitute
+    # (Senate roll call 226) shows the text was still the House's on August 3.
+    "119-hr-6500": "The Senate replaced this bill's text before its vote on August 8, 2026. The version it "
+                   "passed is the Continuing Appropriations and Extensions Act, 2027. The votes on January 12 "
+                   "and August 3, 2026 came before that change. The votes on August 8 and September 1, 2026 "
+                   "came after it.",
+    "119-hr-7147": "The Senate replaced this bill's text on March 27, 2026. The version it passed is the "
+                   "Homeland Security and Further Additional Continuing Appropriations Act, 2026. Every vote "
+                   "on this page came before that change.",
+    "117-hr-4521": "Congress.gov lists this bill as the Strategic Competition Act of 2021. Its text was "
+                   "replaced twice. The House passed it on February 4, 2022 as the America "
+                   "COMPETES Act of 2022. The Senate passed a different version on March 28, 2022 as the United "
+                   "States Innovation and Competition Act of 2021.",
+}
+# Bills still listed under the name of the replaced text. DataService adds the suffix to exactly
+# these titles at load, so member pages and lists do not show the old name alone.
+REPLACED_TITLES = {
+    "119-s-1383": "Veterans Accessibility Advisory Committee Act of 2025",
+    "119-s-1318": "Fallen Servicemembers Religious Heritage Restoration Act",
+}
+REPLACED_TITLE_SUFFIX = " (text later replaced)"
+
+
 def render_bill_head(page: dict) -> str:
     """Story head: kicker with seals, the .bill-header h1, deck, outcome sentence and tally."""
     title = str(page.get("title") or "")
@@ -2459,7 +2565,7 @@ def render_bill_head(page: dict) -> str:
     displayable = bill_displayable(page)
     seals = render_seal(str(status.get("text") or ""), variant)
     if not displayable:
-        seals += " " + render_seal(_PENDING_SEAL_TEXT, "pending")
+        seals += " " + render_seal(no_summary_label(page.get("summary_withheld")), "pending")
     code = format_bill_code(page["bill_type"], page["number"])
     parts = [
         '<header class="bill-header">',
@@ -2477,6 +2583,8 @@ def render_bill_head(page: dict) -> str:
         parts.append(f'<h1 class="official">{h(shown)}</h1>')
         if capped:
             parts.append(_full_title(title))
+    if page["bill_id"] in TEXT_REPLACED:
+        parts.append(f'<p class="note">{h(TEXT_REPLACED[page["bill_id"]])}</p>')
     head = page.get("head")
     if head:
         parts.append(f'<p class="outcome">{h(_head_outcome(head))}</p>')
@@ -2506,9 +2614,14 @@ def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
             '<a href="/methodology#report">Something wrong here? Tell us</a></p>'
         )
     else:
-        parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet; '
-                     "the official summary is below.</p>")
         official = page.get("official_summary")
+        if page.get("summary_withheld"):
+            parts.append('<p class="note">We withheld our plain-English summary because it didn\'t pass our '
+                         '<a href="/methodology#ai">accuracy checks</a>'
+                         f'{"; the official summary is below" if official else ""}.</p>')
+        else:
+            parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet; '
+                         "the official summary is below.</p>")
         if official:
             # T1.8 already chose the summary, skipped a title-only first paragraph and stripped
             # markup (first_paragraph_text); the renderer only escapes it.
@@ -2590,7 +2703,6 @@ def render_fact_box(page: dict) -> str:
 
 # --- Bill page roll-call blocks and the reps slot (plan T7.2, spec §4.4 m2–m3, §6.4, §8 item 2) ---
 
-_CURRENT_CONGRESS = 119
 _STATE_ORDER = (("CA", "California"), ("FL", "Florida"), ("NY", "New York"), ("TX", "Texas"))
 _CAPTION_CHAMBER_RE = re.compile(r" (?:by |in )?the (?:House|Senate)(?= \d)")
 
@@ -2630,8 +2742,9 @@ def _rc_caption(rc: dict) -> str:
 
 
 def _rc_current(rc: dict) -> str:
-    """data-current: "1" for a 119th-Congress roll call (district print and order, §4.4 m3)."""
-    return "1" if int(rc["congress"]) == _CURRENT_CONGRESS else "0"
+    """data-current: "1" for a roll call of the roster's own Congress (district print and
+    order, §4.4 m3); data_service._roll_call_view sets rc["current"]."""
+    return "1" if rc.get("current") else "0"
 
 
 def _rc_tally(rc: dict) -> str:
@@ -2647,11 +2760,11 @@ def _fold(text: str | None) -> str:
 
 
 def _rc_sorted_rows(rows: list[dict], rc: dict) -> list[dict]:
-    """119th House: district order; earlier Congresses and the Senate: last-name order (§4.4 m3).
+    """The roster's own Congress, House: district order; other Congresses and the Senate: last-name order (§4.4 m3).
     Names compare accent-blind, last then first, like vote.js rcSortMembers (localeCompare)."""
     def by_name(m: dict) -> tuple[str, str]:
         return _fold(m.get("last_name")), _fold(m.get("first_name"))
-    if int(rc["congress"]) == _CURRENT_CONGRESS and _rc_chamber(rc) == "house":
+    if rc.get("current") and _rc_chamber(rc) == "house":
         return sorted(rows, key=lambda m: (m.get("district") is None, m.get("district") or 0, by_name(m)))
     return sorted(rows, key=by_name)
 
@@ -2670,7 +2783,7 @@ def _rc_row(member: dict, rc: dict) -> str:
     else:
         key = f'{member.get("state") or ""}-{member.get("last_name") or ""}'
     district = member.get("district")
-    if int(rc["congress"]) == _CURRENT_CONGRESS and chamber == "house" and isinstance(district, int):
+    if rc.get("current") and chamber == "house" and isinstance(district, int):
         seat = f"District {district}"
     else:
         seat = str(member.get("state") or "")

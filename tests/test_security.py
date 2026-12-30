@@ -290,7 +290,7 @@ async def _response_of_type(client, case):
                                   headers={"content-type": "application/json"})
     if case == "429":
         for _ in range(80):
-            response = await client.get("/api/districts/11570")
+            response = await client.get("/api/districts/12601")
             if response.status_code == 429:
                 return response
         raise AssertionError("the 60/minute limit on /api/districts should trip within 80 calls")
@@ -308,7 +308,7 @@ async def _response_of_type(client, case):
     ("GET /state?code=NY", 200), ("GET /member?id=S000148", 200),
     ("GET /bill?congress=119&type=hr&number=1", 200),
     ("GET /api/health", 200), ("GET /api/bills/119/hr/1", 200),
-    ("GET /state?zip=11570", 302), ("GET /about/", 307),
+    ("GET /state?zip=12601", 302), ("GET /about/", 307),
     ("GET /no-such-page", 404), ("GET /api/no-such-endpoint", 404),
     ("POST /about", 405), ("GET /api/bills/999/hr/1", 422),
     ("413", 413), ("429", 429), ("500", 500),

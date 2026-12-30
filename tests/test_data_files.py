@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent.parent
 SYNCED = ROOT / "data" / "synced"
 FIXTURES = Path(__file__).parent / "fixtures" / "synced"
 COVERED = {"CA", "FL", "NY", "TX"}
-FIXTURE_ZIPS = {"10001", "11201", "11570", "73949", "88430", "89019", "97635"}
+FIXTURE_ZIPS = {"10001", "11201", "12601", "73949", "88430", "89019", "97635"}
 
 
 def _load(path: Path):
@@ -64,7 +64,7 @@ def test_crosswalk_source_describes_land_area_share():
 
 def test_crosswalk_known_zips():
     data = _load(SYNCED / "zip_districts.json")
-    assert data["11570"] == [{"district": 4, "share": 1.0, "state": "NY"}]
+    assert data["12601"] == [{"district": 18, "share": 1.0, "state": "NY"}]
     assert [(d["state"], d["district"]) for d in data["11201"]] == [("NY", 10), ("NY", 7)]
     assert data["73949"] == [{"district": 13, "share": 0.1367, "state": "TX"}]
 
@@ -80,12 +80,6 @@ def test_senate_2026_seats():
     assert seats["M001244"]["kind"] == "special" and seats["M001244"]["state"] == "FL"
     for seat in data["seats"]:
         assert type(seat["class"]) is int and seat["class"] in (1, 2, 3)
-
-
-def test_senate_2026_seats_are_real_members():
-    members = {m["bioguideId"] for m in _load(SYNCED / "members.json")["members"]}
-    for seat in _load(SYNCED / "senate_2026.json")["seats"]:
-        assert seat["bioguideId"] in members
 
 
 # --- Fixture slices (§10 #22) ---

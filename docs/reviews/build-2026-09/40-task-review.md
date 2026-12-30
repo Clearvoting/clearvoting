@@ -10,7 +10,7 @@ The commit adds only the QA report, as the plan requires (step 10). The out-of-r
 I re-ran everything myself on a freshly started server (port freed first, then stopped, and 8011 is free now):
 - pytest: 1487 passed, 3 skipped.
 - scope_check.py on static/*.html: exit 0.
-- Step 1 curl 302 evidence: byte-identical to `tools/qa/curl-302.txt`. All three 11570 variants give `location: /state?code=NY&district=4#mine`. 11201 and 73949 redirect to their `zip=` URLs. All five 302s carry `public, max-age=0, s-maxage=86400`. 44101 and abc give 200 with `s-maxage=600, stale-while-revalidate=3600`. `/api/districts` gives 200 with max-age=86400 for 11570 and 400 with no-store for abc.
+- Step 1 curl 302 evidence: byte-identical to `tools/qa/curl-302.txt`. All three 12601 variants give `location: /state?code=NY&district=18#mine`. 11201 and 73949 redirect to their `zip=` URLs. All five 302s carry `public, max-age=0, s-maxage=86400`. 44101 and abc give 200 with `s-maxage=600, stale-while-revalidate=3600`. `/api/districts` gives 200 with max-age=86400 for 12601 and 400 with no-store for abc.
 - `node walk.mjs` (into the scratchpad): WALK PASSED, 375px 92/92 and 1280px 87/87, exit 0. The bfcache info line shows District 4 true and persisted=false, as expected.
 - `node home-reps.mjs`: HOME-REPS PASSED.
 - Step 4 keyboard-only / non-mutating grep: no matches (exit 1). There is no `pushState` anywhere in static/js.

@@ -24,6 +24,7 @@ const STRINGS = {
     invalidEmail: "That doesn't look like an email address.",
     pageError: "We couldn't load this page right now. Please try again in a moment, or use Report an error below to tell us.",
     noSummary: 'No plain-English summary yet',
+    summaryWithheld: 'Plain-English summary withheld',
     noFinalVotes: 'No final votes on bills in our record yet',
     latestFinalVote: 'Latest final vote',
     notInChamber: 'Not in the {chamber} for this vote',
@@ -33,7 +34,9 @@ const STRINGS = {
     zipInvalid: 'A ZIP code is five digits.',
     zipSplitStatus: 'ZIP {zip} spans {count} House districts. Choose yours below.',
     zipPartialStatus: 'Part of ZIP {zip} is outside the four states we cover. Choose your district below.',
+    newLines: 'District lines changed in January 2027. Confirm your representative on house.gov.',
     zipNoneStatus: "We couldn't match ZIP {zip} to a district in the four states we cover.",
+    tryAnotherZip: 'Try another ZIP code',
 };
 
 function t(key, values) {
@@ -381,6 +384,11 @@ function seal(text, variant) {
     return el('span', { className: `seal seal--${kind}` }, text);
 }
 
+// The label beside an official title, the twin of render.no_summary_label.
+function noSummaryLabel(withheld) {
+    return t(withheld ? 'summaryWithheld' : 'noSummary');
+}
+
 // The vote chip (§6.4). options.short → the roll-call table form (data-short);
 // options.chamber ("House"/"Senate") names the chamber in the absent chip.
 function chip(position, options) {
@@ -415,7 +423,7 @@ function voteRow(data) {
     const headline = el('span', { className: data.displayable ? 'row-headline' : 'row-headline row-headline--official' }, data.headline || '');
     const meta = el('span', { className: 'meta' }, (data.meta || []).filter(Boolean).join(' · '));
     const parts = [chip(data.position, { chamber: data.chamber }), headline];
-    if (!data.displayable) parts.push(seal(t('noSummary'), 'pending'));
+    if (!data.displayable) parts.push(seal(noSummaryLabel(data.summary_withheld), 'pending'));
     parts.push(meta);
     return data.href ? el('a', { className: 'vote-row', href: data.href }, ...parts) : el('div', { className: 'vote-row' }, ...parts);
 }
@@ -488,6 +496,10 @@ function rcTableRow(member, options) {
 const COVERED_STATES = { CA: 'California', FL: 'Florida', NY: 'New York', TX: 'Texas' };
 const BREAKPOINTS = { narrow: '(min-width: 560px)', wide: '(min-width: 880px)' };
 const HOME_KEY = 'cv-home';
+// Twins of app/render.py NEW_MAP_STATES and NEW_LINES_FROM (tests/test_congress_120.py): from
+// then on a ZIP or a saved district in these states cannot name a House member.
+const NEW_LINES_STATES = ['CA', 'FL', 'TX'];
+const NEW_LINES_FROM = Date.UTC(2027, 0, 3, 17);
 const PARTY_KEY = 'cv-show-party';
 const bound = new Set();
 
@@ -556,7 +568,12 @@ function focusFirstControl(container) {
 }
 
 /* ---- Remembered district: localStorage['cv-home'] (§5.4, C-13) ---- */
-// {state, district, savedAt} or null. Only covered states and whole district numbers count.
+function newLinesInForce(state) {
+    return NEW_LINES_STATES.includes(state) && Date.now() >= NEW_LINES_FROM;
+}
+
+// {state, district, savedAt} or null. Only covered states and whole district numbers count. A
+// district on the old lines (newLinesInForce) is deleted: no page would offer to Forget it.
 function readHome() {
     let value = null;
     try {
@@ -565,6 +582,10 @@ function readHome() {
         return null;
     }
     if (!value || !COVERED_STATES[value.state]) return null;
+    if (newLinesInForce(value.state)) {
+        forgetHome();
+        return null;
+    }
     const district = Number(value.district);
     if (!Number.isInteger(district) || district < 1 || district > 99) return null;
     return { state: value.state, district, savedAt: String(value.savedAt || '') };
@@ -582,6 +603,7 @@ function rememberDistrict(state, district) {
     const code = String(state || '').toUpperCase();
     const number = Number(district);
     if (!COVERED_STATES[code] || !Number.isInteger(number) || number < 1 || number > 99) return null;
+    if (newLinesInForce(code)) return null;
     const home = { state: code, district: number, savedAt: todayIso() };
     return storageSet('localStorage', HOME_KEY, JSON.stringify(home)) ? home : null;
 }
@@ -1097,13 +1119,15 @@ function slotRestoreForm() {
     return body;
 }
 
-// Fills the slot from cv-home, or, when storage refused the write, from the reader's pick for
-// this view only (then without a "Remembered" line). Resolves true when the rows were drawn.
-async function fillRepsSlot(picked) {
+// Fills the slot from the reader's pick, else from cv-home. A pick that was not stored (storage
+// refused it, or its state has new district lines) is for this view only, without a "Remembered"
+// line. With no district, or in a new-lines state, a note stands in place of the House member.
+// extraNote, when given, goes under the rows. Resolves true when the rows were drawn.
+async function fillRepsSlot(picked, extraNote) {
     const body = document.getElementById('your-reps-body');
     if (!body) return false;
     const stored = readHome();
-    const home = stored || picked || null;
+    const home = picked || stored || null;
     if (!home) {
         if (!body.querySelector('form')) slotRestoreForm();
         return false;
@@ -1123,6 +1147,9 @@ async function fillRepsSlot(picked) {
     [['house', 'House'], ['senate', 'Senate']].forEach(([chamber, label]) => {
         if (!slotChamberHasRollCall(chamber)) {
             list.appendChild(el('p', { className: 'meta' }, t('noChamberVote', { chamber: label })));
+        } else if (chamber === 'house' && (home.district === null || newLinesInForce(home.state))) {
+            list.appendChild(el('div', { className: 'note' }, el('p', null, t('newLines')),
+                el('p', null, slotLink(SLOT_HOUSE_GOV, 'Look up your district by street address on house.gov →'))));
         } else if (chamber === 'house') {
             list.appendChild(house
                 ? personRow(house, home.state, slotSignal(house, chamber, label))
@@ -1132,7 +1159,15 @@ async function fillRepsSlot(picked) {
                 personRow(senator, home.state, slotSignal(senator, chamber, label))));
         }
     });
-    if (stored) list.appendChild(rememberedLine(stored, () => slotRestoreForm()));
+    if (extraNote) list.appendChild(extraNote);
+    if (stored && stored.state === home.state && stored.district === home.district) {
+        list.appendChild(rememberedLine(stored, () => slotRestoreForm()));
+    } else {
+        // Nothing was saved, so there is no Change or Forget: offer the ZIP box again.
+        const again = el('button', { type: 'button', className: 'btn btn--secondary' }, t('tryAnotherZip'));
+        again.addEventListener('click', () => focusFirstControl(slotRestoreForm()));
+        list.appendChild(el('div', { className: 'actions' }, again));
+    }
     clear(body);
     body.appendChild(list);
     return true;
@@ -1151,14 +1186,17 @@ function slotShowResult(node, statusText) {
 }
 
 // The reader's own act (a single-match submit or a District button): the only cv-home write here.
-async function slotPick(state, district) {
-    if (!COVERED_STATES[state] || !Number.isInteger(district)) return;
+// district is null for a new_lines answer, which names a state only; nothing is stored then.
+// Resolves true when the rows were drawn.
+async function slotPick(state, district, extraNote) {
+    if (!COVERED_STATES[state] || (district !== null && !Number.isInteger(district))) return false;
     rememberDistrict(state, district);
     rewriteMastheadLink();
     document.querySelectorAll(`details.state-group[data-state="${state}"]`).forEach((d) => { d.open = true; });
-    const filled = await fillRepsSlot({ state, district, savedAt: '' });
+    const filled = await fillRepsSlot({ state, district, savedAt: '' }, extraNote);
     if (!filled) slotStatus(t('pageError'), true);
     focusHeading(document.getElementById('your-reps-h'));
+    return filled;
 }
 
 // Same wording as T4.1's server note: "ZIP 11201 spans two House districts — about 72 % of the
@@ -1174,6 +1212,11 @@ function slotShareSentence(zip, matches, multiState) {
     return `ZIP ${zip} spans ${word} House districts — ${shares}. Your street address decides which is yours; choose it below.`;
 }
 
+function slotOutsideNote(zip, data) {
+    const outside = Math.round((1 - Number(data.covered_share || 0)) * 100);
+    return el('p', null, `About ${outside} % of ZIP ${zip}'s land area is outside California, Florida, New York and Texas; if you live in that part, we don't cover your state yet.`);
+}
+
 function slotShowChoices(zip, data) {
     const matches = (data.matches || []).filter((m) => COVERED_STATES[m.state] && Number.isInteger(m.district));
     const multiState = new Set(matches.map((m) => m.state)).size > 1;
@@ -1187,10 +1230,7 @@ function slotShowChoices(zip, data) {
         choices.appendChild(button);
     });
     box.appendChild(choices);
-    if (data.kind === 'partial') {
-        const outside = Math.round((1 - Number(data.covered_share || 0)) * 100);
-        box.appendChild(el('p', null, `About ${outside} % of ZIP ${zip}'s land area is outside California, Florida, New York and Texas; if you live in that part, we don't cover your state yet.`));
-    }
+    if (data.kind === 'partial') box.appendChild(slotOutsideNote(zip, data));
     box.appendChild(el('p', null, slotLink(SLOT_HOUSE_GOV, 'Not sure? Look up your district by street address on house.gov →')));
     const count = SLOT_COUNT_WORDS[matches.length] || String(matches.length);
     slotShowResult(box, data.kind === 'split' ? t('zipSplitStatus', { zip, count }) : t('zipPartialStatus', { zip }));
@@ -1233,7 +1273,11 @@ function slotBindForm(form) {
             slotStatus(t('pageError'), true);
             return;
         }
-        if (data.kind === 'single' && Array.isArray(data.matches) && data.matches.length === 1) {
+        // An answer cached before the switch still says single, split or partial: the state decides.
+        const state = data.matches && data.matches.length ? data.matches[0].state : null;
+        if (data.kind === 'new_lines' || newLinesInForce(state)) {
+            await slotPick(state, null, Number(data.covered_share) < 0.95 ? slotOutsideNote(zip, data) : null);
+        } else if (data.kind === 'single' && Array.isArray(data.matches) && data.matches.length === 1) {
             await slotPick(data.matches[0].state, data.matches[0].district);
         } else if (data.kind === 'split' || data.kind === 'partial') {
             slotShowChoices(zip, data);
@@ -1260,8 +1304,8 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         STRINGS, BILL_TYPE_LABELS, QUESTION_CLASSES, POSITIONS, SHORT_LABELS,
         t, formatBillCode, ordinal, displayName, formatDate, questionClass, plainQuestion,
-        resultPhrase, outcomeSentence, positionChip, initials,
-        readHome, rememberDistrict, forgetHome, homePlace, homeHref, initHome,
+        resultPhrase, outcomeSentence, positionChip, initials, noSummaryLabel,
+        newLinesInForce, readHome, rememberDistrict, forgetHome, homePlace, homeHref, initHome,
         initZipInPlace, fillRepsSlot, slotBindForm, slotPick,
     };
 }

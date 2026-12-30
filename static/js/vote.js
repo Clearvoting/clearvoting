@@ -14,7 +14,8 @@ function rcMemberKey(member, chamber) {
         : `${member.state || ''}-${member.last_name || ''}`;
 }
 
-// render._rc_sorted_rows: 119th House by district (unknown last), else last name, first name.
+// render._rc_sorted_rows: House votes of the roster's own Congress by district (unknown last),
+// else last name, first name.
 function rcSortMembers(members, chamber, current) {
     const byName = (a, b) => (a.last_name || '').localeCompare(b.last_name || '')
         || (a.first_name || '').localeCompare(b.first_name || '');
@@ -26,7 +27,8 @@ function rcSortMembers(members, chamber, current) {
     return rows.sort(byName);
 }
 
-// current: a 119th-Congress roll call inside one state's group (district print and order).
+// current: a roll call of the roster's own Congress inside one state's group (district print
+// and order).
 function buildRcTable(captionText, members, chamber, current) {
     const head = el('thead', null, el('tr', null,
         el('th', { scope: 'col' }, 'Member'), el('th', { scope: 'col' }, 'Vote')));

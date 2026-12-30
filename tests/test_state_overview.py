@@ -214,7 +214,7 @@ def _overview_dir(tmp_path: Path) -> Path:
     ]})
     _write_json(d / "zip_districts.json", {
         "_source": {"name": "test"},
-        "11570": [{"state": "NY", "district": 4, "share": 1.0}],
+        "12601": [{"state": "NY", "district": 18, "share": 1.0}],
         "10001": [{"state": "NY", "district": 12, "share": 1.0}],
     })
     _write_json(d / "votes" / "senate" / "119_2_00210.json", {
@@ -268,7 +268,7 @@ def test_builder_writes_raw_fields_only(tmp_path):
     assert set(overview) == OVERVIEW_KEYS
     assert (overview["state"], overview["state_name"]) == ("NY", "New York")
     assert overview["roster_as_of"] == "2026-09-05"    # max updateDate among the state's members
-    assert overview["districts_expected"] == 12        # the crosswalk maximum for NY
+    assert overview["districts_expected"] == 18        # the crosswalk maximum for NY
     assert [m["bioguideId"] for m in overview["senators"]] == ["G000555", "S000148"]
     assert [m["bioguideId"] for m in overview["house"]] == ["G000602"]
     for member in overview["senators"] + overview["house"]:
@@ -395,4 +395,5 @@ def test_committed_overviews_match_the_builder():
             if member["latest_vote"]:
                 assert index[member["latest_vote"]["rc"]]["class"] == "D"
     assert {c: p["districts_expected"] for c, p in payloads.items()} == {"CA": 52, "FL": 28, "NY": 26, "TX": 38}
-    assert {c: len(p["senators"]) for c, p in payloads.items()} == {"CA": 2, "FL": 2, "NY": 2, "TX": 2}
+    # One of a state's two seats can be empty, or its new senator not yet listed by Congress.gov.
+    assert all(len(p["senators"]) in (1, 2) for p in payloads.values())

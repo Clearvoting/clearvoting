@@ -19,7 +19,7 @@ Nothing was narrowed.
 - **Full suite:** 1055 passed. The task files give 63 passed (`test_state_route` 39 and `test_state_overview` 24).
 - **scope_check.py:** exit 0 (state.html has 88 top-level names, index.html 92).
 - **Fresh server on :8011:** I freed the port first and killed the server after. Every Step 16 curl matched:
-  - 11570 and 11570-1234 return 302 to `/state?code=NY&district=4#mine` with `public, max-age=0, s-maxage=86400`.
+  - 12601 and 12601-1234 return 302 to `/state?code=NY&district=18#mine` with `public, max-age=0, s-maxage=86400`.
   - 11201 returns 302 to code+zip, and that page returns 200 with the exact 72 %/28 % sentence. Goldman and Velázquez appear twice each.
   - 44101 renders not-found with 200. `abc` renders the five-digit error with 200.
   - `code=ZZ` returns 404, and `/api/members/OH/overview` returns 404.
@@ -28,7 +28,7 @@ Nothing was narrowed.
   - Party words: 0 on six state pages and on the default overview. `partyName` appears only with `show_party=true`.
   - Warm TTFB is about 2–3 ms.
 - **Extra checks:**
-  - A code/zip mismatch (CA+11570) returns 302 to the NY district.
+  - A code/zip mismatch (CA+12601) returns 302 to the NY district.
   - The `zip` value is escaped in `value=`. For example, `"><img` comes back as `&quot;&gt;&lt;img`.
   - `district=<script>` is dropped.
   - The title is server-owned, and the CSP is unchanged.

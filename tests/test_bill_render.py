@@ -22,7 +22,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "synced"
 ROOT = Path(__file__).resolve().parent.parent
 
 PAGE_KEYS = {
-    "bill_id", "congress", "bill_type", "number", "title", "has_summary", "one_liner",
+    "bill_id", "congress", "bill_type", "number", "title", "has_summary", "summary_withheld", "one_liner",
     "provisions", "official_summary", "official_first_paragraph", "status", "head", "roll_calls", "sponsor",
     "sponsor_covered", "cosponsors_count", "policy_area", "introduced_date", "laws",
     "legislation_url",
@@ -47,6 +47,7 @@ def _rc(**overrides):
         "members": [],
     }
     rc.update(overrides)
+    rc.setdefault("current", rc["congress"] == 119)
     return rc
 
 
@@ -135,7 +136,7 @@ def test_deck_is_capped_at_140_characters_with_full_title_disclosure():
     assert f"<summary>Show full title</summary><p>{title}</p>" in html
 
 
-def test_withheld_or_missing_summary_uses_official_title_h1_and_pending_seal():
+def test_missing_summary_uses_official_title_h1_and_pending_seal():
     html = render.render_bill_head(_unsummarized())
     assert '<h1 class="official">Test Freedom Act of 2026</h1>' in html
     assert "Officially:" not in html

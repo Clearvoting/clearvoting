@@ -209,6 +209,18 @@ def test_names_codes_ordinals_and_dates_match_python():
 
 
 @needs_node
+def test_no_summary_label_matches_python():
+    _assert_same([["noSummaryLabel", [True]], ["noSummaryLabel", [False]], ["noSummaryLabel", []]],
+                 [render.no_summary_label(True), render.no_summary_label(False), render.no_summary_label(False)])
+
+
+def test_browse_list_uses_the_shared_no_summary_label():
+    js = (ROOT / "static" / "js" / "app.js").read_text()
+    assert "noSummaryLabel(bill.summary_withheld)" in js
+    assert "plain-English summary" not in js   # one copy of the words, in site.js
+
+
+@needs_node
 def test_vote_vocabulary_matches_python_on_synthetic_rows():
     _assert_same(*_formatter_calls(_synthetic_pairs()))
 
@@ -236,7 +248,10 @@ def test_js_vocabulary_never_uses_the_banned_verbs():
 
 # --- cv-home rules under node (plan T2.3; spec §5.4, C-13) ---
 
+# Before the new district lines of January 2027: these scripts save Texas districts, which
+# site.js ignores after that (tests/test_congress_120.py covers both sides of the switch).
 _HOME_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 function memoryStorage() {
   const data = {};
   return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = String(v); },
@@ -289,6 +304,7 @@ def test_cv_home_is_written_from_mine_and_only_for_covered_districts():
 
 
 _MINE_REFERRER_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 const data = {};
 const local = { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = String(v); },
                 removeItem: (k) => { delete data[k]; } };
@@ -350,6 +366,7 @@ def test_bill_slot_reuses_the_shared_builders_and_cv_home_rules():
 
 
 _SLOT_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 let focused = null;
 const created = [];
 class FakeNode {
@@ -402,8 +419,8 @@ body.querySelector = (sel) => {
 };
 const form = makeForm();
 nodes['reps-zip-form'] = form;
-const houseBlock = new FakeNode('section');  // a rendered House roll call where G000602 voted Yea
-houseBlock.querySelector = (sel) => (sel === 'tr[data-bioguide="G000602"]' ? { dataset: { position: 'Yea' } } : null);
+const houseBlock = new FakeNode('section');  // a rendered House roll call where R000579 voted Yea
+houseBlock.querySelector = (sel) => (sel === 'tr[data-bioguide="R000579"]' ? { dataset: { position: 'Yea' } } : null);
 globalThis.document = {
   readyState: 'loading', addEventListener() {},
   getElementById: (id) => nodes[id] || null,
@@ -421,7 +438,7 @@ const local = memoryStorage();
 globalThis.window = { localStorage: local, sessionStorage: memoryStorage(), addEventListener() {},
                       location: { hash: '', search: '', pathname: '/bill' } };
 const DISTRICTS = {
-  '11570': { zip: '11570', kind: 'single', covered_share: 1, matches: [{ state: 'NY', district: 4, share: 1 }] },
+  '12601': { zip: '12601', kind: 'single', covered_share: 1, matches: [{ state: 'NY', district: 18, share: 1 }] },
   '11201': { zip: '11201', kind: 'split', covered_share: 1, matches: [
     { state: 'NY', district: 10, share: 0.72 }, { state: 'NY', district: 7, share: 0.28 }] },
   '73949': { zip: '73949', kind: 'partial', covered_share: 0.1367,
@@ -434,8 +451,8 @@ globalThis.fetch = async (url) => {
   if (zip) return { ok: true, status: 200, json: async () => DISTRICTS[zip] };
   const state = (url.match(/^\/api\/members\/([A-Z]{2})\/overview$/) || [])[1];
   if (state) {
-    const house = state === 'NY' ? [{ bioguideId: 'G000602', display_name: 'Test Member', initials: 'TM',
-      seat_line: 'District 4', seat_seal: null, url: '/member?id=G000602', photo: '', district: 4 }] : [];
+    const house = state === 'NY' ? [{ bioguideId: 'R000579', display_name: 'Test Member', initials: 'TM',
+      seat_line: 'District 18', seat_seal: null, url: '/member?id=R000579', photo: '', district: 18 }] : [];
     return { ok: true, status: 200, json: async () => ({ state, senators: [], house }) };
   }
   return { ok: false, status: 404, json: async () => ({}) };
@@ -466,7 +483,7 @@ async function submit(zip) {
   await button('District 13').listeners.click[0]();
   out.partialPicked = home();
   local.removeItem('cv-home');
-  await submit('11570');
+  await submit('12601');
   out.single = home();
   out.filled = body.textContent;
   out.focusAfterFill = focused;
@@ -497,10 +514,10 @@ def test_bill_slot_writes_cv_home_only_on_the_readers_pick():
             in out["partialNote"])
     assert (out["partialPicked"]["state"], out["partialPicked"]["district"]) == ("TX", 13)
     # Single: written at once with T2.3's local-date savedAt; rows through the shared builders.
-    assert (out["single"]["state"], out["single"]["district"]) == ("NY", 4)
+    assert (out["single"]["state"], out["single"]["district"]) == ("NY", 18)
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", out["single"]["savedAt"])
     for text in ("Test Member", "Voted yes", "The Senate has no recorded vote on this bill in our data.",
-                 "Remembered: New York, District 4 · Change · Forget"):
+                 "Remembered: New York, District 18 · Change · Forget"):
         assert text in out["filled"], text
     assert out["focusAfterFill"] == "your-reps-h"
     # Forget: key removed, the server form back, focus on its first control.

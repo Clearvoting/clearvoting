@@ -1,5 +1,9 @@
-# Automated weekly AI generation sync for ClearVote.
-# Runs every Sunday at 10:00 UTC, the day after the government data sync.
+# AI generation sync for ClearVote. Runs only when started by hand.
+# It has no schedule while no credential is configured. Once one is added, put
+# the weekly run back under `on:` (Sunday, the day after the government data sync):
+#   schedule:
+#     - cron: '0 10 * * 0'
+#
 # Generates plain-language bill summaries only (sync.py --ai-only). The
 # withdrawn generators (arguments, scorecard verdicts, member narratives,
 # coherence checks) run only through their own opt-in sync.py flags.
@@ -10,8 +14,7 @@
 #      with `claude setup-token` locally, then add as a repo Actions secret.
 #   2. ANTHROPIC_API_KEY secret — pay-per-token Anthropic API.
 #
-# If neither secret is configured, the run exits cleanly with a notice instead
-# of failing — the owner can add a secret later.
+# If neither secret is configured, the run fails and says which secret to add.
 # Generation is incremental (skips covered bills), so a timeout or usage-limit
 # mid-run is fine: the commit step still pushes partial progress (once it passes
 # the data validator and the test suite) and the next run picks up where the
@@ -26,15 +29,13 @@
 name: Weekly AI Generation Sync
 
 on:
-  schedule:
-    - cron: '0 10 * * 0'  # Sunday 10:00 UTC
-  workflow_dispatch:  # Manual trigger for testing
+  workflow_dispatch:
 
 permissions:
   contents: write
 
-# Never run two generation jobs at once (a manual dispatch during the Sunday
-# run would double-burn subscription usage and race the data commit).
+# Never run two generation jobs at once (a second run would
+# double-burn subscription usage and race the data commit).
 concurrency:
   group: ai-sync
   cancel-in-progress: false
@@ -64,8 +65,9 @@ jobs:
             echo "mode=none" >> "$GITHUB_OUTPUT"
             exit 1
           else
-            echo "::notice::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY secret is set — skipping AI generation. Run 'claude setup-token' locally and add the token as the CLAUDE_CODE_OAUTH_TOKEN secret to enable this workflow."
+            echo "::error::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY secret is set, so no summaries can be written. Run 'claude setup-token' locally and add the token as the CLAUDE_CODE_OAUTH_TOKEN secret to enable this workflow."
             echo "mode=none" >> "$GITHUB_OUTPUT"
+            exit 1
           fi
 
       - name: Check out repo

@@ -29,7 +29,7 @@ def _bill_payload(result: dict) -> dict:
 # (/api/bills and /api/search/bills). Sponsors/cosponsors (party letters, "[R-AL-6]"
 # in fullName) never leave in a list (spec §2.2 #10, §10 #9).
 LIST_FIELDS = ("congress", "type", "number", "title", "introducedDate", "latestAction",
-               "policyArea", "laws", "one_liner", "provisions", "issue_categories",
+               "policyArea", "laws", "one_liner", "summary_withheld", "provisions", "issue_categories",
                "derived_status", "activity_date")
 
 

@@ -55,6 +55,9 @@ class FakeDS:
             return None
         return summary
 
+    def summary_withheld(self, bill_id):
+        return bill_id in self.summaries and not self.displayable_summary(bill_id)
+
     def get_bill_detail(self, congress, bill_type, number):
         bill = self.bills.get(f"{congress}-{bill_type.lower()}-{number}")
         return {"bill": bill} if bill else None
@@ -229,7 +232,7 @@ def test_withheld_summary_falls_back_to_the_official_title():
     vote = fields_for("X000001")["latest_vote"]
     assert vote["headline"] == "Sample official title for H.R. 6500"
     assert vote["displayable"] is False
-    assert vote["seal"] == "No plain-English summary yet"
+    assert vote["seal"] == "Plain-English summary withheld"
 
 
 def test_member_without_a_decisive_vote_has_no_latest_vote():
@@ -262,7 +265,7 @@ def test_person_row_with_a_withheld_summary_shows_title_and_pending_seal():
     fields = fields_for("X000001")
     row = render.render_person_row(fields, fields["latest_vote"], state_code="NY")
     assert ('<span class="official">Sample official title for H.R. 6500</span> '
-            '<span class="seal seal--pending">No plain-English summary yet</span>') in row
+            '<span class="seal seal--pending">Plain-English summary withheld</span>') in row
     assert "Sample withheld one-liner" not in row
 
 

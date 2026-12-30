@@ -681,6 +681,8 @@ def test_gillen_page_from_fixtures(fixture_service):
 
 def _all_pages(service, member_id: str) -> str:
     first = service.get_member_page(member_id, 1, None, None, False)
+    if first is None:
+        pytest.skip(f"{member_id} is no longer in the roster")
     pages = int(first["record"]["pages"])
     html_pages = [render.render_record_section(first)]
     for n in range(2, pages + 1):
@@ -722,8 +724,9 @@ NARRATIVE_MARKUP = re.compile(r'id="(summary|narrative)|class="[^"]*(member-summ
 
 @pytest.mark.parametrize("member_id", ["S000148", "G000602", "W000832"])
 def test_real_member_pages_carry_no_stance_language(real_service, member_id):
+    record = _all_pages(real_service, member_id)   # skips when the member has left the roster
     page = real_service.get_member_page(member_id, 1, None, None, False)
-    out = render.render_member_page(page) + _all_pages(real_service, member_id)
+    out = render.render_member_page(page) + record
     assert not STANCE_LANGUAGE.search(_text(out))
     assert not NARRATIVE_MARKUP.search(out)
 

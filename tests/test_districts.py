@@ -41,14 +41,14 @@ def _senator_ids(state: str) -> list[str]:
 # --- lookup_zip (§5.1) ---
 
 def test_single_district_zip(ds):
-    result = ds.lookup_zip("11570")
-    assert result["zip"] == "11570"
+    result = ds.lookup_zip("12601")
+    assert result["zip"] == "12601"
     assert result["kind"] == "single"
     assert result["covered_share"] == 1.0
     match = result["matches"][0]
-    assert (match["state"], match["state_name"], match["district"], match["share"]) == ("NY", "New York", 4, 1.0)
-    assert match["member_ids"] == _house_ids("NY", 4)
-    assert "G000602" in match["member_ids"]
+    assert (match["state"], match["state_name"], match["district"], match["share"]) == ("NY", "New York", 18, 1.0)
+    assert match["member_ids"] == _house_ids("NY", 18)
+    assert "R000579" in match["member_ids"]
     assert match["senator_ids"] == _senator_ids("NY")
     assert "S000148" in match["senator_ids"]
 
@@ -85,14 +85,14 @@ def test_member_ids_come_from_the_roster(ds):
     assert result["matches"][0]["member_ids"] == _house_ids("NY", 12)
 
 
-@pytest.mark.parametrize("raw", ["11570-1234", "115701234", "11570 1234", " 11570 ", "\t11570-1234\n"])
+@pytest.mark.parametrize("raw", ["12601-1234", "126011234", "12601 1234", " 12601 ", "\t12601-1234\n"])
 def test_zip_plus_four_and_spaces_normalize_to_five_digits(ds, raw):
-    assert normalize_zip(raw) == "11570"
-    assert ds.lookup_zip(raw)["zip"] == "11570"
+    assert normalize_zip(raw) == "12601"
+    assert ds.lookup_zip(raw)["zip"] == "12601"
 
 
-@pytest.mark.parametrize("raw", ["", "abc", "1157", "115700", "11570-12", "11570--1234", "_source", None,
-                                 "١١٥٧٠", "１１５７０", "11570-١٢٣٤"])   # other scripts' digits (F044)
+@pytest.mark.parametrize("raw", ["", "abc", "1260", "126010", "12601-12", "12601--1234", "_source", None,
+                                 "١٢٦٠١", "１２６０１", "12601-١٢٣٤"])   # other scripts' digits (F044)
 def test_malformed_input_is_rejected(ds, raw):
     assert normalize_zip(raw) is None
     assert ds.lookup_zip(raw) is None
@@ -145,7 +145,7 @@ async def _get(path: str, **kwargs):
 
 @pytest.mark.asyncio
 async def test_api_single_zip_contract_and_header():
-    response = await _get("/api/districts/11570")
+    response = await _get("/api/districts/12601")
     assert response.status_code == 200
     assert response.headers["cache-control"] == DAY_CACHE
     body = response.json()
@@ -169,15 +169,15 @@ async def test_api_no_match_contract():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["11570-1234", "%2011570%20"])
+@pytest.mark.parametrize("raw", ["12601-1234", "%2012601%20"])
 async def test_api_normalizes_zip_plus_four_and_spaces(raw):
     response = await _get(f"/api/districts/{raw}")
     assert response.status_code == 200
-    assert response.json()["zip"] == "11570"
+    assert response.json()["zip"] == "12601"
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["abc", "1157", "115700"])
+@pytest.mark.parametrize("raw", ["abc", "1260", "126010"])
 async def test_api_malformed_zip_is_400(raw):
     response = await _get(f"/api/districts/{raw}")
     assert response.status_code == 400
@@ -192,9 +192,9 @@ async def test_api_rate_limit_is_60_per_minute_per_client():
     with patch("app.dependencies.get_data_dir", return_value=FIXTURES):
         get_data_service.cache_clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            one_client = [(await client.get("/api/districts/11570")).status_code for _ in range(61)]
+            one_client = [(await client.get("/api/districts/12601")).status_code for _ in range(61)]
             limiter.reset()
-            two_clients = [(await client.get("/api/districts/11570",
+            two_clients = [(await client.get("/api/districts/12601",
                                              headers=_via_cloudflare(f"203.0.113.{i % 2}"))).status_code
                            for i in range(100)]
     get_data_service.cache_clear()
@@ -212,9 +212,9 @@ async def test_api_rate_limit_holds_across_zip_variants():
     with patch("app.dependencies.get_data_dir", return_value=FIXTURES):
         get_data_service.cache_clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            variants = [(await client.get(f"/api/districts/11570-{i:04d}")).status_code for i in range(60)]
+            variants = [(await client.get(f"/api/districts/12601-{i:04d}")).status_code for i in range(60)]
             after = [(await client.get(path)).status_code
-                     for path in ("/api/districts/11570-9999", "/api/districts/11201", "/api/districts/abc")]
+                     for path in ("/api/districts/12601-9999", "/api/districts/11201", "/api/districts/abc")]
     get_data_service.cache_clear()
     limiter.reset()
     assert variants == [200] * 60
@@ -230,7 +230,7 @@ async def test_rate_limit_log_names_neither_the_address_nor_the_zip(caplog):
          caplog.at_level(logging.WARNING, logger="slowapi"):
         get_data_service.cache_clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            codes = [(await client.get("/api/districts/11570", headers=_via_cloudflare("203.0.113.77"))).status_code
+            codes = [(await client.get("/api/districts/12601", headers=_via_cloudflare("203.0.113.77"))).status_code
                      for _ in range(62)]
     get_data_service.cache_clear()
     limiter.reset()
@@ -239,7 +239,7 @@ async def test_rate_limit_log_names_neither_the_address_nor_the_zip(caplog):
     assert len(lines) == 2 and lines[0] == lines[1]
     assert re.fullmatch(r"ratelimit 60 per 1 minute \(client [0-9a-f]{10}\) exceeded at endpoint: "
                         r"app\.routers\.districts\.get_districts", lines[0])
-    assert "203.0.113.77" not in caplog.text and "11570" not in caplog.text
+    assert "203.0.113.77" not in caplog.text and "12601" not in caplog.text
 
 
 # --- limiter key (§10 #18, F011) ---

@@ -19,7 +19,7 @@ FORBIDDEN_KEYS = {"party", "partyName", "partyCode", "arguments", "direction", "
                   "narrative", "issue_scorecard"}
 
 CHECKED_ENDPOINTS = [
-    "/api/districts/11570",
+    "/api/districts/12601",
     "/api/districts/11201",
     "/api/districts/73949",
     "/api/districts/88430",

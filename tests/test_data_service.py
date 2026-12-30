@@ -289,7 +289,7 @@ def _fixtures_with(tmp_path, filename, text):
     ("member_summaries.json", "<<<<<<< HEAD\n{}", "_member_summaries"),       # merge markers
     ("sync_metadata.json", "[]", "_metadata"),
     ("senate_2026.json", '{"seats": "C001056"}', "_senate_2026"),
-    ("zip_districts.json", '{"11570": "NY-4"}', "_zip_districts"),
+    ("zip_districts.json", '{"12601": "NY-18"}', "_zip_districts"),
 ])
 def test_a_malformed_non_essential_file_loads_as_empty(tmp_path, caplog, filename, text, attr):
     with caplog.at_level(logging.ERROR, logger="app.services.data_service"):
@@ -301,9 +301,9 @@ def test_a_malformed_non_essential_file_loads_as_empty(tmp_path, caplog, filenam
 
 def test_a_malformed_crosswalk_drops_the_whole_zip_lookup(tmp_path):
     # The good row before the bad one must not leave a half-built district count behind.
-    crosswalk = '{"11570": [{"state": "NY", "district": 4, "share": 1.0}, "NY-4"]}'
+    crosswalk = '{"12601": [{"state": "NY", "district": 18, "share": 1.0}, "NY-18"]}'
     ds = DataService(data_dir=_fixtures_with(tmp_path, "zip_districts.json", crosswalk))
-    assert ds.lookup_zip("11570") == {"zip": "11570", "kind": "none", "matches": []}
+    assert ds.lookup_zip("12601") == {"zip": "12601", "kind": "none", "matches": []}
     assert ds.districts_expected("NY") == 0
     assert ds._crosswalk_source == {}
 

@@ -45,11 +45,11 @@ def _section(markup: str, opening: str) -> str:
 # --- ZIP → 302 ---
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["11570", "11570-1234", "11570 1234", " 11570 ", "11570%201234"])
+@pytest.mark.parametrize("raw", ["12601", "12601-1234", "12601 1234", " 12601 ", "12601%201234"])
 async def test_single_match_redirects_to_the_district_with_mine(raw):
     response = await _get(f"/state?zip={raw}")
     assert response.status_code == 302
-    assert response.headers["location"] == "/state?code=NY&district=4#mine"
+    assert response.headers["location"] == "/state?code=NY&district=18#mine"
     assert response.headers["cache-control"] == ZIP_REDIRECT_CACHE
 
 
@@ -71,9 +71,9 @@ async def test_partial_zip_redirects_to_code_and_zip_without_mine(raw, code):
 
 @pytest.mark.asyncio
 async def test_code_zip_mismatch_redirects_to_the_zips_state():
-    single = await _get("/state?code=CA&zip=11570")
+    single = await _get("/state?code=CA&zip=12601")
     assert single.status_code == 302
-    assert single.headers["location"] == "/state?code=NY&district=4#mine"
+    assert single.headers["location"] == "/state?code=NY&district=18#mine"
     split = await _get("/state?code=TX&zip=11201")
     assert split.status_code == 302
     assert split.headers["location"] == "/state?code=NY&zip=11201"
@@ -119,7 +119,7 @@ async def test_unmatched_zip_renders_not_found_in_place(raw):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["abc", "1157", "115701", "11570-12"])
+@pytest.mark.parametrize("raw", ["abc", "1260", "126011", "12601-12"])
 async def test_malformed_zip_renders_the_error_and_keeps_the_value(raw):
     response = await _get(f"/state?zip={raw}")
     assert response.status_code == 200
@@ -160,7 +160,7 @@ async def test_finder_page_without_code_or_zip(path):
 # --- codes and districts ---
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("path", ["/state?code=ZZ", "/state?code=oh", "/state?code=NY1", "/state?code=ZZ&zip=11570"])
+@pytest.mark.parametrize("path", ["/state?code=ZZ", "/state?code=oh", "/state?code=NY1", "/state?code=ZZ&zip=12601"])
 async def test_invalid_code_is_404(path):
     response = await _get(path)
     assert response.status_code == 404

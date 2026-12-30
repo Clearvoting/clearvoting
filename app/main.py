@@ -205,7 +205,8 @@ def _fill_freshness(html: str) -> str:
 
 def _now() -> datetime:
     """The request clock, in one place so tests can pin it: the edition line and the ballot
-    copy that changes after Election Day (seat seals, /methodology, the overview API) read it (F066)."""
+    copy that changes after Election Day (seat seals, /methodology, the overview API) read it (F066),
+    and so does the ZIP rule for the district lines of January 2027 (render.new_lines_in_force)."""
     return datetime.now(timezone.utc)
 
 
@@ -538,11 +539,13 @@ def _bill_meta(page: dict) -> dict:
     official = page.get("title") or ""
     if bill_displayable(page):  # the same predicate as the page's H1 (T7.1)
         headline = page["one_liner"]
+    elif official.endswith(render.REPLACED_TITLE_SUFFIX):
+        headline = official     # a cut would drop the words that say the name is out of date
     else:
         headline = cut_words(official, 70)
     return {
         "title": f"{code} — {headline} | ClearVoting",
-        "description": official or headline,
+        "description": render.TEXT_REPLACED.get(page.get("bill_id")) or official or headline,
         "og_type": "article",
         "url": f"{SITE_URL}/bill?congress={page['congress']}&type={page['bill_type']}&number={page['number']}",
         "image": _og_image("bill"),
@@ -833,15 +836,15 @@ def _zip_redirect(target: str) -> RedirectResponse:
 
 def _zip_target(result: dict) -> str | None:
     """Where a ZIP lookup sends the reader (§3.1). A single covered match goes to the
-    district URL with #mine (site.js writes cv-home from it). A split or partial match goes
-    to code + zip, which renders 200 and writes nothing. No match returns None."""
+    district URL with #mine (site.js writes cv-home from it). A split, partial or new_lines
+    match goes to code + zip, which renders 200 and writes nothing. No match returns None."""
     matches = result.get("matches") or []
     if not matches:
         return None
     first = matches[0]
     if result.get("kind") == "single":
         return f"/state?code={first['state']}&district={int(first['district'])}#mine"
-    if result.get("kind") in ("split", "partial"):
+    if result.get("kind") in ("split", "partial", "new_lines"):
         return f"/state?code={first['state']}&zip={result['zip']}"
     return None
 
@@ -879,7 +882,7 @@ def serve_state(request: Request):
     raw_zip = (params.get("zip") or "").strip()
     lookup = None
     if raw_zip:
-        lookup = data_service.lookup_zip(raw_zip)  # T1.5: None when the input is not a ZIP
+        lookup = data_service.lookup_zip(raw_zip, now=_now())  # T1.5: None when the input is not a ZIP
         if lookup is None:
             # The field keeps what was typed, but no more than its maxlength="10" allows: a
             # crafted link cannot put a sentence of its own into the ZIP box (F041).
@@ -894,7 +897,7 @@ def serve_state(request: Request):
         if target is None:
             return _serve_state_page(None, _FINDER_H1, lambda: render.render_zip_not_found(
                 lookup["zip"], data_service.get_member_counts()))
-        renders_here = (lookup["kind"] in ("split", "partial")
+        renders_here = (lookup["kind"] in ("split", "partial", "new_lines")
                         and any(m.get("state") == code for m in lookup["matches"]))
         if not renders_here:
             return _zip_redirect(target)

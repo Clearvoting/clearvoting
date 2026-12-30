@@ -48,7 +48,7 @@ async def _request(method: str, path: str, **kwargs):
     ("GET", "/api/members/NY/overview", {}, 503, None, "no-store"),
     ("GET", "/api/districts/abc", {}, 400, DISTRICTS, "no-store"),
     ("GET", "/api/bills/999/hr/1", {}, 422, None, "no-store"),
-    ("GET", "/api/districts/11570", {}, 429, None, "no-store"),
+    ("GET", "/api/districts/12601", {}, 429, None, "no-store"),
     ("GET", "/member", {"id": "X999999"}, 404, None, NOT_FOUND),
     ("GET", "/static/css/site.css", {"v": main._asset_version}, 200, None, STATIC),
     ("GET", "/static/js/bill.js", {"v": main._asset_version}, 304, None, STATIC),
@@ -66,11 +66,11 @@ async def _request(method: str, path: str, **kwargs):
     ("GET", "/about", {}, 200, None, HTML),
     ("GET", "/methodology", {}, 200, None, HTML),
     ("GET", "/privacy", {}, 200, None, HTML),
-    ("GET", "/state", {"zip": "11570"}, 302, None, ZIP_REDIRECT),
-    ("GET", "/state", {"code": "TX", "zip": "11570"}, 302, None, ZIP_REDIRECT),
+    ("GET", "/state", {"zip": "12601"}, 302, None, ZIP_REDIRECT),
+    ("GET", "/state", {"code": "TX", "zip": "12601"}, 302, None, ZIP_REDIRECT),
     ("GET", "/api/bills/119/hr/1", {}, 200, None, API),
     ("GET", "/api/members/NY/overview", {"show_party": "true"}, 200, None, API),
-    ("GET", "/api/districts/11570", {}, 200, DISTRICTS, DISTRICTS),
+    ("GET", "/api/districts/12601", {}, 200, DISTRICTS, DISTRICTS),
     ("GET", "/api/health", {}, 200, None, "no-store"),
     ("POST", "/api/notify", {}, 200, None, "no-store"),
     ("POST", "/api/feedback", {}, 200, None, "no-store"),
@@ -96,7 +96,7 @@ async def test_html_200_is_edge_cacheable(path):
 
 @pytest.mark.asyncio
 async def test_zip_302_is_cached_at_the_edge_for_a_day():
-    response = await _request("GET", "/state?zip=11570")
+    response = await _request("GET", "/state?zip=12601")
     assert response.status_code == 302
     assert response.headers["location"].endswith("#mine")
     assert response.headers["cache-control"] == ZIP_REDIRECT
@@ -130,7 +130,7 @@ async def test_429_is_never_stored():
             async with AsyncClient(transport=transport, base_url="http://test") as client:
                 limited = None
                 for _ in range(80):
-                    response = await client.get("/api/districts/11570")
+                    response = await client.get("/api/districts/12601")
                     if response.status_code == 429:
                         limited = response
                         break
@@ -183,7 +183,7 @@ async def test_api_data_and_districts_headers():
     bill = await _request("GET", "/api/bills/119/hr/1")
     assert bill.status_code == 200
     assert bill.headers["cache-control"] == API
-    districts = await _request("GET", "/api/districts/11570")
+    districts = await _request("GET", "/api/districts/12601")
     assert districts.status_code == 200
     assert districts.headers["cache-control"] == DISTRICTS
 

@@ -73,7 +73,7 @@ ok   NY has no District 40 (crosswalk max 26)
 ok   ZIP 11201 is split (2+ districts at >= 5 %)
 ok   ZIP 73949 is partial (covered share < 0.95)
 ok   ZIP 44101 is not in the crosswalk
-ok   ZIP 11570 is a single NY-4 match
+ok   ZIP 12601 is a single NY-18 match
 ok   S000148 has more than 15 International Affairs bill groups (44)
 ok   S000148 has more than 15 bill groups voted no (145)
 PRECHECK OK
@@ -174,7 +174,7 @@ REGEN IDENTICAL (ignoring generated_at)
 
 ## Scripted walkthrough (T11.3, §8 item 13, keyboard and reading-order half)
 
-Keyboard only (Tab/Enter/Escape and typing; no clicks), at 375×812 and 1280×800: / → ZIP 11570 → /state → member → recent vote → bill → roll call → Share → feedback dialog → party toggle, plus the cv-home rules (#mine, cached 302 replay, Remember, split, partial, Forget, in-place ZIP, a dispatched bfcache pageshow re-filling the slot) and the §6.6 reduced-motion computed styles. Reading order was checked from the DOM and ARIA snapshots (one h1 first, no skipped levels, DOM order = visual order at 375, landmarks, no aria-live containers, no nested links, status nodes empty in the server HTML).
+Keyboard only (Tab/Enter/Escape and typing; no clicks), at 375×812 and 1280×800: / → ZIP 12601 → /state → member → recent vote → bill → roll call → Share → feedback dialog → party toggle, plus the cv-home rules (#mine, cached 302 replay, Remember, split, partial, Forget, in-place ZIP, a dispatched bfcache pageshow re-filling the slot) and the §6.6 reduced-motion computed styles. Reading order was checked from the DOM and ARIA snapshots (one h1 first, no skipped levels, DOM order = visual order at 375, landmarks, no aria-live containers, no nested links, status nodes empty in the server HTML).
 
 - 375px: 92/92 steps pass
 - 1280px: 87/87 steps pass
@@ -182,18 +182,18 @@ Keyboard only (Tab/Enter/Escape and typing; no clicks), at 375×812 and 1280×80
 ZIP 302 headers (GET without following redirects; `curl -I` is not used because FastAPI answers HEAD with 405):
 
 ```
-== GET /state?zip=11570
+== GET /state?zip=12601
 HTTP/1.1 302 Found
 cache-control: public, max-age=0, s-maxage=86400
-location: /state?code=NY&district=4#mine
-== GET /state?zip=11570
+location: /state?code=NY&district=18#mine
+== GET /state?zip=12601
 HTTP/1.1 302 Found
 cache-control: public, max-age=0, s-maxage=86400
-location: /state?code=NY&district=4#mine
-== GET /state?zip=11570-1234
+location: /state?code=NY&district=18#mine
+== GET /state?zip=12601-1234
 HTTP/1.1 302 Found
 cache-control: public, max-age=0, s-maxage=86400
-location: /state?code=NY&district=4#mine
+location: /state?code=NY&district=18#mine
 == GET /state?zip=11201
 HTTP/1.1 302 Found
 cache-control: public, max-age=0, s-maxage=86400
@@ -208,7 +208,7 @@ cache-control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
 == GET /state?zip=abc
 HTTP/1.1 200 OK
 cache-control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
-== GET /api/districts/11570
+== GET /api/districts/12601
 HTTP/1.1 200 OK
 cache-control: public, max-age=86400, s-maxage=86400
 == GET /api/districts/abc
@@ -220,8 +220,8 @@ cache-control: no-store
 
 | Finding | Verified by |
 |---|---|
-| F03 ZIP → district on site | walkthrough: ZIP 11570 lands on NY-4 with cv-home written |
-| F04 one shareable delegation URL | walkthrough + gates on `/state?code=NY&district=4` |
+| F03 ZIP → district on site | walkthrough: ZIP 12601 lands on NY-18 with cv-home written |
+| F04 one shareable delegation URL | walkthrough + gates on `/state?code=NY&district=18` |
 | F05 no request-path scans | pytest `test_page_routes_never_scan_roll_call_files`, TTFB |
 | F14 reflow at 320/375 | gates `scroll` on every page |
 | F16 grey tokens pass AA | gates `tokens`/`contrast` recomputed from site.css |

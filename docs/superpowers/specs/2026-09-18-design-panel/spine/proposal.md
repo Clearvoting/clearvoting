@@ -28,13 +28,13 @@ No URL shape changes. `/state?code=NY` stays the canonical form (no clean-path a
 
 ### The primary path
 
-1. `/` — type ZIP `11570`, press **Find my representatives** (form is a plain `GET /state?zip=11570`, so it works with no JavaScript).
-2. Server resolves 11570 → NY-4 (single match, 100 % land share) and 302s to `/state?code=NY&district=4`. The page opens with **Your representatives**: Sen. Gillibrand, Sen. Schumer, Rep. Laura Gillen (District 4). The full New York roster follows below, senators first, House by district.
+1. `/` — type ZIP `12601`, press **Find my representatives** (form is a plain `GET /state?zip=12601`, so it works with no JavaScript).
+2. Server resolves 12601 → NY-18 (single match, 100 % land share) and 302s to `/state?code=NY&district=18`. The page opens with **Your representatives**: Sen. Gillibrand, Sen. Schumer, Rep. Patrick Ryan (District 18). The full New York roster follows below, senators first, House by district.
    - Split ZIP (`11201` → NY-10 72 %, NY-7 28 %): no redirect; `/state?code=NY&zip=11201` renders the two senators plus a "11201 spans two districts — which is yours?" block listing Rep. Goldman (10) and Rep. Velázquez (7) as full member rows, each with a one-tap "This is my district" that sets `district=`. Nobody is blocked: both rows already link to the member pages.
    - Unknown or out-of-coverage ZIP: `/state?zip=44101` renders the four-state grid with "We couldn't place 44101 in New York, Florida, California or Texas — those are the four states ClearVoting covers today," and the notify form (with a state selector). No dead end, no spinner.
-3. Tap a member → `/member?id=G000602`. Record-first page; first key vote is visible on the first mobile screen.
+3. Tap a member → `/member?id=R000579`. Record-first page; first key vote is visible on the first mobile screen.
 4. Tap any vote → `/bill?...`. The bill page opens with the outcome sentence and **Your representatives on this vote** (2 senators + 1 rep, from the remembered delegation), then the full roll call collapsed.
-5. Every inner page carries a "Your representatives" link in the masthead nav that goes to the remembered `/state?code=NY&district=4` (or to `/#find` when nothing is remembered). Back on the browser always returns to a real URL.
+5. Every inner page carries a "Your representatives" link in the masthead nav that goes to the remembered `/state?code=NY&district=18` (or to `/#find` when nothing is remembered). Back on the browser always returns to a real URL.
 
 Success measure (from the review): a first-time visitor reaches their own three members' pages in two clicks or fewer from any entry. On this spine it is ZIP → member = two taps.
 
@@ -102,7 +102,7 @@ Success measure (from the review): a first-time visitor reaches their own three 
 
 **For:** "Congress just voted on X — what does it do, and how did MY representatives vote?"
 
-**Above the fold — mobile:** kicker "H.R. 4795 · 119th Congress · Passed the House"; H1 = one-liner when it exists, else the official title ("Protect Economic and Academic Freedom Act of 2026"); deck = the outcome sentence "The House passed it, 237 to 169, on September 3, 2026"; then **Your representatives on this vote** — for a remembered NY-4 reader: Rep. Laura Gillen — Voted yes/no (from the House vote file, by `bioguide_id`), and for a Senate vote the two senators; when nothing is remembered, the same slot holds the ZIP field ("Enter your ZIP to see how your representatives voted"). So the spine can be entered from a shared bill link.
+**Above the fold — mobile:** kicker "H.R. 4795 · 119th Congress · Passed the House"; H1 = one-liner when it exists, else the official title ("Protect Economic and Academic Freedom Act of 2026"); deck = the outcome sentence "The House passed it, 237 to 169, on September 3, 2026"; then **Your representatives on this vote** — for a remembered NY-18 reader: Rep. Patrick Ryan — Voted yes/no (from the House vote file, by `bioguide_id`), and for a Senate vote the two senators; when nothing is remembered, the same slot holds the ZIP field ("Enter your ZIP to see how your representatives voted"). So the spine can be entered from a shared bill link.
 
 **Modules in order:** kicker/H1/deck; Your representatives on this vote; **What it does** — provisions with the section-mark, or the honest empty state (no bullet, no AI disclaimer): "We haven't written a plain-English summary for this bill yet." followed by the first paragraph of the official summary promoted into the primary slot (for H.R. 4795: the bill prohibits colleges that take federal student aid from engaging in boycotts against Israel), with "Show full official summary"; byline row: sponsor (linked only if covered — Rep. Virginia Foxx (NC) is plain text "not in ClearVoting's coverage yet"), "1 cosponsor", policy area "Education", Share; **The votes** — one block per roll call with the plain outcome sentence, the mapped question ("Final vote to pass"), tally bar, then "All 406 votes" as a collapsed two-line list (name + state, chip right) with a state filter and name search, covered members linked; **Possible arguments** — relabelled "Possible arguments, drafted by AI — not attributed to anyone", collapsed by default, neutral rule colours, prefixes stripped at render; Congress.gov link.
 

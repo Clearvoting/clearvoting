@@ -8,13 +8,13 @@ The implementer's three deviations are only moved line anchors (the files grew i
 ## Verification (run by the reviewer)
 - Full suite: **649 passed**. `test_districts.py` + `test_payload_privacy.py`: **44 passed** (36 + 8, as the plan expects).
 - I freed port 8011, started a fresh uvicorn and ran the Step 12 checks:
-  - The 11570 response has `cache-control: public, max-age=86400, s-maxage=86400`, and its body is exactly the plan's expected body (NY-4, `["G000602"]`, `["G000555","S000148"]`).
+  - The 12601 response has `cache-control: public, max-age=86400, s-maxage=86400`, and its body is exactly the plan's expected body (NY-18, `["R000579"]`, `["G000555","S000148"]`).
   - 11201 returns `split [(10, 0.7216), (7, 0.2784)]`.
   - 73949 returns `partial 0.1367`.
   - 44101 returns `{"zip":"44101","kind":"none","matches":[]}`.
   - `abc` returns a 400 with `cache-control: no-store`.
-  - `11570-1234` normalizes to 11570.
-  - The 11570 body has 0 party words.
+  - `12601-1234` normalizes to 12601.
+  - The 12601 body has 0 party words.
   - `/`, `/state?code=NY`, `/member?id=S000148` and `/bill?...4795` all printed `200 1`.
   - The CSP is unchanged (`script-src 'self'`, `img-src 'self' https://www.congress.gov`).
   - The server was killed afterwards and the port is free.

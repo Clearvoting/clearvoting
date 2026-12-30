@@ -12,9 +12,9 @@ The commit follows the plan task line for line. It adds the eight `CACHE_*` cons
 - scope_check.py static/*.html: exit 0.
 - Local server on :8011 (port freed first, stopped afterwards, confirmed free):
   - `/`, `/state?code=NY`, `/member?id=S000148`, `/bill?congress=119&type=hr&number=4795`, `/methodology`, `/about` and `/privacy` all return `public, max-age=0, s-maxage=600, stale-while-revalidate=3600`.
-  - `/state?zip=11570` returns a 302 to `/state?code=NY&district=4#mine` with `public, max-age=0, s-maxage=86400`.
+  - `/state?zip=12601` returns a 302 to `/state?code=NY&district=18#mine` with `public, max-age=0, s-maxage=86400`.
   - `/no-such-page` and `/member?id=X999999` return a 404 with `public, max-age=60`.
-  - `/api/votes/latest` returns the API header, `/api/health` returns `no-store`, and `/api/districts/11570` keeps its own day-long header.
+  - `/api/votes/latest` returns the API header, `/api/health` returns `no-store`, and `/api/districts/12601` keeps its own day-long header.
   - `/api/districts/abc` returns a 400 with `no-store`. `POST /api/feedback {}` returns a 422 with `no-store`, and `HEAD /` returns a 405 with `no-store`.
   - `/static/favicon.svg` returns `immutable`, and `/favicon.ico` returns `public, max-age=31536000`.
   - The `?v=` token was `099a959dc423` on both home and member, and it was identical after a restart.

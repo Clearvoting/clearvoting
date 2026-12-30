@@ -44,7 +44,7 @@ COVERED_STATE_NAMES = {"CA": "California", "FL": "Florida", "NY": "New York", "T
 
 
 def normalize_zip(raw: str | None) -> str | None:
-    """The five-digit ZIP from a typed value ('11570-1234', ' 11570 ') or None when malformed."""
+    """The five-digit ZIP from a typed value ('12601-1234', ' 12601 ') or None when malformed."""
     match = ZIP_INPUT_RE.fullmatch(raw or "")
     return match.group(1) if match else None
 
@@ -363,7 +363,6 @@ def _status_dict(value) -> dict:
 # Bill page payload (plan T1.8; spec §4.4, §7.2, §7.3, §10 #10).
 # ---------------------------------------------------------------------------
 
-CURRENT_CONGRESS = 119
 COVERED_STATES = ("CA", "FL", "NY", "TX")
 _RC_KEY_RE = re.compile(r"^(house|senate)/(\d{1,3})_(\d)_(\d{1,5})$")
 _FULLNAME_PARTY_RE = re.compile(r"\s*\[[^\]]*\]\s*$")
@@ -479,6 +478,7 @@ class DataService:
         self._state_overviews: dict[str, dict | None] = {}
         self._bills_by_id: dict[str, dict] | None = None  # bill_id -> bills.json row, built on first use
         self._members_by_id: dict[str, dict] | None = None  # bioguideId -> members.json row, built on first use
+        self._roster_congress: int | None = None  # the Congress members.json lists, computed on first use
         self._audit_grades: dict = {}
         # Coverage numbers for /api/health, /about and /methodology; computed once.
         self._coverage: dict | None = None
@@ -489,6 +489,9 @@ class DataService:
     def _load(self) -> None:
         self._members = self._read_json("members.json").get("members", [])
         self._bills = self._read_json("bills.json").get("bills", [])
+        for bill in self._bills:   # in memory only: bills.json keeps Congress.gov's title
+            if bill.get("title") and bill["title"] == render.REPLACED_TITLES.get(self._bill_id_of(bill)):
+                bill["title"] += render.REPLACED_TITLE_SUFFIX
         if not self._members:
             logger.error("Loaded 0 members from %s — site will serve empty member data", self.data_dir / "members.json")
         if not self._bills:
@@ -651,12 +654,13 @@ class DataService:
 
     def _with_plain_summary(self, bill: dict) -> dict:
         """A shallow copy of the bill with the displayable AI fields, its activity date
-        and its derived status seal. Withheld and missing summaries look the same."""
+        and its derived status seal. A withheld summary shows none of its text, only the flag."""
         bill_id = self._bill_id_of(bill)
         summary = self._display_summary(bill)
         return {
             **bill,
             "one_liner": summary.get("one_liner") or None,
+            "summary_withheld": self.summary_withheld(bill_id),
             "provisions": summary.get("provisions") or [],
             "issue_categories": summary.get("issue_categories") or [],
             "activity_date": self._activity_dates.get(bill_id) or None,
@@ -665,11 +669,16 @@ class DataService:
 
     def displayable_summary(self, bill_id: str) -> dict | None:
         """The AI summary a reader may see (§2.5 C): it exists and needs_review is not true.
-        A withheld summary is treated exactly like a missing one on every surface."""
+        A withheld summary's text is as absent as a missing one's on every surface; only the
+        label tells them apart (summary_withheld)."""
         summary = self._ai_summaries.get(str(bill_id or "").lower())
         if not summary or summary.get("needs_review"):
             return None
         return summary
+
+    def summary_withheld(self, bill_id: str) -> bool:
+        """A summary was written for this bill and is not shown (needs_review)."""
+        return str(bill_id or "").lower() in self._ai_summaries and not self.displayable_summary(bill_id)
 
     def seat_up_2026(self, member: dict, state_code: str | None = None) -> str | None:
         """§7.4: every House seat is on the Nov 3, 2026 ballot ("regular", or "regular_new_map"
@@ -685,12 +694,24 @@ class DataService:
         """House districts per state from the crosswalk (NY 26, FL 28, TX 38, CA 52); 0 if absent."""
         return self._districts_expected.get(str(code or "").upper(), 0)
 
-    def lookup_zip(self, raw: str | None) -> dict | None:
+    def roster_congress(self) -> int:
+        """The Congress that members.json lists, from its newest term. District numbers are printed
+        only on votes of this Congress: the list, not the date, says whose districts we hold, and
+        it can lag the calendar by a sync or more."""
+        if self._roster_congress is None:
+            years = [term["startYear"] for m in self._members for term in ((m.get("terms") or {}).get("item") or [])
+                     if isinstance(term.get("startYear"), int)]
+            # 119 is only for hand-built test rosters without terms.
+            self._roster_congress = render.congress_of_year(max(years)) if years else 119
+        return self._roster_congress
+
+    def lookup_zip(self, raw: str | None, now: datetime | None = None) -> dict | None:
         """ZIP → district(s) by the §5.1 rule. None when the input is not a ZIP.
 
         matches = districts with share >= 5 %; covered_share = the sum of every listed share.
-        Precedence: none (no match) → partial (covered_share < 0.95) → single (one match)
-        → split (2–4 matches)."""
+        Precedence: none (no match) → new_lines (render.new_lines_in_force at `now`, the request
+        clock) → partial (covered_share < 0.95) → single (one match) → split (2–4 matches).
+        new_lines has one match: the state and its senators, with no district and no House member."""
         zip5 = normalize_zip(raw)
         if zip5 is None:
             return None
@@ -699,6 +720,16 @@ class DataService:
         if not matches:
             return {"zip": zip5, "kind": "none", "matches": []}
         covered = round(sum(row.get("share") or 0 for row in rows), 4)
+        state = matches[0]["state"]   # no ZIP in the file spans two of the new-map states
+        if render.new_lines_in_force(state, now):
+            return {"zip": zip5, "kind": "new_lines", "covered_share": covered, "matches": [{
+                "state": state,
+                "state_name": COVERED_STATE_NAMES.get(state, state),
+                "district": None,
+                "share": None,
+                "member_ids": [],
+                "senator_ids": list(self._senator_ids.get(state, [])),
+            }]}
         if covered < ZIP_COVERED_SHARE:
             kind = "partial"
         elif len(matches) == 1:
@@ -811,6 +842,7 @@ class DataService:
             },
             "one_liner": one_liner,
             "has_summary": one_liner is not None,
+            "summary_withheld": self.summary_withheld(bill_id),
             # T1.8's one covered builder: every covered member of that chamber; a member
             # missing from the roll call reads position None, "Not in the {chamber} for this vote".
             "covered": self.covered_positions(
@@ -873,8 +905,7 @@ class DataService:
         if self._coverage is None:
             bill_ids = [self._bill_id_of(b) for b in self._bills]
             shown = sum(1 for bill_id in bill_ids if self.displayable_summary(bill_id))
-            withheld = sum(1 for bill_id in bill_ids
-                           if bill_id in self._ai_summaries and not self.displayable_summary(bill_id))
+            withheld = sum(1 for bill_id in bill_ids if self.summary_withheld(bill_id))
             nominations = sum(
                 1 for key, rc in self._index_roll_calls().items()
                 if key.startswith("senate/")
@@ -987,6 +1018,7 @@ class DataService:
             "introduced_date": row.get("introduced_date") or "",
             "policy_area": row.get("policy_area") or "",
             "one_liner": self._plain_one_liner(bill_id),
+            "summary_withheld": self.summary_withheld(bill_id),
             "status": self._bill_status_for(bill, bill_id),
         }
 
@@ -1002,6 +1034,9 @@ class DataService:
         bills = self._bill_lookup()
         chosen = filter_record_votes(votes, topic, position, plain, self._plain_one_liner)
         groups = group_record(chosen, self._index_roll_calls(), bills, self._plain_one_liner)
+        for group in groups:
+            if group["kind"] == "bill":
+                group["summary_withheld"] = self.summary_withheld(group["bill_id"])
         bill_ids = {row["bill_id"] for row in votes if row.get("bill_id")}
         return {
             "groups": groups,
@@ -1140,7 +1175,7 @@ class DataService:
 
     def _covered_state_rows(self, roll_call: dict, senate: bool, congress: int) -> list[dict]:
         """The CA/FL/NY/TX rows of one roll-call file, party removed (§4.4 m3). District only
-        for covered House rows in the current Congress (earlier maps differ)."""
+        for covered House rows in the roster's own Congress (other Congresses' maps differ)."""
         names = self._senate_name_index() if senate else {}
         members = self._member_lookup()
         rows = []
@@ -1150,7 +1185,7 @@ class DataService:
                 continue
             covered_id = self._row_covered_id(row, senate, names)
             district = None
-            if not senate and covered_id and congress == CURRENT_CONGRESS:
+            if not senate and covered_id and congress == self.roster_congress():
                 district = (members.get(covered_id) or {}).get("district")
             rows.append({
                 "first_name": row.get("first_name") or "",
@@ -1177,6 +1212,7 @@ class DataService:
             "congress": int(match.group(2)),
             "session": int(match.group(3)),
             "vote_number": int(match.group(4)),
+            "current": int(match.group(2)) == self.roster_congress(),
             "date": str(entry.get("date") or "")[:10],
             "question": entry.get("question") or "",
             "plain": entry.get("plain") or render.plain_question(entry.get("question") or ""),
@@ -1242,6 +1278,7 @@ class DataService:
             "number": number,
             "title": bill.get("title") or "",
             "has_summary": has_summary,
+            "summary_withheld": self.summary_withheld(bill_id),
             "one_liner": (summary.get("one_liner") or None) if has_summary else None,
             "provisions": list(summary.get("provisions") or []) if has_summary else [],
             "official_summary": official,
@@ -1267,7 +1304,7 @@ class DataService:
         for row in members:
             covered_id = self._row_covered_id(row, senate, names)
             district = None
-            if not senate and covered_id and int(congress) == CURRENT_CONGRESS:
+            if not senate and covered_id and int(congress) == self.roster_congress():
                 district = (lookup.get(covered_id) or {}).get("district")
             row["covered_id"] = covered_id
             row["district"] = district

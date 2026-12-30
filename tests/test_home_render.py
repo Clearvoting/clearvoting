@@ -199,21 +199,21 @@ def test_record_with_a_summarized_lead():
     assert ">See who voted →</a>" in lead
     assert rows.count('class="bill-row"') == 6
     assert "Officially" not in rows
-    assert "don't have a plain-English summary yet" not in html
+    assert "instead of a plain-English summary" not in html
     assert "Most recent plain-English summary" not in html
     assert ("Summarized by AI from the bill's title, official summary and text excerpt"
             " · summaries last updated July 7, 2026") in html
 
 
-def test_record_with_a_withheld_lead_counts_rows_and_adds_the_latest_summary():
+def test_record_with_an_unsummarized_lead_counts_rows_and_adds_the_latest_summary():
     lead_bill = _bill(4795, title="Protect Economic and Academic Freedom Act of 2026",
                       status={"text": "Passed the House 237–169", "variant": "moving"})
     bills = [lead_bill] + SUMMARIZED[1:4] + [_bill(201), _bill(202)] + SUMMARIZED[4:5]
     latest = _bill(6500, one_liner="Extend no-tax imports from 32 African countries through 2028",
                    provisions=["a", "b", "c", "d", "e"], date="2026-07-02", status="Passed both chambers")
     html = render.render_record(bills, LAST_SYNC, "2021-01-03", latest, AI_UPDATED)
-    assert ("3 of the 7 bills below don't have a plain-English summary yet and show their "
-            "official title.</p>") in html
+    assert ("3 of the 7 bills below show their official title instead of a "
+            "plain-English summary.</p>") in html
     lead = html.split('<ul class="record-list">')[0]
     assert '<p class="lead-headline official"><a href=' in lead
     assert PENDING in lead
@@ -230,8 +230,8 @@ def test_record_with_a_withheld_lead_counts_rows_and_adds_the_latest_summary():
 def test_record_stamp_singular():
     bills = SUMMARIZED[:6] + [_bill(300)]
     html = render.render_record(bills, LAST_SYNC, "2021-01-03")
-    assert ("1 of the 7 bills below doesn't have a plain-English summary yet and shows its "
-            "official title.</p>") in html
+    assert ("1 of the 7 bills below shows its official title instead of a "
+            "plain-English summary.</p>") in html
 
 
 def test_record_stamp_without_sync_or_index_is_capitalized():

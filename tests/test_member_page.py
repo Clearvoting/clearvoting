@@ -445,7 +445,7 @@ def test_sponsored_rows_are_capped_at_six_newest_first_with_a_status(tmp_path):
     assert page["sponsored_count"] == 8
     assert [b["number"] for b in page["sponsored"]] == ["8", "7", "6", "5", "4", "3"]
     assert set(page["sponsored"][0]) == {"congress", "type", "number", "title", "introduced_date",
-                                         "policy_area", "one_liner", "status"}
+                                         "policy_area", "one_liner", "summary_withheld", "status"}
     assert [b["one_liner"] for b in page["sponsored"][:2]] == ["Plain eight", None]
     for row in page["sponsored"]:
         assert isinstance(row["status"]["text"], str) and row["status"]["text"]
@@ -550,6 +550,9 @@ def real_service():
 
 
 def test_real_schumer_recent_votes_follow_the_published_rule(real_service):
+    # A departed member's vote file stays on disk, so the roster decides.
+    if real_service.get_member_detail("S000148") is None:
+        pytest.skip("S000148 is no longer in the roster")
     picked = real_service.get_member_page("S000148")["recent_votes"]
     assert 1 <= len(picked) <= 8
     rows = json.loads((REAL / "member_votes" / "S000148.json").read_text())["votes"]
@@ -646,8 +649,9 @@ async def test_detail_reveals_speaker_votes_only_with_show_party():
 
 
 def test_real_speaker_not_voting_rows_are_not_shown_as_voted(real_service):
-    if not (REAL / "member_votes" / "H001095.json").exists():
-        pytest.skip("H001095 not in the real data")
+    # A departed member's vote file stays on disk, so the roster decides.
+    if real_service.get_member_detail("H001095") is None:
+        pytest.skip("H001095 is no longer in the roster")
     first = real_service.get_member_page("H001095")
     pages = [first] + [real_service.get_member_page("H001095", n) for n in range(2, first["record"]["pages"] + 1)]
     raw = {_key(r): r["vote"] for r in json.loads((REAL / "member_votes" / "H001095.json").read_text())["votes"]}

@@ -1,0 +1,284 @@
+"""Bills whose text was replaced: the eight plain-English summaries that described an earlier
+version are withheld everywhere, and the page says when a bill's text was replaced. Real data."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+import sync
+from app import render
+from app.main import _bill_meta
+from app.routers.bills import LIST_FIELDS
+from app.services.data_service import DataService
+
+ROOT = Path(__file__).parent.parent
+SYNCED = ROOT / "data" / "synced"
+
+# Bill -> the headline that described a version since replaced. The tests look for this text, not
+# for the flag, so a new and correct summary may take its place.
+WRONG_HEADLINES = {
+    "117-hr-4521": "Create a government research program for engineering biology",
+    "117-hr-5118": "Finish buying land to complete the Continental Divide National Scenic Trail by 2028",
+    "117-hr-5746": "Extend NASA's authority to lease its property through 2031",
+    "119-hr-5334": "Let pre-K teachers deduct up to $300 in classroom expenses on their taxes",
+    "119-hr-6500": "Extend no-tax imports from 32 African countries through 2028",
+    "119-hr-7147": "Fund homeland security agencies for the year starting October 2025",
+    "119-s-1318": "Find Jewish veterans buried abroad under wrong grave markers and notify their families",
+    "119-s-1383": "Create a committee to improve VA access for veterans with disabilities",
+}
+SUFFIX = " (text later replaced)"
+
+
+@pytest.fixture(scope="module")
+def real_service():
+    return DataService(SYNCED)
+
+
+def _page(ds: DataService, bill_id: str) -> dict:
+    congress, bill_type, number = bill_id.split("-")
+    return ds.get_bill_page(int(congress), bill_type, int(number))
+
+
+def _shows(headline: str, text: str) -> bool:
+    return headline in text or render.h(headline) in text
+
+
+@pytest.mark.parametrize("bill_id", WRONG_HEADLINES)
+def test_eight_wrong_summaries_are_withheld(real_service, bill_id):
+    wrong = WRONG_HEADLINES[bill_id]
+    assert (real_service.displayable_summary(bill_id) or {}).get("one_liner") != wrong
+    page = _page(real_service, bill_id)
+    assert not _shows(wrong, render.render_bill_page(page, "2026-10-30"))
+    assert not _shows(wrong, json.dumps(_bill_meta(page)))
+
+
+@pytest.mark.parametrize("chamber, bill_ids", [
+    ("House", list(WRONG_HEADLINES)),
+    ("Senate", [bill_id for bill_id in WRONG_HEADLINES if bill_id != "117-hr-5118"]),  # no Senate roll call
+])
+def test_member_records_do_not_show_the_wrong_headlines(real_service, chamber, bill_ids):
+    seen = set()
+    for member in real_service._members:
+        if not str(member.get("chamber")).startswith(chamber):
+            continue
+        votes = [v for v in real_service.get_member_votes(member["bioguideId"])["votes"]
+                 if v.get("bill_id") in bill_ids]
+        for group in real_service._record_from_votes(votes, [], None, None, False)["groups"]:
+            assert group["headline"] != WRONG_HEADLINES[group["bill_id"]], member["bioguideId"]
+            seen.add(group["bill_id"])
+        if seen == set(bill_ids):
+            return
+    pytest.fail(f"no {chamber} member voted on {set(bill_ids) - seen}")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("withheld", [True, False])
+async def test_member_vote_rows_honor_the_withheld_flag(tmp_path, withheld):
+    """A withheld summary reads like a missing one in the rows sync.py builds: the official title."""
+    summary = {"one_liner": "A headline", "provisions": ["One"], "direction": "expands"}
+    if withheld:
+        summary["needs_review"] = True
+    vote = {"congress": 119, "session": 1, "vote_number": 1, "vote_date": "2026-02-11", "document": "S. 1",
+            "question": "On Passage", "result": "Passed"}
+    house = {**vote, "members": [{"bioguide_id": "A000001", "state": "NY", "vote": "Yea"}]}
+    senate = {**vote, "members": [{"last_name": "Beta", "state": "NY", "vote": "Yea"}]}
+    files = {
+        "members.json": {"members": [
+            {"bioguideId": "A000001", "name": "Alpha, Ann", "stateCode": "NY", "chamber": "House of Representatives"},
+            {"bioguideId": "B000002", "name": "Beta, Bea", "stateCode": "NY", "chamber": "Senate"}]},
+        "bills.json": {"bills": [{"congress": 119, "type": "S", "number": "1", "title": "Official Title Act"}]},
+        "ai_summaries.json": {"119-s-1": summary},
+        "votes/house/119_1_00001.json": house,
+        "votes/senate/119_1_00001.json": senate,
+    }
+    for name, payload in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload))
+    await sync.build_member_votes(tmp_path)
+    for bioguide in ("A000001", "B000002"):
+        row, = json.loads((tmp_path / "member_votes" / f"{bioguide}.json").read_text())["votes"]
+        expected = ("Official Title Act", False, None) if withheld else ("A headline", True, "expands")
+        assert (row["one_liner"], row["has_plain_summary"], row["direction"]) == expected
+
+
+# --- A withheld summary says so; a summary never written keeps its own words ---
+
+WITHHELD_LABEL = "Plain-English summary withheld"
+MISSING_LABEL = "No plain-English summary yet"
+WITHHELD_NOTE = ("We withheld our plain-English summary because it didn't pass our "
+                 '<a href="/methodology#ai">accuracy checks</a>')
+MISSING_NOTE = "We haven't written a plain-English summary for this bill yet"
+
+
+def _states_dir(tmp_path) -> DataService:
+    """S. 1 has a summary, S. 2's is withheld, S. 3 never had one. All three were voted on."""
+    numbers = ("1", "2", "3")
+    files = {
+        "members.json": {"members": [{"bioguideId": "B000002", "name": "Beta, Bea", "stateCode": "NY",
+                                      "state": "New York", "chamber": "Senate"}]},
+        "bills.json": {"bills": [
+            {"congress": 119, "type": "S", "number": n, "title": f"Official Title {n}", "introducedDate": f"2026-01-0{n}",
+             "latestAction": {"actionDate": "2026-02-11"}, "sponsors": [{"bioguideId": "B000002"}]} for n in numbers]},
+        "ai_summaries.json": {"119-s-1": {"one_liner": "A headline", "provisions": ["One"]},
+                              "119-s-2": {"one_liner": "A wrong headline", "provisions": ["Two"], "needs_review": True}},
+        "votes_index.json": {"latest": "senate/119_2_00002", "bills": {}, "roll_calls": {
+            f"senate/119_2_0000{n}": {"document": f"S. {n}", "bill": f"119-s-{n}", "class": "D", "date": "2026-02-11",
+                                      "question": "On Passage of the Bill", "plain": "Final vote to pass",
+                                      "result": "Bill Passed", "counts": {"yeas": 60, "nays": 40, "present": 0, "absent": 0}}
+            for n in numbers}},
+        "member_votes/B000002.json": {"votes": [
+            {"congress": 119, "session": 2, "vote_number": int(n), "chamber": "Senate", "vote": "Yea", "date": "2026-02-11",
+             "bill_id": f"119-s-{n}", "policy_area": "Health", "result": "Bill Passed"} for n in numbers]},
+    }
+    for name, payload in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload))
+    return DataService(tmp_path)
+
+
+def _labels(html: str) -> tuple[int, int]:
+    return html.count(WITHHELD_LABEL), html.count(MISSING_LABEL)
+
+
+def test_every_real_bill_page_gives_the_true_reason(real_service):
+    seen = {True: 0, False: 0}
+    for bill_id in real_service._bill_lookup():
+        if real_service.displayable_summary(bill_id):
+            continue
+        withheld = bill_id in real_service._ai_summaries
+        page = _page(real_service, bill_id)
+        what = render.render_what_it_does(page, None)
+        assert ((WITHHELD_NOTE in what), (MISSING_NOTE in what)) == (withheld, not withheld), bill_id
+        assert _labels(render.render_bill_head(page)) == (int(withheld), int(not withheld)), bill_id
+        if withheld:  # never points at an official summary the page doesn't have
+            assert ("the official summary is below" in what) == bool(page["official_summary"]), bill_id
+        seen[withheld] += 1
+    assert seen[True] == real_service.coverage_counts()["withheld"]
+    assert seen[False] == real_service.coverage_counts()["missing"]
+
+
+def test_home_and_browse_lists_tell_withheld_from_missing(tmp_path):
+    ds = _states_dir(tmp_path)
+    rows = {b["number"]: b for b in ds.get_bills()["bills"]}
+    assert [rows[n]["summary_withheld"] for n in "123"] == [False, True, False]
+    assert "summary_withheld" in LIST_FIELDS   # the browse list in app.js reads it
+    assert _labels(render._record_row(rows["2"])) == _labels(render._record_lead(rows["2"])) == (1, 0)
+    assert _labels(render._record_row(rows["3"])) == _labels(render._record_lead(rows["3"])) == (0, 1)
+    assert _labels(render._record_row(rows["1"])) == (0, 0)
+
+
+def test_home_stamp_is_true_of_withheld_and_missing_summaries(tmp_path):
+    rows = {b["number"]: b for b in _states_dir(tmp_path).get_bills()["bills"]}
+    both = render.render_record([rows["1"], rows["2"], rows["3"]], None)
+    assert "2 of the 3 bills below show their official title instead of a plain-English summary." in both
+    one = render.render_record([rows["1"], rows["2"]], None)
+    assert "1 of the 2 bills below shows its official title instead of a plain-English summary." in one
+    assert "summary yet and" not in both + one
+
+
+def test_latest_vote_card_says_withheld(tmp_path):
+    vote = _states_dir(tmp_path).get_latest_vote()
+    assert _labels(render.render_latest_vote_card(vote)) == (1, 0)
+    assert _labels(render.render_latest_vote_card({**vote, "summary_withheld": False})) == (0, 1)
+
+
+def test_member_pages_and_state_rows_say_withheld(tmp_path):
+    ds = _states_dir(tmp_path)
+    page = ds.get_member_page("B000002")
+    assert _labels(render.render_sponsored(page["sponsored"], "Bea Beta", "B000002")) == (1, 1)
+    nodes = {g["bill_id"]: json.dumps(render._mp_bill_group_node(g)) for g in page["record"]["groups"]}
+    assert [_labels(nodes[f"119-s-{n}"]) for n in "123"] == [(0, 0), (1, 0), (0, 1)]
+    seals = [render._latest_vote_fields({"bill_id": f"119-s-{n}", "position": "Yea", "date": "2026-02-11"}, ds)["seal"]
+             for n in "123"]
+    assert seals == ["", WITHHELD_LABEL, MISSING_LABEL]
+
+
+# --- The line and the title for bills whose text was replaced ---
+
+def test_replaced_text_bills():
+    assert set(render.TEXT_REPLACED) == {"117-hr-4521", "119-hr-6500", "119-hr-7147", "119-s-1318", "119-s-1383"}
+    assert set(render.REPLACED_TITLES) == {"119-s-1318", "119-s-1383"}
+
+
+@pytest.mark.parametrize("bill_id", ["117-hr-4521", "119-hr-6500", "119-hr-7147", "119-s-1318", "119-s-1383"])
+def test_replaced_text_line_and_title(real_service, bill_id):
+    page = _page(real_service, bill_id)
+    sentence = render.TEXT_REPLACED[bill_id]
+    html = render.render_bill_page(page, "2026-10-30")
+    head = html.split('<header class="bill-header">', 1)[1].split("</header>", 1)[0]
+    assert f'</h1><p class="note">{render.h(sentence)}</p>' in head
+    meta = _bill_meta(page)
+    assert meta["description"] == sentence
+    # The old name is marked for as long as Congress.gov uses it; a new name stands alone.
+    raw = {DataService._bill_id_of(b): b["title"] for b in json.loads((SYNCED / "bills.json").read_text())["bills"]}
+    assert not raw[bill_id].endswith(SUFFIX)
+    old_name = render.REPLACED_TITLES.get(bill_id) == raw[bill_id]
+    assert page["title"] == raw[bill_id] + (SUFFIX if old_name else "")
+    if old_name:
+        assert f'<h1 class="official">{render.h(page["title"])}</h1>' in head
+        assert f"{page['title']} | ClearVoting" in meta["title"]   # not cut inside the brackets
+
+
+def test_hr_4521_line_explains_the_listed_name(real_service):
+    line = render.TEXT_REPLACED["117-hr-4521"]
+    title = _page(real_service, "117-hr-4521")["title"]
+    assert line.startswith(f"Congress.gov lists this bill as the {title}. Its text was replaced twice. ")
+
+
+def _vote_days(ds: DataService, bill_id: str) -> list[tuple[str, str]]:
+    return sorted((rc["date"][:10], rc["chamber"]) for rc in _page(ds, bill_id)["roll_calls"])
+
+
+def test_hr_7147_line_matches_the_votes_on_its_page(real_service):
+    line = render.TEXT_REPLACED["119-hr-7147"]
+    assert "The Senate replaced this bill's text on March 27, 2026." in line
+    assert "Every vote on this page came before that change." in line
+    votes = _vote_days(real_service, "119-hr-7147")
+    assert votes and all(day < "2026-03-27" for day, _ in votes)
+
+
+def test_hr_6500_line_matches_the_votes_on_its_page(real_service):
+    line = render.TEXT_REPLACED["119-hr-6500"]
+    assert "The Senate replaced this bill's text before its vote on August 8, 2026." in line
+    assert _vote_days(real_service, "119-hr-6500") == [
+        ("2026-01-12", "house"), ("2026-08-03", "senate"), ("2026-08-08", "senate"), ("2026-09-01", "house")]
+    assert "The votes on January 12 and August 3, 2026 came before that change." in line
+    assert "The votes on August 8 and September 1, 2026 came after it." in line
+
+
+def test_other_bills_carry_no_replaced_text_line(real_service):
+    page = _page(real_service, "119-hr-4795")
+    html = render.render_bill_page(page, "2026-10-30")
+    assert "text later replaced" not in html and "replaced" not in html.split("</header>", 1)[0]
+
+
+def test_replaced_text_line_also_stands_above_a_summary():
+    """A later, correct summary keeps the line: it is a fact about the bill, not about the summary."""
+    page = {"bill_id": "119-s-1383", "congress": 119, "bill_type": "s", "number": 1383, "title": "New name",
+            "has_summary": True, "one_liner": "A correct headline"}
+    head = render.render_bill_head(page)
+    assert head.index("A correct headline") < head.index("Officially: New name") < head.index('<p class="note">')
+
+
+def test_title_suffix_needs_the_old_name(tmp_path):
+    bills = [{"congress": 119, "type": "S", "number": "1383", "title": "SAVE America Act"},
+             {"congress": 119, "type": "S", "number": "1318", "title": render.REPLACED_TITLES["119-s-1318"]}]
+    (tmp_path / "bills.json").write_text(json.dumps({"bills": bills}))
+    titles = {b["number"]: b["title"] for b in DataService(tmp_path)._bills}
+    assert titles == {"1383": "SAVE America Act", "1318": render.REPLACED_TITLES["119-s-1318"] + SUFFIX}
+
+
+# --- What the site says about it ---
+
+def test_corrections_log_names_the_eight_bills():
+    html = (ROOT / "static" / "methodology.html").read_text()
+    log = html.split('<ol class="corrections">', 1)[1].split("</ol>", 1)[0]
+    day, shown = re.search(r'<li><time datetime="([\d-]+)">([^<]+)</time> — ', log).groups()
+    assert shown == render.format_date(day)
+    assert "No corrections logged yet." not in html
+    for bill_id in WRONG_HEADLINES:
+        _, bill_type, number = bill_id.split("-")
+        assert render.format_bill_code(bill_type, number) in log

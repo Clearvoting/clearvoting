@@ -61,7 +61,7 @@
 
 **New behaviour (spec §1):**
 - **Home:** the ZIP field ("Where do you live?") on the first screen. Then a server-rendered lead, the Latest Vote card (its "The latest vote" is an `<h2 class="kicker">`), and the Record, ordered newest-by-activity whether or not a bill has a summary. A dated edition line replaces "Updated weekly".
-- **ZIP path:** `GET /state?zip=11570` resolves through `/api/districts/{zip}` logic and returns a single 302 to `/state?code=NY&district=4#mine`. Split and partial ZIPs 302 to `code`+`zip` and show a picker, and unknown ZIPs render an honest not-found state with the house.gov fallback. `cv-home` is written only on the reader's own act, and `#mine` is removed with `replaceState`.
+- **ZIP path:** `GET /state?zip=12601` resolves through `/api/districts/{zip}` logic and returns a single 302 to `/state?code=NY&district=18#mine`. Split and partial ZIPs 302 to `code`+`zip` and show a picker, and unknown ZIPs render an honest not-found state with the house.gov fallback. `cv-home` is written only on the reader's own act, and `#mine` is removed with `replaceState`.
 - **Delegation:** senators first, then the House by district. Each row shows one dated decisive vote. The seat seal describes the seat, never the person.
 - **Member:** h1 header with scoped counts, then "Recent votes" (the eight most recent decisive votes, regardless of position), then the Record grouped by bill with server pagination and GET filters, then sponsored bills and one dated 2024-cycle money sentence with an FEC link. No narrative, no charts.
 - **Bill:** h1 one-liner (or a capped official title), an outcome sentence, a "How did your representatives vote?" slot filled from storage or an in-place ZIP lookup, roll-call tables with `<caption>`/`scope`, a fact box, and a plain-text official first paragraph. No arguments module.
@@ -137,7 +137,7 @@
 | `static/og/{default,member,bill,state}.png` | create | Phase A 1200x630 broadsheet share cards (cut-first). |
 | `static/og/member/{id}.png, static/og/state/{code}.png` | create | Phase B pre-rendered cards (154 files, cut-first). |
 | `docs/product-strategy.md` | modify | Lines 72 and 169 corrected from 'All 50 states + DC' to the four covered states. |
-| `tests/fixtures/synced/*` | modify | Real-data slices: S000148 and G000602 member_votes; 117_1_00006 House roll call + bill; 118-hr-21 index coverage; votes_index.json built by the real builder; donations.json (complete, empty totals, missing); state_overview/NY.json; crosswalk subset (11570, 11201, 73949, 89019, 88430, 97635, 10001) with _source; senate_2026.json; sync_metadata.json with ai_summaries_updated; ai_summaries.json with a needs_review and an arguments entry; a bill titled with <b>&"' characters; directOrderName removed from members.json. |
+| `tests/fixtures/synced/*` | modify | Real-data slices: S000148 and G000602 member_votes; 117_1_00006 House roll call + bill; 118-hr-21 index coverage; votes_index.json built by the real builder; donations.json (complete, empty totals, missing); state_overview/NY.json; crosswalk subset (12601, 11201, 73949, 89019, 88430, 97635, 10001) with _source; senate_2026.json; sync_metadata.json with ai_summaries_updated; ai_summaries.json with a needs_review and an arguments entry; a bill titled with <b>&"' characters; directOrderName removed from members.json. |
 | `tests/test_data_files.py` | create | _source.url and _source.retrieved present in both sanctioned files; senate class integers; loader skips _ keys. |
 | `tests/test_render_formatters.py` | create | Formatter unit tests incl. question-class table over fixture and real votes/ question strings (skip when absent), seals/outcomes, no 'blocked', strip_tags hostile payloads, countdown Nov 2–4 in America/Los_Angeles. |
 | `tests/test_formatter_parity.py` | create | Python↔site.js parity: table blocks compared structurally; formatter outputs compared via node when available (skipped otherwise). |
@@ -206,7 +206,7 @@
 
     | File | Contents after this task | Used for |
     |---|---|---|
-    | `members.json` | synthetic `S001217` (FL senator) and `D000032` (FL-19), both still with `directOrderName` until T1.3; real `S000148` (NY senator, House 1981–1999, Senate since 1999), `G000555` (NY senator), `G000602` (NY-4), `R000579` (NY-18), `C001056` (TX senator, regular seat). Counts: FL 2, NY 4, TX 1. Moody (`M001244`) is **not** a fixture member, so the FL roster tests keep two members; seat-kind tests use `senate_2026.json` or a member dict. | ZIP `member_ids`/`senator_ids` (11570 → `["G000602"]`, `["G000555","S000148"]`), tenure, seat seals, member pages |
+    | `members.json` | synthetic `S001217` (FL senator) and `D000032` (FL-19), both still with `directOrderName` until T1.3; real `S000148` (NY senator, House 1981–1999, Senate since 1999), `G000555` (NY senator), `G000602` (NY-4), `R000579` (NY-18), `C001056` (TX senator, regular seat). Counts: FL 2, NY 4, TX 1. Moody (`M001244`) is **not** a fixture member, so the FL roster tests keep two members; seat-kind tests use `senate_2026.json` or a member dict. | ZIP `member_ids`/`senator_ids` (12601 → `["G000602"]`, `["G000555","S000148"]`), tenure, seat seals, member pages |
     | `member_votes/S000148.json`, `member_votes/G000602.json` | whole real files: S000148 has 1,061 rows, 478 with `bill_id: null`; G000602 has 657 rows | recent votes, record grouping, state overview |
     | `votes/house/117_1_00006.json` | On Ordering the Previous Question, H.Res. 8 (117th; G000602 absent) | "Not in the House for this vote" |
     | `votes/house/118_1_00037.json`, `118_1_00041.json`, `118_1_00093.json` | two H.R. 21 amendments (Failed, Agreed to) and H.R. 21 On Passage | a bill with several roll calls (index coverage, at most two file reads) |
@@ -222,7 +222,7 @@
     | `ai_summaries.json` | the synthetic `119-hr-1` entry plus the real entries for the added bills (16 total; most carry `arguments`; `119-hr-7148` has `needs_review: true`; `119-hr-4795`, `119-s-5271` and `119-hr-5334` have none) | displayable-summary rules, `/ai-summary` shape |
     | `donations.json` (new) | real `S000148` (complete totals), `G000602` (complete, tiny), `R000579` (empty `totals`); every other member missing | money sentence |
     | `sync_metadata.json` | unchanged plus `"ai_summaries_updated": "2026-07-07"` | AI attribution date |
-    | `zip_districts.json` (new) | `_source` + 10001, 11201, 11570, 73949, 88430, 89019, 97635 exactly as in the real file | ZIP lookup |
+    | `zip_districts.json` (new) | `_source` + 10001, 11201, 12601, 73949, 88430, 89019, 97635 exactly as in the real file | ZIP lookup |
     | `senate_2026.json` (new) | identical to the real file | seat helper |
 
 **Resolves:** spec §2.2 #6, §5.1, §10 #1, §10 #2, §10 #22 (fixture slices and `_source` tests). Findings F03 (the crosswalk behind the ZIP-first path), F41 (the sanctioned seats list behind the seat seals).
@@ -242,7 +242,7 @@ ROOT = Path(__file__).parent.parent
 SYNCED = ROOT / "data" / "synced"
 FIXTURES = Path(__file__).parent / "fixtures" / "synced"
 COVERED = {"CA", "FL", "NY", "TX"}
-FIXTURE_ZIPS = {"10001", "11201", "11570", "73949", "88430", "89019", "97635"}
+FIXTURE_ZIPS = {"10001", "11201", "12601", "73949", "88430", "89019", "97635"}
 
 
 def _load(path: Path):
@@ -296,7 +296,7 @@ def test_crosswalk_source_describes_land_area_share():
 
 def test_crosswalk_known_zips():
     data = _load(SYNCED / "zip_districts.json")
-    assert data["11570"] == [{"district": 4, "share": 1.0, "state": "NY"}]
+    assert data["12601"] == [{"district": 18, "share": 1.0, "state": "NY"}]
     assert [(d["state"], d["district"]) for d in data["11201"]] == [("NY", 10), ("NY", 7)]
     assert data["73949"] == [{"district": 13, "share": 0.1367, "state": "TX"}]
 
@@ -638,7 +638,7 @@ dump(FIX / "sync_metadata.json", metadata)
 # 8. Sanctioned files: crosswalk subset with its _source, and the Senate seats file.
 crosswalk = json.loads((REAL / "zip_districts.json").read_text())
 subset = {"_source": crosswalk["_source"]}
-for zip_code in ("10001", "11201", "11570", "73949", "88430", "89019", "97635"):
+for zip_code in ("10001", "11201", "12601", "73949", "88430", "89019", "97635"):
     subset[zip_code] = crosswalk[zip_code]
 dump(FIX / "zip_districts.json", subset)
 shutil.copyfile(REAL / "senate_2026.json", FIX / "senate_2026.json")
@@ -3200,7 +3200,7 @@ EOF
 **Interfaces:**
 - Consumes:
   - `data/synced/zip_districts.json` and `data/synced/senate_2026.json` (T1.1).
-  - The fixture copies `tests/fixtures/synced/zip_districts.json` (ZCTAs 11570, 11201, 73949, 89019, 88430, 97635, 10001 plus `_source`) and `tests/fixtures/synced/senate_2026.json` (T1.1).
+  - The fixture copies `tests/fixtures/synced/zip_districts.json` (ZCTAs 12601, 11201, 73949, 89019, 88430, 97635, 10001 plus `_source`) and `tests/fixtures/synced/senate_2026.json` (T1.1).
   - `tests/fixtures/synced/ai_summaries.json` with at least one `needs_review` entry and one without (T1.1).
   - `tests/fixtures/synced/members.json` with S000148 (NY senator) and G000602 (NY-4) (T1.1).
   - `ai_summaries.json` `needs_review`.
@@ -3297,14 +3297,14 @@ def _senator_ids(state: str) -> list[str]:
 # --- lookup_zip (§5.1) ---
 
 def test_single_district_zip(ds):
-    result = ds.lookup_zip("11570")
-    assert result["zip"] == "11570"
+    result = ds.lookup_zip("12601")
+    assert result["zip"] == "12601"
     assert result["kind"] == "single"
     assert result["covered_share"] == 1.0
     match = result["matches"][0]
-    assert (match["state"], match["state_name"], match["district"], match["share"]) == ("NY", "New York", 4, 1.0)
-    assert match["member_ids"] == _house_ids("NY", 4)
-    assert "G000602" in match["member_ids"]
+    assert (match["state"], match["state_name"], match["district"], match["share"]) == ("NY", "New York", 18, 1.0)
+    assert match["member_ids"] == _house_ids("NY", 18)
+    assert "R000579" in match["member_ids"]
     assert match["senator_ids"] == _senator_ids("NY")
     assert "S000148" in match["senator_ids"]
 
@@ -3341,13 +3341,13 @@ def test_member_ids_come_from_the_roster(ds):
     assert result["matches"][0]["member_ids"] == _house_ids("NY", 12)
 
 
-@pytest.mark.parametrize("raw", ["11570-1234", "115701234", "11570 1234", " 11570 ", "\t11570-1234\n"])
+@pytest.mark.parametrize("raw", ["12601-1234", "126011234", "12601 1234", " 12601 ", "\t12601-1234\n"])
 def test_zip_plus_four_and_spaces_normalize_to_five_digits(ds, raw):
-    assert normalize_zip(raw) == "11570"
-    assert ds.lookup_zip(raw)["zip"] == "11570"
+    assert normalize_zip(raw) == "12601"
+    assert ds.lookup_zip(raw)["zip"] == "12601"
 
 
-@pytest.mark.parametrize("raw", ["", "abc", "1157", "115700", "11570-12", "11570--1234", "_source", None])
+@pytest.mark.parametrize("raw", ["", "abc", "1260", "126010", "12601-12", "12601--1234", "_source", None])
 def test_malformed_input_is_rejected(ds, raw):
     assert normalize_zip(raw) is None
     assert ds.lookup_zip(raw) is None
@@ -3400,7 +3400,7 @@ async def _get(path: str, **kwargs):
 
 @pytest.mark.asyncio
 async def test_api_single_zip_contract_and_header():
-    response = await _get("/api/districts/11570")
+    response = await _get("/api/districts/12601")
     assert response.status_code == 200
     assert response.headers["cache-control"] == DAY_CACHE
     body = response.json()
@@ -3424,15 +3424,15 @@ async def test_api_no_match_contract():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["11570-1234", "%2011570%20"])
+@pytest.mark.parametrize("raw", ["12601-1234", "%2012601%20"])
 async def test_api_normalizes_zip_plus_four_and_spaces(raw):
     response = await _get(f"/api/districts/{raw}")
     assert response.status_code == 200
-    assert response.json()["zip"] == "11570"
+    assert response.json()["zip"] == "12601"
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["abc", "1157", "115700"])
+@pytest.mark.parametrize("raw", ["abc", "1260", "126010"])
 async def test_api_malformed_zip_is_400(raw):
     response = await _get(f"/api/districts/{raw}")
     assert response.status_code == 400
@@ -3447,9 +3447,9 @@ async def test_api_rate_limit_is_60_per_minute_per_client():
     with patch("app.dependencies.get_data_dir", return_value=FIXTURES):
         get_data_service.cache_clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            one_client = [(await client.get("/api/districts/11570")).status_code for _ in range(61)]
+            one_client = [(await client.get("/api/districts/12601")).status_code for _ in range(61)]
             limiter.reset()
-            two_clients = [(await client.get("/api/districts/11570",
+            two_clients = [(await client.get("/api/districts/12601",
                                              headers={"CF-Connecting-IP": f"203.0.113.{i % 2}"})).status_code
                            for i in range(100)]
     get_data_service.cache_clear()
@@ -3505,7 +3505,7 @@ PARTY_LEAK = re.compile(r"Democratic|Republican|Independent|\[[RDI]-")
 FORBIDDEN_KEYS = {"party", "partyName", "partyCode", "arguments", "direction", "scorecard", "participation_rate"}
 
 CHECKED_ENDPOINTS = [
-    "/api/districts/11570",
+    "/api/districts/12601",
     "/api/districts/11201",
     "/api/districts/73949",
     "/api/districts/88430",
@@ -3646,7 +3646,7 @@ COVERED_STATE_NAMES = {"CA": "California", "FL": "Florida", "NY": "New York", "T
 
 
 def normalize_zip(raw: str | None) -> str | None:
-    """The five-digit ZIP from a typed value ('11570-1234', ' 11570 ') or None when malformed."""
+    """The five-digit ZIP from a typed value ('12601-1234', ' 12601 ') or None when malformed."""
     match = ZIP_INPUT_RE.match(raw or "")
     return match.group(1) if match else None
 
@@ -3868,18 +3868,18 @@ Expected: every test passes. If `test_homepage.py` depended on a `needs_review` 
 
 ```bash
 cd /Users/josephgarcia/.clearvote-worktrees/redesign-2026-09 && (/Users/josephgarcia/Claude/Projects/Non-Profit/ClearVote/.venv/bin/python -m uvicorn app.main:app --port 8011 > /Users/josephgarcia/.clearvote-worktrees/tools/uvicorn-test.log 2>&1 &) && until curl -s -o /dev/null http://127.0.0.1:8011/api/health; do sleep 1; done
-curl -s -D - http://127.0.0.1:8011/api/districts/11570 | grep -i -E '^cache-control|"kind"'; curl -s http://127.0.0.1:8011/api/districts/11570
+curl -s -D - http://127.0.0.1:8011/api/districts/12601 | grep -i -E '^cache-control|"kind"'; curl -s http://127.0.0.1:8011/api/districts/12601
 curl -s http://127.0.0.1:8011/api/districts/11201 | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['kind'], [(m['district'], m['share']) for m in d['matches']])"
 curl -s http://127.0.0.1:8011/api/districts/73949 | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['kind'], d['covered_share'])"
 curl -s http://127.0.0.1:8011/api/districts/44101; echo; curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8011/api/districts/abc
-curl -s http://127.0.0.1:8011/api/districts/11570 | grep -c -E 'Democratic|Republican|Independent' || true
+curl -s http://127.0.0.1:8011/api/districts/12601 | grep -c -E 'Democratic|Republican|Independent' || true
 for p in "/" "/state?code=NY" "/member?id=S000148" "/bill?congress=119&type=hr&number=4795"; do printf '%s %s ' "$p" "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8011$p")"; curl -s "http://127.0.0.1:8011$p" | grep -c 'css/styles.css'; done
 pkill -f "uvicorn app.main:app --port 8011"
 ```
 
 Expected:
 - `cache-control: public, max-age=86400, s-maxage=86400`.
-- The 11570 body is `{"zip":"11570","kind":"single","covered_share":1.0,"matches":[{"state":"NY","state_name":"New York","district":4,"share":1.0,"member_ids":["G000602"],"senator_ids":["G000555","S000148"]}]}`.
+- The 12601 body is `{"zip":"12601","kind":"single","covered_share":1.0,"matches":[{"state":"NY","state_name":"New York","district":18,"share":1.0,"member_ids":["R000579"],"senator_ids":["G000555","S000148"]}]}`.
 - `split [(10, 0.7216), (7, 0.2784)]`, then `partial 0.1367`, then `{"zip":"44101","kind":"none","matches":[]}`, then `400`, then `0`.
 - Every page prints `200 1`.
 
@@ -3996,7 +3996,7 @@ def _overview_dir(tmp_path: Path) -> Path:
     ]})
     _write_json(d / "zip_districts.json", {
         "_source": {"name": "test"},
-        "11570": [{"state": "NY", "district": 4, "share": 1.0}],
+        "12601": [{"state": "NY", "district": 18, "share": 1.0}],
         "10001": [{"state": "NY", "district": 12, "share": 1.0}],
     })
     _write_json(d / "votes" / "senate" / "119_2_00210.json", {
@@ -4050,7 +4050,7 @@ def test_builder_writes_raw_fields_only(tmp_path):
     assert set(overview) == OVERVIEW_KEYS
     assert (overview["state"], overview["state_name"]) == ("NY", "New York")
     assert overview["roster_as_of"] == "2026-09-05"    # max updateDate among the state's members
-    assert overview["districts_expected"] == 12        # the crosswalk maximum for NY
+    assert overview["districts_expected"] == 18        # the crosswalk maximum for NY
     assert [m["bioguideId"] for m in overview["senators"]] == ["G000555", "S000148"]
     assert [m["bioguideId"] for m in overview["house"]] == ["G000602"]
     for member in overview["senators"] + overview["house"]:
@@ -8593,7 +8593,7 @@ cat > /Users/josephgarcia/.clearvote-worktrees/tools/shots/harness/site-css.html
     <p class="meta remembered-line">Remembered: New York, District 4 · <a href="/#find">Change</a> · <button type="button" class="btn--secondary">Forget</button></p>
     <form class="zip-form" id="find">
       <label class="zip-label" for="zip">Your ZIP code</label>
-      <div class="zip-row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" value="11570"><button type="submit" class="btn">Find my representatives</button></div>
+      <div class="zip-row"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" value="12601"><button type="submit" class="btn">Find my representatives</button></div>
       <p class="field-error">Enter a 5-digit ZIP code.</p>
       <label class="check"><input type="checkbox"> Remember my district on this device</label>
     </form>
@@ -12902,7 +12902,7 @@ MSG
 
 ## Phase 4: Commit 4 — Delegation (ZIP path end to end)
 
-**Completion gate:** curl /state?zip=11570 → 302 Location /state?code=NY&district=4#mine; 11201 → 302 code+zip → 200; 44101 → 200 not-found; abc → 200 'A ZIP code is five digits.'; /state?code=ZZ → 404; party-leak passes for state HTML and /overview.
+**Completion gate:** curl /state?zip=12601 → 302 Location /state?code=NY&district=18#mine; 11201 → 302 code+zip → 200; 44101 → 200 not-found; abc → 200 'A ZIP code is five digits.'; /state?code=ZZ → 404; party-leak passes for state HTML and /overview.
 
 ### Task T4.1: Delegation renderers and overview render-ready fields
 
@@ -14056,8 +14056,8 @@ from pathlib import Path
 from app.dependencies import get_data_service
 from app.services.data_service import DataService
 ds = get_data_service()
-print(ds.lookup_zip("11570")["kind"], ds.lookup_zip("11201")["kind"], ds.lookup_zip("73949")["kind"], ds.lookup_zip("44101")["kind"], ds.lookup_zip("abc"), ds.lookup_zip(" 11570-1234 ")["zip"])
-print(ds.lookup_zip("11570")["matches"][0]["state"], ds.lookup_zip("11570")["matches"][0]["district"])
+print(ds.lookup_zip("12601")["kind"], ds.lookup_zip("11201")["kind"], ds.lookup_zip("73949")["kind"], ds.lookup_zip("44101")["kind"], ds.lookup_zip("abc"), ds.lookup_zip(" 12601-1234 ")["zip"])
+print(ds.lookup_zip("12601")["matches"][0]["state"], ds.lookup_zip("12601")["matches"][0]["district"])
 print([ds.districts_expected(c) for c in ("CA", "FL", "NY", "TX")])
 print(sorted(ds.get_state_overview("NY")))
 fx = DataService(Path("tests/fixtures/synced"))
@@ -14074,9 +14074,9 @@ Expected:
 - `id="find"` (the form, from `render_zip_form()`) and `id="home-reps"` (T3.2's empty mount) are both in `app/render.py`.
 - `CHECKED_ENDPOINTS` is a list literal.
 - The Python block prints:
-  - `single split partial none None 11570`, then `NY 4`, then `[52, 28, 26, 38]`;
+  - `single split partial none None 12601`, then `NY 18`, then `[52, 28, 26, 38]`;
   - the overview keys `['districts_expected', 'generated_at', 'house', 'roster_as_of', 'senators', 'state', 'state_name']`;
-  - `None 12 [... 'G000602' ...]`;
+  - `None 18 [... 'G000602' ...]`;
   - the same seven keys again for the FL fallback roster.
 
 If site.js uses different hook names or signatures, do two things in this commit. Rename the hook in `app/render.py` `_state_header` and in its assertions in `tests/test_state_render.py` to site.js's name. Adapt the calls in this task's `state.js`/`app.js` code to site.js's real signatures. Do not change site.js.
@@ -14271,11 +14271,11 @@ def _section(markup: str, opening: str) -> str:
 # --- ZIP → 302 ---
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["11570", "11570-1234", "11570 1234", " 11570 ", "11570%201234"])
+@pytest.mark.parametrize("raw", ["12601", "12601-1234", "12601 1234", " 12601 ", "12601%201234"])
 async def test_single_match_redirects_to_the_district_with_mine(raw):
     response = await _get(f"/state?zip={raw}")
     assert response.status_code == 302
-    assert response.headers["location"] == "/state?code=NY&district=4#mine"
+    assert response.headers["location"] == "/state?code=NY&district=18#mine"
     assert response.headers["cache-control"] == ZIP_REDIRECT_CACHE
 
 
@@ -14297,9 +14297,9 @@ async def test_partial_zip_redirects_to_code_and_zip_without_mine(raw, code):
 
 @pytest.mark.asyncio
 async def test_code_zip_mismatch_redirects_to_the_zips_state():
-    single = await _get("/state?code=CA&zip=11570")
+    single = await _get("/state?code=CA&zip=12601")
     assert single.status_code == 302
-    assert single.headers["location"] == "/state?code=NY&district=4#mine"
+    assert single.headers["location"] == "/state?code=NY&district=18#mine"
     split = await _get("/state?code=TX&zip=11201")
     assert split.status_code == 302
     assert split.headers["location"] == "/state?code=NY&zip=11201"
@@ -14345,7 +14345,7 @@ async def test_unmatched_zip_renders_not_found_in_place(raw):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("raw", ["abc", "1157", "115701", "11570-12"])
+@pytest.mark.parametrize("raw", ["abc", "1260", "126011", "12601-12"])
 async def test_malformed_zip_renders_the_error_and_keeps_the_value(raw):
     response = await _get(f"/state?zip={raw}")
     assert response.status_code == 200
@@ -14376,7 +14376,7 @@ async def test_finder_page_without_code_or_zip(path):
 # --- codes and districts ---
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("path", ["/state?code=ZZ", "/state?code=oh", "/state?code=NY1", "/state?code=ZZ&zip=11570"])
+@pytest.mark.parametrize("path", ["/state?code=ZZ", "/state?code=oh", "/state?code=NY1", "/state?code=ZZ&zip=12601"])
 async def test_invalid_code_is_404(path):
     response = await _get(path)
     assert response.status_code == 404
@@ -14893,10 +14893,10 @@ Then run:
 
 ```bash
 B=http://127.0.0.1:8011
-curl -s -o /dev/null -D - "$B/state?zip=11570" | grep -iE '^(HTTP|location|cache-control)'
-# HTTP/1.1 302 Found · location: /state?code=NY&district=4#mine · cache-control: public, max-age=0, s-maxage=86400
-curl -s -o /dev/null -D - "$B/state?zip=11570-1234" | grep -i '^location'
-# location: /state?code=NY&district=4#mine
+curl -s -o /dev/null -D - "$B/state?zip=12601" | grep -iE '^(HTTP|location|cache-control)'
+# HTTP/1.1 302 Found · location: /state?code=NY&district=18#mine · cache-control: public, max-age=0, s-maxage=86400
+curl -s -o /dev/null -D - "$B/state?zip=12601-1234" | grep -i '^location'
+# location: /state?code=NY&district=18#mine
 curl -s -o /dev/null -D - "$B/state?zip=11201" | grep -iE '^(HTTP|location)'
 # HTTP/1.1 302 Found · location: /state?code=NY&zip=11201
 curl -s -o /dev/null -w '%{http_code}\n' "$B/state?code=NY&zip=11201"
@@ -20178,8 +20178,8 @@ EOF
   };
   const form = makeForm();
   nodes['reps-zip-form'] = form;
-  const houseBlock = new FakeNode('section');  // a rendered House roll call where G000602 voted Yea
-  houseBlock.querySelector = (sel) => (sel === 'tr[data-bioguide="G000602"]' ? { dataset: { position: 'Yea' } } : null);
+  const houseBlock = new FakeNode('section');  // a rendered House roll call where R000579 voted Yea
+  houseBlock.querySelector = (sel) => (sel === 'tr[data-bioguide="R000579"]' ? { dataset: { position: 'Yea' } } : null);
   globalThis.document = {
     readyState: 'loading', addEventListener() {},
     getElementById: (id) => nodes[id] || null,
@@ -20197,7 +20197,7 @@ EOF
   globalThis.window = { localStorage: local, sessionStorage: memoryStorage(), addEventListener() {},
                         location: { hash: '', search: '', pathname: '/bill' } };
   const DISTRICTS = {
-    '11570': { zip: '11570', kind: 'single', covered_share: 1, matches: [{ state: 'NY', district: 4, share: 1 }] },
+    '12601': { zip: '12601', kind: 'single', covered_share: 1, matches: [{ state: 'NY', district: 18, share: 1 }] },
     '11201': { zip: '11201', kind: 'split', covered_share: 1, matches: [
       { state: 'NY', district: 10, share: 0.72 }, { state: 'NY', district: 7, share: 0.28 }] },
     '73949': { zip: '73949', kind: 'partial', covered_share: 0.1367,
@@ -20210,8 +20210,8 @@ EOF
     if (zip) return { ok: true, status: 200, json: async () => DISTRICTS[zip] };
     const state = (url.match(/^\/api\/members\/([A-Z]{2})\/overview$/) || [])[1];
     if (state) {
-      const house = state === 'NY' ? [{ bioguideId: 'G000602', display_name: 'Test Member', initials: 'TM',
-        seat_line: 'District 4', seat_seal: null, url: '/member?id=G000602', photo: '', district: 4 }] : [];
+      const house = state === 'NY' ? [{ bioguideId: 'R000579', display_name: 'Test Member', initials: 'TM',
+        seat_line: 'District 18', seat_seal: null, url: '/member?id=R000579', photo: '', district: 18 }] : [];
       return { ok: true, status: 200, json: async () => ({ state, senators: [], house }) };
     }
     return { ok: false, status: 404, json: async () => ({}) };
@@ -20242,7 +20242,7 @@ EOF
     await button('District 13').listeners.click[0]();
     out.partialPicked = home();
     local.removeItem('cv-home');
-    await submit('11570');
+    await submit('12601');
     out.single = home();
     out.filled = body.textContent;
     out.focusAfterFill = focused;
@@ -20273,10 +20273,10 @@ EOF
               in out["partialNote"])
       assert (out["partialPicked"]["state"], out["partialPicked"]["district"]) == ("TX", 13)
       # Single: written at once with T2.3's local-date savedAt; rows through the shared builders.
-      assert (out["single"]["state"], out["single"]["district"]) == ("NY", 4)
+      assert (out["single"]["state"], out["single"]["district"]) == ("NY", 18)
       assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", out["single"]["savedAt"])
       for text in ("Test Member", "Voted yes", "The Senate has no recorded vote on this bill in our data.",
-                   "Remembered: New York, District 4 · Change · Forget"):
+                   "Remembered: New York, District 18 · Change · Forget"):
           assert text in out["filled"], text
       assert out["focusAfterFill"] == "your-reps-h"
       # Forget: key removed, the server form back, focus on its first control.
@@ -22100,7 +22100,7 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
        ("GET", "/api/members/NY", {}, 503, None, "no-store"),
        ("GET", "/api/districts/abc", {}, 400, DISTRICTS, "no-store"),
        ("GET", "/api/bills/999/hr/1", {}, 422, None, "no-store"),
-       ("GET", "/api/districts/11570", {}, 429, None, "no-store"),
+       ("GET", "/api/districts/12601", {}, 429, None, "no-store"),
        ("GET", "/member", {"id": "X999999"}, 404, None, NOT_FOUND),
        ("GET", "/static/css/site.css", {"v": "abc"}, 200, None, STATIC),
        ("GET", "/static/fonts/inter-400.woff2", {}, 304, None, STATIC),
@@ -22113,11 +22113,11 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
        ("GET", "/about", {}, 200, None, HTML),
        ("GET", "/methodology", {}, 200, None, HTML),
        ("GET", "/privacy", {}, 200, None, HTML),
-       ("GET", "/state", {"zip": "11570"}, 302, None, ZIP_REDIRECT),
-       ("GET", "/state", {"code": "TX", "zip": "11570"}, 302, None, ZIP_REDIRECT),
+       ("GET", "/state", {"zip": "12601"}, 302, None, ZIP_REDIRECT),
+       ("GET", "/state", {"code": "TX", "zip": "12601"}, 302, None, ZIP_REDIRECT),
        ("GET", "/api/bills/119/hr/1", {}, 200, None, API),
        ("GET", "/api/members/NY/overview", {"show_party": "true"}, 200, None, API),
-       ("GET", "/api/districts/11570", {}, 200, DISTRICTS, DISTRICTS),
+       ("GET", "/api/districts/12601", {}, 200, DISTRICTS, DISTRICTS),
        ("GET", "/api/health", {}, 200, None, "no-store"),
        ("POST", "/api/notify", {}, 200, None, "no-store"),
        ("POST", "/api/feedback", {}, 200, None, "no-store"),
@@ -22143,7 +22143,7 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
 
    @pytest.mark.asyncio
    async def test_zip_302_is_cached_at_the_edge_for_a_day():
-       response = await _request("GET", "/state?zip=11570")
+       response = await _request("GET", "/state?zip=12601")
        assert response.status_code == 302
        assert response.headers["location"].endswith("#mine")
        assert response.headers["cache-control"] == ZIP_REDIRECT
@@ -22177,7 +22177,7 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
                async with AsyncClient(transport=transport, base_url="http://test") as client:
                    limited = None
                    for _ in range(80):
-                       response = await client.get("/api/districts/11570")
+                       response = await client.get("/api/districts/12601")
                        if response.status_code == 429:
                            limited = response
                            break
@@ -22204,7 +22204,7 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
        bill = await _request("GET", "/api/bills/119/hr/1")
        assert bill.status_code == 200
        assert bill.headers["cache-control"] == API
-       districts = await _request("GET", "/api/districts/11570")
+       districts = await _request("GET", "/api/districts/12601")
        assert districts.status_code == 200
        assert districts.headers["cache-control"] == DISTRICTS
 
@@ -22381,7 +22381,7 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
    ```bash
    cd /Users/josephgarcia/.clearvote-worktrees/redesign-2026-09 && /Users/josephgarcia/Claude/Projects/Non-Profit/ClearVote/.venv/bin/python -m pytest tests/test_caching.py tests/test_seo.py -q
    ```
-   Expected: all pass. If `test_api_data_and_districts_headers` shows `API` for `/api/districts/11570`, the T1.5 router is not setting its own 200 header; set `response.headers["Cache-Control"] = "public, max-age=86400, s-maxage=86400"` on its 200 path per §5.2 in this commit.
+   Expected: all pass. If `test_api_data_and_districts_headers` shows `API` for `/api/districts/12601`, the T1.5 router is not setting its own 200 header; set `response.headers["Cache-Control"] = "public, max-age=86400, s-maxage=86400"` on its 200 path per §5.2 in this commit.
 
 9. [ ] **Run the whole suite.**
    ```bash
@@ -22393,8 +22393,8 @@ Line numbers below are the baseline at `712c5b4`; groups 1–7 move them. Before
     ```bash
     for p in "/" "/state?code=NY" "/member?id=S000148" "/bill?congress=119&type=hr&number=4795" "/methodology"; do printf "%s  " "$p"; curl -s -o /dev/null -D - "http://127.0.0.1:8011$p" | grep -i "^cache-control"; done
     # expect each: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
-    curl -s -o /dev/null -D - "http://127.0.0.1:8011/state?zip=11570" | grep -i "^location\|^cache-control"
-    # expect: location /state?code=NY&district=4#mine and public, max-age=0, s-maxage=86400
+    curl -s -o /dev/null -D - "http://127.0.0.1:8011/state?zip=12601" | grep -i "^location\|^cache-control"
+    # expect: location /state?code=NY&district=18#mine and public, max-age=0, s-maxage=86400
     curl -s -o /dev/null -D - "http://127.0.0.1:8011/no-such-page" | grep -i "^cache-control"      # public, max-age=60
     curl -s -o /dev/null -D - "http://127.0.0.1:8011/api/votes/latest" | grep -i "^cache-control"  # public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
     curl -s -o /dev/null -D - "http://127.0.0.1:8011/api/health" | grep -i "^cache-control"        # no-store
@@ -25869,7 +25869,7 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
    expect("ZIP 11201 is split (2+ districts at >= 5 %)", len(z11201) >= 2)
    expect("ZIP 73949 is partial (covered share < 0.95)", 0 < sum(e["share"] for e in crosswalk.get("73949", [])) < 0.95)
    expect("ZIP 44101 is not in the crosswalk", "44101" not in crosswalk)
-   expect("ZIP 11570 is a single NY-4 match", crosswalk.get("11570") == [{"state": "NY", "district": 4, "share": 1.0}])
+   expect("ZIP 12601 is a single NY-18 match", crosswalk.get("12601") == [{"state": "NY", "district": 18, "share": 1.0}])
    rows = json.loads((D / "member_votes" / "S000148.json").read_text())["votes"]
    intl = {r["bill_id"] for r in rows if r.get("bill_id") and r.get("policy_area") == "International Affairs"}
    nays = {r["bill_id"] for r in rows if r.get("bill_id") and r.get("vote") in ("Nay", "No")}
@@ -26352,28 +26352,28 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
 1. [ ] **Start the server and capture the 302 cache evidence** (the local half of §6.9 #10). Start uvicorn (background) and poll `/api/health` → `200`. Then, with GETs that do not follow redirects:
    ```bash
    B=http://127.0.0.1:8011
-   { for z in 11570 11570 "11570-1234" 11201 73949; do
+   { for z in 12601 12601 "12601-1234" 11201 73949; do
        echo "== GET /state?zip=$z"; curl -s -o /dev/null -D - "$B/state?zip=$z" | grep -iE '^(HTTP/|location:|cache-control:)'
      done
      for z in 44101 abc; do
        echo "== GET /state?zip=$z"; curl -s -o /dev/null -D - "$B/state?zip=$z" | grep -iE '^(HTTP/|location:|cache-control:)'
      done
-     echo "== GET /api/districts/11570"; curl -s -o /dev/null -D - "$B/api/districts/11570" | grep -iE '^(HTTP/|cache-control:)'
+     echo "== GET /api/districts/12601"; curl -s -o /dev/null -D - "$B/api/districts/12601" | grep -iE '^(HTTP/|cache-control:)'
      echo "== GET /api/districts/abc"; curl -s -o /dev/null -D - "$B/api/districts/abc" | grep -iE '^(HTTP/|cache-control:)'
    } | tr -d '\r' | tee /Users/josephgarcia/.clearvote-worktrees/tools/qa/curl-302.txt
    ```
    Expected, block by block:
-   - `11570` twice and `11570-1234`: `HTTP/1.1 302 Found`, `location: /state?code=NY&district=4#mine`, `cache-control: public, max-age=0, s-maxage=86400` — three identical blocks (same `Location` including `#mine`, so an edge-cached 302 carries the fragment).
+   - `12601` twice and `12601-1234`: `HTTP/1.1 302 Found`, `location: /state?code=NY&district=18#mine`, `cache-control: public, max-age=0, s-maxage=86400` — three identical blocks (same `Location` including `#mine`, so an edge-cached 302 carries the fragment).
    - `11201`: 302, `location: /state?code=NY&zip=11201`, same cache-control. `73949`: 302, `location: /state?code=TX&zip=73949`, same cache-control.
    - `44101` and `abc`: `HTTP/1.1 200 OK`, no `location`, `cache-control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600`.
-   - `/api/districts/11570`: 200, `cache-control: public, max-age=86400, s-maxage=86400`. `/api/districts/abc`: 400, `cache-control: no-store`.
+   - `/api/districts/12601`: 200, `cache-control: public, max-age=86400, s-maxage=86400`. `/api/districts/abc`: 400, `cache-control: no-store`.
 
 2. [ ] **Write `walk.mjs`.** Create `/Users/josephgarcia/.clearvote-worktrees/tools/shots/walk.mjs` with exactly this content:
    ```js
    // walk.mjs — ClearVoting redesign §8 item 13: scripted keyboard-only and reading-order walkthrough of the spine.
    // Usage: node walk.mjs [baseUrl] [outdir]
    //   baseUrl defaults to http://127.0.0.1:8011; outdir defaults to ./walk-out next to this file.
-   //   At 375x812 and 1280x800: / → ZIP 11570 → /state → member → recent vote → bill → roll call → Share →
+   //   At 375x812 and 1280x800: / → ZIP 12601 → /state → member → recent vote → bill → roll call → Share →
    //   feedback dialog → party toggle, plus the cv-home rules (#mine, cached 302 replay, Remember, split,
    //   partial, Forget, in-place ZIP, bfcache restore) and the §6.6 reduced-motion styles. Moves between controls
    //   with Tab/Enter/Escape only.
@@ -26510,54 +26510,54 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
      const page = await ctx.newPage();
      let billUrl = '';
 
-     await step('home → ZIP 11570 → /state', async () => {
+     await step('home → ZIP 12601 → /state', async () => {
        await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
        await readingOrder(page, 'home');
        await page.keyboard.press('Tab');
        const f = await focused(page);
        check('home: first Tab is the skip link', f.text === 'Skip to main content' && f.href === '#main-content', `${f.tag} "${f.text}" ${f.href}`);
        await tabTo(page, 'home: ZIP field', (x) => x.id === 'zip');
-       await page.keyboard.type('11570');
+       await page.keyboard.type('12601');
        await enterAndWait(page, (u) => u.pathname === '/state');
        await hashCleared(page);
-       check('ZIP submit lands on /state?code=NY&district=4', pathOf(page) === '/state?code=NY&district=4', page.url());
+       check('ZIP submit lands on /state?code=NY&district=18', pathOf(page) === '/state?code=NY&district=18', page.url());
        check('#mine removed by history.replaceState', hashOf(page) === '', `hash "${hashOf(page)}"`);
        check('no pushState: history holds / and /state only', await page.evaluate(() => history.length) === 2,
          `history.length ${await page.evaluate(() => history.length)}`);
        const home = await readHome(page);
-       check("cv-home = {state:'NY', district:4, savedAt}", isHome(home, 'NY', 4), JSON.stringify(home));
+       check("cv-home = {state:'NY', district:18, savedAt}", isHome(home, 'NY', 18), JSON.stringify(home));
        check('Remember button hidden when cv-home already equals this district',
          await page.locator('#remember-district').isHidden(), 'hidden');
        check('masthead "My representatives" points at the remembered district',
-         await page.locator('#nav-mine').getAttribute('href') === '/state?code=NY&district=4',
+         await page.locator('#nav-mine').getAttribute('href') === '/state?code=NY&district=18',
          await page.locator('#nav-mine').getAttribute('href'));
-       await readingOrder(page, 'state-ny-d4');
+       await readingOrder(page, 'state-ny-d18');
      });
 
      await step('the 302 served from cache replays the same #mine write', async () => {
-       const r1 = await page.request.get(`${BASE}/state?zip=11570`, { maxRedirects: 0 });
-       const r2 = await page.request.get(`${BASE}/state?zip=11570`, { maxRedirects: 0 });
+       const r1 = await page.request.get(`${BASE}/state?zip=12601`, { maxRedirects: 0 });
+       const r2 = await page.request.get(`${BASE}/state?zip=12601`, { maxRedirects: 0 });
        const loc = r1.headers().location || '';
        check('302 is repeatable (same Location both times)', r1.status() === 302 && r2.status() === 302 && loc === (r2.headers().location || ''),
          `${r1.status()} ${loc} / ${r2.status()} ${r2.headers().location}`);
-       check('302 Location keeps #mine', new URL(loc, BASE).href === `${BASE}/state?code=NY&district=4#mine`, loc);
+       check('302 Location keeps #mine', new URL(loc, BASE).href === `${BASE}/state?code=NY&district=18#mine`, loc);
        check('302 Cache-Control', r1.headers()['cache-control'] === 'public, max-age=0, s-maxage=86400', r1.headers()['cache-control']);
        await clearHome(page);
        await page.goto(new URL(loc, BASE).href, { waitUntil: 'networkidle' });
        await hashCleared(page);
        const home = await readHome(page);
-       check('replayed cached Location writes cv-home and drops #mine', isHome(home, 'NY', 4) && hashOf(page) === '',
+       check('replayed cached Location writes cv-home and drops #mine', isHome(home, 'NY', 18) && hashOf(page) === '',
          `${JSON.stringify(home)} hash "${hashOf(page)}"`);
      });
 
      await step('a shared district link without #mine never writes; Remember does', async () => {
        await clearHome(page);
-       await page.goto(`${BASE}/state?code=NY&district=4`, { waitUntil: 'networkidle' });
-       check('shared /state?code=NY&district=4 writes nothing', await readHome(page) === null, JSON.stringify(await readHome(page)));
-       await tabTo(page, 'Remember District 4 as mine', (x) => x.id === 'remember-district' && x.text === 'Remember District 4 as mine');
+       await page.goto(`${BASE}/state?code=NY&district=18`, { waitUntil: 'networkidle' });
+       check('shared /state?code=NY&district=18 writes nothing', await readHome(page) === null, JSON.stringify(await readHome(page)));
+       await tabTo(page, 'Remember District 18 as mine', (x) => x.id === 'remember-district' && x.text === 'Remember District 18 as mine');
        await page.keyboard.press('Enter');
        const home = await readHome(page);
-       check('Remember writes cv-home', isHome(home, 'NY', 4), JSON.stringify(home));
+       check('Remember writes cv-home', isHome(home, 'NY', 18), JSON.stringify(home));
      });
 
      await step('split ZIP writes nothing until "This is my district →"', async () => {
@@ -26583,17 +26583,17 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
      });
 
      await step('/state → member → recent vote → bill', async () => {
-       await page.goto(`${BASE}/state?code=NY&district=4#mine`, { waitUntil: 'networkidle' });
+       await page.goto(`${BASE}/state?code=NY&district=18#mine`, { waitUntil: 'networkidle' });
        await hashCleared(page);
-       await tabTo(page, 'state: Laura Gillen row', (x) => x.tag === 'a' && x.href === '/member?id=G000602');
+       await tabTo(page, 'state: Patrick Ryan row', (x) => x.tag === 'a' && x.href === '/member?id=R000579');
        await enterAndWait(page, (u) => u.pathname === '/member');
-       check('member page is /member?id=G000602', pathOf(page) === '/member?id=G000602', page.url());
-       await readingOrder(page, 'member-g000602');
+       check('member page is /member?id=R000579', pathOf(page) === '/member?id=R000579', page.url());
+       await readingOrder(page, 'member-r000579');
        const crumb = await page.evaluate(() => {
          const a = [...document.querySelectorAll('main a')].find((n) => n.textContent.trim().startsWith('←'));
          return a ? a.getAttribute('href') : null;
        });
-       check('breadcrumb follows cv-home to the district URL', crumb === '/state?code=NY&district=4', String(crumb));
+       check('breadcrumb follows cv-home to the district URL', crumb === '/state?code=NY&district=18', String(crumb));
        const row = await tabTo(page, 'member: first recent vote row', (x) => x.tag === 'a' && x.cls.split(' ').includes('vote-row'));
        await enterAndWait(page, (u) => u.pathname === '/bill');
        billUrl = page.url();
@@ -26604,7 +26604,7 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
      await step('bill: slot filled from cv-home, roll call by state', async () => {
        await page.waitForSelector('#your-reps-body .remembered-line', { timeout: 8000 });
        const line = (await page.textContent('#your-reps-body .remembered-line')).replace(/\s+/g, ' ').trim();
-       check('slot filled from cv-home', line.startsWith('Remembered: New York, District 4'), line);
+       check('slot filled from cv-home', line.startsWith('Remembered: New York, District 18'), line);
        const rows = await page.locator('#your-reps-body .person, #your-reps-body p.meta').count();
        check('slot shows the House row and both senators (or a no-vote line per chamber)', rows >= 2, `${rows} rows/lines`);
        const nyGroups = page.locator('details.state-group[data-state="NY"]');
@@ -26654,12 +26654,12 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
        let f = await focused(page);
        check('Forget removes cv-home', await readHome(page) === null, JSON.stringify(await readHome(page)));
        check("Forget keeps focus on the slot's first control", f.id === 'reps-zip-form-field', `${f.tag}#${f.id}`);
-       await page.keyboard.type('11570');
+       await page.keyboard.type('12601');
        await page.keyboard.press('Enter');
        await page.waitForSelector('#your-reps-body .remembered-line', { timeout: 8000 });
        f = await focused(page);
        check('typed ZIP fills the slot in place (no navigation)', page.url() === billUrl, page.url());
-       check('in-place single match writes cv-home', isHome(await readHome(page), 'NY', 4), JSON.stringify(await readHome(page)));
+       check('in-place single match writes cv-home', isHome(await readHome(page), 'NY', 18), JSON.stringify(await readHome(page)));
        check('in-place result moves focus to the slot heading', f.id === 'your-reps-h', `${f.tag}#${f.id}`);
 
        await tabTo(page, 'Forget (again)', (x) => x.tag === 'button' && x.text === 'Forget');
@@ -26813,7 +26813,7 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
 
    ## Before merging (spec §8 item 13)
 
-   - [ ] **VoiceOver pass on the branch.** Spec §8 item 13 needs a screen-reader pass as well as the scripted keyboard pass, and the site is not live yet, so run it on your Mac against the branch. In Terminal: `cd ~/.clearvote-worktrees/redesign-2026-09 && ~/Claude/Projects/Non-Profit/ClearVote/.venv/bin/python -m uvicorn app.main:app --port 8011`, then open http://127.0.0.1:8011 in Safari and turn VoiceOver on (Cmd+F5). Walk / → type 11570 in the ZIP field → your representatives → Laura Gillen → her first recent vote → the bill → the New York roll-call group → Share → "Show party labels" → "Report an error on this page" (press Esc to close it; do not send). Use VoiceOver's headings rotor (Ctrl+Option+U) on each page. You should hear the headings in order, each vote row read as one sentence with the vote, and focus land in the dialog's text box. Tick this box, or note what sounded wrong in a PR comment. Press Ctrl+C in Terminal when done.
+   - [ ] **VoiceOver pass on the branch.** Spec §8 item 13 needs a screen-reader pass as well as the scripted keyboard pass, and the site is not live yet, so run it on your Mac against the branch. In Terminal: `cd ~/.clearvote-worktrees/redesign-2026-09 && ~/Claude/Projects/Non-Profit/ClearVote/.venv/bin/python -m uvicorn app.main:app --port 8011`, then open http://127.0.0.1:8011 in Safari and turn VoiceOver on (Cmd+F5). Walk / → type 12601 in the ZIP field → your representatives → Patrick Ryan → the first recent vote → the bill → the New York roll-call group → Share → "Show party labels" → "Report an error on this page" (press Esc to close it; do not send). Use VoiceOver's headings rotor (Ctrl+Option+U) on each page. You should hear the headings in order, each vote row read as one sentence with the vote, and focus land in the dialog's text box. Tick this box, or note what sounded wrong in a PR comment. Press Ctrl+C in Terminal when done.
 
    ## Not in this PR (spec §11 partials and §12.1 deferrals)
 
@@ -26831,9 +26831,9 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
      curl -s -o /dev/null -D - "https://clearvoting.org/state?code=NY" | grep -iE '^(HTTP/|cf-cache-status|cache-control)'
      curl -s -o /dev/null -D - "https://clearvoting.org/member?id=S000148" | grep -iE '^(HTTP/|cf-cache-status|cache-control)'
      curl -s -o /dev/null -D - "https://clearvoting.org/api/votes/latest" | grep -iE '^(HTTP/|cf-cache-status|cache-control)'
-     curl -s -o /dev/null -D - "https://clearvoting.org/state?zip=11570" | grep -iE '^(HTTP/|location|cf-cache-status|cache-control)'
+     curl -s -o /dev/null -D - "https://clearvoting.org/state?zip=12601" | grep -iE '^(HTTP/|location|cf-cache-status|cache-control)'
      ```
-     The ZIP line must show `location: /state?code=NY&district=4#mine` on both runs. Until the HIT shows, cold start (F63) stays recorded as unmitigated.
+     The ZIP line must show `location: /state?code=NY&district=18#mine` on both runs. Until the HIT shows, cold start (F63) stays recorded as unmitigated.
    - [ ] **2. After the first weekly sync following the merge**, open GitHub → Actions → "Weekly Government Data Sync" and confirm the new "Build votes index" / "Commit votes index" and "Build state overviews" / "Commit state overviews" steps ran green (each commit step either commits or has nothing to commit).
 
    🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -26913,7 +26913,7 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
        regen_ok = "REGEN IDENTICAL" in regen or "REGEN COMMITTED" in regen
        precheck_ok = evidence("precheck.txt").endswith("PRECHECK OK")
        curl = evidence("curl-302.txt")
-       curl_ok = curl.count("location: /state?code=NY&district=4#mine") == 3 and \
+       curl_ok = curl.count("location: /state?code=NY&district=18#mine") == 3 and \
            curl.count("cache-control: public, max-age=0, s-maxage=86400") == 5
 
        def check_ok(*names: str) -> bool:
@@ -26995,7 +26995,7 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
            "Derived data regeneration:", "", block(regen), "",
            "## Scripted walkthrough (T11.3, §8 item 13, keyboard and reading-order half)", "",
            "Keyboard only (Tab/Enter/Escape and typing; no clicks), at 375×812 and 1280×800: "
-           "/ → ZIP 11570 → /state → member → recent vote → bill → roll call → Share → feedback dialog → party toggle, "
+           "/ → ZIP 12601 → /state → member → recent vote → bill → roll call → Share → feedback dialog → party toggle, "
            "plus the cv-home rules (#mine, cached 302 replay, Remember, split, partial, Forget, in-place ZIP, a dispatched "
            "bfcache pageshow re-filling the slot) and the §6.6 reduced-motion computed styles. "
            "Reading order was checked from the DOM and ARIA snapshots (one h1 first, no skipped levels, DOM order = visual order at 375, "
@@ -27015,8 +27015,8 @@ Budget rule (tools memory, ~200k tokens per screenshot-heavy verifier): the runn
            "## Findings verified here", "",
            "| Finding | Verified by |",
            "|---|---|",
-           "| F03 ZIP → district on site | walkthrough: ZIP 11570 lands on NY-4 with cv-home written |",
-           "| F04 one shareable delegation URL | walkthrough + gates on `/state?code=NY&district=4` |",
+           "| F03 ZIP → district on site | walkthrough: ZIP 12601 lands on NY-18 with cv-home written |",
+           "| F04 one shareable delegation URL | walkthrough + gates on `/state?code=NY&district=18` |",
            "| F05 no request-path scans | pytest `test_page_routes_never_scan_roll_call_files`, TTFB |",
            "| F14 reflow at 320/375 | gates `scroll` on every page |",
            "| F16 grey tokens pass AA | gates `tokens`/`contrast` recomputed from site.css |",
