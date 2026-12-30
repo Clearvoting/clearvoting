@@ -216,7 +216,7 @@ def test_head_without_roll_call_has_no_outcome_or_tally():
 
 def test_what_it_does_with_summary_lists_provisions_and_dated_ai_line():
     html = render.render_what_it_does(_page(), "2026-07-07")
-    assert '<h2 id="what-h">What it does</h2>' in html
+    assert '<h2 id="what-h">What it would do</h2>' in html
     assert ('<ul class="provisions"><li>Bars the first test practice</li>'
             "<li>Requires a second test report</li></ul>") in html
     assert ("Summarized by AI from the bill's title, official summary and text excerpt"
@@ -225,6 +225,63 @@ def test_what_it_does_with_summary_lists_provisions_and_dated_ai_line():
     assert '<a href="/methodology#report">Something wrong here? Tell us</a>' in html
     assert "haven't written" not in html
     assert "Generating" not in html
+
+
+@pytest.mark.parametrize("bill_type, text, variant, heading", [
+    ("hr", "Became law", "final", "What it does"),
+    ("sjres", "Became law", "final", "What it does"),
+    ("hres", "Adopted by the House 286–134", "final", "What it does"),
+    ("hconres", "Passed both chambers", "final", "What it would do"),   # until the agreed text is enrolled
+    ("hr", "Passed both chambers", "final", "What it would do"),   # not signed, or vetoed
+    ("s", "Passed the House 236–173", "moving", "What it would do"),
+    ("sjres", "Motion rejected 25–72", "moving", "What it would do"),
+    ("hres", "No final vote yet", "moving", "What it would do"),
+    ("hconres", "Adopted by the House 220–208", "moving", "What it would do"),
+])
+def test_heading_says_would_until_the_measure_takes_effect(bill_type, text, variant, heading):
+    html = render.render_what_it_does(
+        _page(bill_type=bill_type, status={"text": text, "variant": variant}), None)
+    assert f'<h2 id="what-h">{heading}</h2>' in html
+
+
+@pytest.mark.parametrize("bill_id, heading", [
+    # Adopted by voice vote, by consent or through a House rule, so no roll call says so.
+    ("119-sres-526", "What it does"),
+    ("117-sconres-5", "What it does"), ("117-sconres-14", "What it does"),
+    ("118-hconres-25", "What it does"), ("118-hconres-57", "What it does"),
+    ("117-hconres-119", "What it would do"),   # the Senate rejected it 52-43
+])
+def test_resolutions_adopted_without_a_roll_call_are_in_effect(bill_id, heading):
+    congress, bill_type, number = bill_id.split("-")
+    service = DataService(Path(__file__).resolve().parent.parent / "data" / "synced")
+    page = service.get_bill_page(int(congress), bill_type, int(number))
+    assert f'<h2 id="what-h">{heading}</h2>' in render.render_what_it_does(page, None)
+
+
+@pytest.mark.parametrize("bill_type, texts, adopted, status", [
+    ("SRES", ["Agreed to Senate", "Introduced in Senate"], True, "Adopted by the Senate"),
+    ("HRES", ["Agreed to House"], True, "Adopted by the House"),
+    ("SCONRES", ["Enrolled Bill"], True, "Adopted by both chambers"),
+    ("SCONRES", ["Agreed to Senate"], False, "No final vote yet"),   # the House has not agreed
+    ("SRES", ["Reported to Senate"], False, "No final vote yet"),
+    ("S", ["Enrolled Bill"], False, "No final vote yet"),            # a bill still needs a signature
+    ("SRES", None, False, "No final vote yet"),
+])
+def test_adoption_is_read_from_the_published_text(bill_type, texts, adopted, status):
+    service = DataService(data_dir=FIXTURES)
+    bill = {"congress": 119, "type": bill_type, "number": "99999",
+            "textVersions": None if texts is None else [{"type": t} for t in texts]}
+    assert service._adopted(bill) is adopted
+    assert service._bill_status_for(bill, f"119-{bill_type.lower()}-99999")["text"] == status
+
+
+@pytest.mark.parametrize("official, note", [
+    ("<p>This bill prohibits a test practice.</p>", "for this bill yet; the official summary is below.</p>"),
+    (None, "for this bill yet.</p>"),
+])
+def test_missing_summary_points_to_the_official_one_only_when_there_is_one(official, note):
+    html = render.render_what_it_does(_unsummarized(official_summary=official), None)
+    assert "We haven't written a plain-English summary " + note in html
 
 
 def test_ai_line_without_a_summary_set_date_drops_only_the_date():
@@ -610,7 +667,7 @@ def test_bill_page_composition_and_heading_outline():
     headings = re.findall(r"<(h[1-3])[^>]*>(.*?)</\1>", html)
     assert headings[0][0] == "h1"
     assert [text for tag, text in headings if tag == "h2"] == [
-        "How did your representatives vote?", "The vote, by state", "What it does",
+        "How did your representatives vote?", "The vote, by state", "What it would do",
         "Official summary", "About this bill",
     ]
     assert html.index("How did your representatives vote?") < html.index("The vote, by state")
@@ -673,7 +730,8 @@ async def test_bill_route_is_fully_server_rendered():
     assert "<!--content-->" not in html
     assert '<div class="bill-grid" data-ssr="1" data-bill="119-hjres-20">' in html
     assert re.search(r'<header class="bill-header">.*?<h1[ >]', html, re.S)
-    for heading in ("How did your representatives vote?", "The vote, by state", "What it does", "About this bill"):
+    # The fixture's copy of this bill has no `laws`, so it reads as passed but not signed.
+    for heading in ("How did your representatives vote?", "The vote, by state", "What it would do", "About this bill"):
         assert heading in html
     for gone in ("Loading bill", "What People Are Saying", "Copy Link", "Generating", "bill-toc"):
         assert gone not in html

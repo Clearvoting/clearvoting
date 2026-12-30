@@ -330,13 +330,15 @@ def outcome_sentence(rc: dict, chamber: str | None) -> str | None:
     return f"On {when}, the {ch} {verb}, {yeas} to {nays}."
 
 
-def bill_status(laws: list | None, latest_by_chamber: dict | None, bill_type: str | None = None) -> dict:
+def bill_status(laws: list | None, latest_by_chamber: dict | None, bill_type: str | None = None,
+                congress_over: bool = False) -> dict:
     """Bill status seal (§7.2): {'text': ..., 'variant': 'final' | 'moving'}.
 
     latest_by_chamber maps 'House' / 'Senate' (any case) to that chamber's newest
     class-D votes_index roll call, or None. Impeachment verdicts are never a bill
     seal. A simple resolution (H.Res./S.Res.) is recognised from bill_type or, when
-    that is omitted, from the roll call's `bill` key ("119-hres-8")."""
+    that is omitted, from the roll call's `bill` key ("119-hres-8"). A bill dies with
+    its Congress, so "yet" goes once that Congress is over (`congress_over`)."""
     if laws:
         return {"text": "Became law", "variant": "final"}
     votes = {}
@@ -345,7 +347,7 @@ def bill_status(laws: list | None, latest_by_chamber: dict | None, bill_type: st
             continue
         votes[_chamber_name(chamber)] = rc
     if not votes:
-        return {"text": "No final vote yet", "variant": "moving"}
+        return {"text": "No final vote" if congress_over else "No final vote yet", "variant": "moving"}
     passed = {ch: _outcome(rc.get("result")) == "passed" for ch, rc in votes.items()}
     if len(votes) == 2 and all(passed.values()):
         return {"text": "Passed both chambers", "variant": "final"}
@@ -2593,10 +2595,24 @@ def render_bill_head(page: dict) -> str:
     return "".join(parts)
 
 
+def in_effect(page: dict) -> bool:
+    """A law, or an adopted resolution of a kind that needs no signature. Anything else has not
+    taken effect: it is still moving, it failed, it was vetoed, or its Congress ended. `adopted`
+    covers a resolution no roll call records, such as one agreed to by voice vote."""
+    status = page.get("status") or {}
+    if status.get("text") == "Became law":
+        return True
+    kind = str(page.get("bill_type") or "").lower()
+    if kind in ("hconres", "sconres"):  # both chambers can vote yes and still differ on the text
+        return bool(page.get("adopted"))
+    return kind in ("hres", "sres") and bool(status.get("variant") == "final" or page.get("adopted"))
+
+
 def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
     """Provisions + dated AI line, or the honest no-summary state with the plain first paragraph."""
+    heading = "What it does" if in_effect(page) else "What it would do"
     parts = ['<section class="section what-it-does" aria-labelledby="what-h">',
-             '<h2 id="what-h">What it does</h2>']
+             f'<h2 id="what-h">{heading}</h2>']
     congress_url = _safe_congress_url(page.get("legislation_url"))
     if bill_displayable(page):
         provisions = page.get("provisions") or []
@@ -2620,8 +2636,8 @@ def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
                          '<a href="/methodology#ai">accuracy checks</a>'
                          f'{"; the official summary is below" if official else ""}.</p>')
         else:
-            parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet; '
-                         "the official summary is below.</p>")
+            parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet'
+                         f'{"; the official summary is below" if official else ""}.</p>')
         if official:
             # T1.8 already chose the summary, skipped a title-only first paragraph and stripped
             # markup (first_paragraph_text); the renderer only escapes it.

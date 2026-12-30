@@ -429,7 +429,7 @@ def test_get_bills_orders_by_activity_date_with_derived_status(tmp_path):
     assert statuses[0] == "No final vote yet"          # only a procedural (cloture) roll call
     assert statuses[1].startswith("Passed the House")  # newest decisive House vote passed
     assert statuses[2] == "Became law"                 # laws non-empty wins
-    assert statuses[3] == "No final vote yet"          # no roll call at all
+    assert statuses[3] == "No final vote"              # no roll call at all, and its Congress is over
 
 
 def test_withheld_and_missing_summaries_have_a_null_one_liner(tmp_path):

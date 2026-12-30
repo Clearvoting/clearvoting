@@ -477,6 +477,7 @@ class DataService:
         # state_overview/{code}.json, read on first use and kept (§10 #7); None = file missing.
         self._state_overviews: dict[str, dict | None] = {}
         self._bills_by_id: dict[str, dict] | None = None  # bill_id -> bills.json row, built on first use
+        self._newest_congress: int | None = None
         self._members_by_id: dict[str, dict] | None = None  # bioguideId -> members.json row, built on first use
         self._roster_congress: int | None = None  # the Congress members.json lists, computed on first use
         self._audit_grades: dict = {}
@@ -957,6 +958,11 @@ class DataService:
             }
         return self._bills_by_id
 
+    def _newest_bill_congress(self) -> int:
+        if self._newest_congress is None:
+            self._newest_congress = max((int(b.get("congress") or 0) for b in self._bills), default=0)
+        return self._newest_congress
+
     def _plain_one_liner(self, bill_id) -> str | None:
         """The AI one-liner only when the summary is displayable (exists, not needs_review)."""
         if not bill_id or not self.displayable_summary(bill_id):
@@ -978,7 +984,23 @@ class DataService:
                 latest_decisive[chamber] = entry
         laws = bill.get("laws") or []
         bill_type = str(bill.get("type") or "").lower()
-        return _status_dict(render.bill_status(laws, latest_decisive, bill_type))
+        # Judged by the data, not the clock: our newest bills belong to a later Congress.
+        over = int(bill.get("congress") or 0) < self._newest_bill_congress()
+        if not laws and not any(latest_decisive.values()) and self._adopted(bill):
+            by = {"hres": "the House", "sres": "the Senate"}.get(bill_type, "both chambers")
+            return {"text": f"Adopted by {by}", "variant": "final"}
+        return _status_dict(render.bill_status(laws, latest_decisive, bill_type, congress_over=over))
+
+    @staticmethod
+    def _adopted(bill: dict) -> bool:
+        """Whether the published text shows that a resolution was adopted. That covers a voice vote,
+        unanimous consent or a House rule, which no roll call records. A concurrent resolution is
+        enrolled only once both chambers have agreed. A bill is never "adopted" here."""
+        done = {"sres": ("Agreed to Senate",), "hres": ("Agreed to House", "Engrossed in House"),
+                "sconres": ("Enrolled Bill",), "hconres": ("Enrolled Bill",)}
+        versions = bill.get("textVersions")
+        return any(isinstance(v, dict) and v.get("type") in done.get(str(bill.get("type") or "").lower(), ())
+                   for v in (versions if isinstance(versions, list) else []))
 
     def _nominations_since(self, first_day: str) -> int:
         """Senate roll calls on nominations (PN documents) on or after `first_day` (§4.3 m4)."""
@@ -1284,6 +1306,7 @@ class DataService:
             "official_summary": official,
             "official_first_paragraph": first_paragraph_text(official) if official else None,
             "status": self._bill_status_for(bill, bill_id),
+            "adopted": self._adopted(bill),
             "head": head,
             "roll_calls": roll_calls,
             "sponsor": sponsor,

@@ -9733,7 +9733,8 @@
         "Critics say removing tax credits for electric home appliances would slow the shift away from gas and oil heating systems.",
         "Critics say making it harder for the Energy Department to set new efficiency standards would keep old, wasteful appliances on the market longer."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-432": {
     "one_liner": "Cancel an executive order that limited federal workers' union rights",
@@ -9755,7 +9756,8 @@
         "Critics say this forces agencies to negotiate with unions before reassigning staff or changing work procedures during emergencies.",
         "Critics say this requires lengthy collective bargaining processes that delay management decisions on work schedules and performance standards."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-1100": {
     "one_liner": "Require the House Ethics Committee to preserve and publicly release sexual harassment investigation records",
@@ -10017,7 +10019,8 @@
         "Critics say cutting off all federal education funds to schools with any Chinese government support could harm research programs and international student exchanges that benefit American students.",
         "Critics say requiring schools to track and report all foreign influence to parents would create expensive new paperwork burdens for already underfunded school districts."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-879": {
     "one_liner": "Allow House votes on oil drilling and crime bills",
@@ -10581,7 +10584,7 @@
       "Taxes"
     ],
     "direction": "neutral",
-    "needs_review": false,
+    "needs_review": true,
     "arguments": {
       "supporters": [
         "Supporters say this ensures continued funding for government operations through 2024 by advancing the Consolidated Appropriations Act.",
@@ -10641,7 +10644,8 @@
         "Critics say the bill targets rules made in the final months of an administration, which critics say could cancel health, safety, or environmental protections that went through a full public comment process.",
         "Critics say speeding up the disapproval process reduces debate time and may pressure lawmakers to vote against rules they have not fully studied."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-s-5355": {
     "one_liner": "Give extra money to federal agencies for disaster relief in 2023",
@@ -11616,7 +11620,8 @@
         "Critics say bundling military funding, health programs, education grants, and housing assistance into one bill forces lawmakers to vote yes or no on everything at once, with no way to reject specific programs.",
         "Critics say the process of sending a last-minute amended bill from the House to the Senate left little time for members to read and debate the full spending plan before the vote."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hres-1149": {
     "one_liner": "Set the House debate rules for votes on Iran sanctions and a privacy bill",
@@ -11874,7 +11879,8 @@
         "Critics say that the provision making non-citizens deportable for harming law enforcement animals could be applied broadly, since the bill does not define what level of harm or what type of conviction triggers deportation.",
         "Critics say that bundling three separate immigration and public lands bills into one procedural resolution limits debate time on each issue and reduces the ability of members to offer amendments."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-s-3971": {
     "one_liner": "Extend and update two federal programs that give research money to small businesses",
@@ -20152,7 +20158,8 @@
         "Critics say the contempt vote does not remove Garland from office or penalize him right away, so the action has limited practical effect.",
         "Critics say some documents Garland withheld may be protected under executive privilege, meaning there could be a legal reason he did not fully comply with the subpoena."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-s-1146": {
     "one_liner": "Require federal help to states for finding and protecting missing foster kids",
@@ -26285,7 +26292,8 @@
         "Critics say withholding Senator pay may not be legal under the 27th Amendment, which bars laws that change congressional pay from taking effect right away.",
         "Critics say the pay pause would not affect Senators equally, since many are wealthy enough that losing $174,000 in annual salary would not pressure them to act faster."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-2616": {
     "one_liner": "Require schools to get parent permission before changing a student's gender records",
@@ -28263,7 +28271,8 @@
         "Critics say Congress stepping in to nullify a law passed by DC's own elected council limits DC's ability to govern itself, since DC residents have no voting representation in Congress to push back.",
         "Critics say noncitizen residents who met DC's residency and other requirements under the 2022 law are directly affected by local DC decisions on schools, housing, and public safety, but now have no vote in choosing the leaders who make those decisions."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hjres-27": {
     "one_liner": "Cancel a 2023 rule that expanded federal oversight of rivers, streams, and wetlands",
@@ -28977,7 +28986,8 @@
         "Critics say removing the waiver makes it harder for charger makers to meet the October 1, 2024 installation deadline, since sourcing all components domestically takes more time and raises costs.",
         "Critics say the 55% US-parts threshold set for July 1, 2024 was already a step toward full compliance, and ending the waiver early removes flexibility that the FHWA said was necessary."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-sjres-58": {
     "one_liner": "Cancel the DOE's 2023 efficiency standards for gas furnaces sold in the U.S.",
@@ -29050,7 +29060,8 @@
         "Critics say the State Department and Pentagon both reviewed and approved this proposed sale before Congress voted to block it. They say overriding that executive branch decision with a joint resolution makes it harder for the U.S. to manage defense relationships with partner countries.",
         "Critics say if Turkey cannot buy U.S. military equipment, it is more likely to purchase weapons from Russia or China. They say the joint resolution removes U.S. leverage and could push a NATO member closer to adversary suppliers."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-sjres-57": {
     "one_liner": "Cancel a Treasury rule letting states count compliance costs as committed COVID relief spending",
@@ -29398,7 +29409,8 @@
         "Critics say the VA rule was put in place to make sure veterans could get reproductive health care even in states where abortion is banned under state law, and removing it would leave those veterans without options.",
         "Critics say the Congressional Review Act provision that blocks the VA from issuing a similar rule without new Congressional approval could permanently limit care for veterans, even in medical emergencies."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hjres-17": {
     "one_liner": "Remove the deadline for states to ratify the Equal Rights Amendment",
@@ -29546,7 +29558,8 @@
         "Critics say the new definitions of sex-based harassment in the April 29, 2024 rule gave clearer guidance to schools on what counts as harassment, and removing them leaves students without those protections.",
         "Critics say the complaint steps the 2024 rule added helped make sure schools handled harassment cases in a fair and consistent way, and canceling the rule takes that away."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-sjres-116": {
     "one_liner": "Pull US troops out of military actions against Iran not approved by Congress",
@@ -29667,7 +29680,8 @@
         "Critics say the EPA rejected Colorado's state haze plan because it did not cut enough smoky air pollution to protect visibility in national parks and wilderness areas, and restoring that plan means weaker protections than the federal plan would have required.",
         "Critics say blocking the EPA rule through the Congressional Review Act removes a layer of federal review that was meant to make sure state haze plans actually meet Clean Air Act standards for reducing regional haze."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-sjres-124": {
     "one_liner": "Order the removal of U.S. troops from unauthorized military actions against Cuba",
@@ -29812,7 +29826,8 @@
         "Critics say restoring Regulation F adds compliance costs and legal restrictions on debt collectors trying to recover legitimate unpaid medical debts, which could affect how providers and collectors recoup those funds.",
         "Critics say the CFPB is the agency responsible for consumer financial rules, and blocking its decision to withdraw this rule through a congressional disapproval resolution sets a precedent for Congress to override agency judgment on technical regulatory matters."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-sjres-99": {
     "one_liner": "Cancel a federal rule that ended automatic work permit extensions for non-citizens",
@@ -29936,7 +29951,8 @@
         "Critics say that because Congress used chapter 8 of title 5 to cancel this rule, the agency is permanently blocked from issuing a similar barred owl removal rule \u2014 taking away the government's main spotted owl recovery tool in all three states.",
         "Critics say the Fish and Wildlife Service ran controlled pilot studies before writing this rule, and those studies showed that spotted owl populations grew in forest areas where barred owls were removed, meaning the rule was built on documented field results."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-sjres-163": {
     "one_liner": "Direct the President to pull U.S. troops out of unauthorized fighting with Iran",
@@ -35765,8 +35781,7 @@
     "one_liner": "Make daylight saving time permanent year-round across the United States",
     "provisions": [
       "Clocks would stay on daylight saving time all year \u2014 no more switching back in the fall",
-      "States and areas that already opt out of daylight saving time could choose which time to follow",
-      "The bill passed the House on July 14, 2026 and is waiting for a Senate vote"
+      "States and areas that already opt out of daylight saving time could choose which time to follow"
     ],
     "issue_categories": [
       "Cost of Living"

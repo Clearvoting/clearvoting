@@ -53,6 +53,56 @@ def test_eight_wrong_summaries_are_withheld(real_service, bill_id):
     assert not _shows(wrong, json.dumps(_bill_meta(page)))
 
 
+# Bill -> a sentence that said something had happened when it had not. The tests look for the
+# text, not for the flag, so a new and correct summary may take its place.
+FALSE_OUTCOMES = {
+    "118-hjres-24": "Congress canceled that DC law",                      # passed only the House
+    "118-hjres-165": "Congress uses a law called the Congressional Review Act",  # passed only the House
+    "118-hres-1061": "Passes the Senate version of H.R. 4366",            # amended it, so it went back
+    "118-hres-1102": "sending it to the President to sign",               # amended it, so it went back
+    "118-hres-1344": "The House of Representatives voted to find Attorney General",  # rejected 204-210
+    "118-sjres-38": "Before this resolution passed",                      # the veto stood
+    "118-sjres-60": "Congress used a joint resolution",                   # rejected 13-79
+    "119-hr-139": "is waiting for a Senate vote",                         # untrue once the 119th Congress ends
+    "119-sjres-69": "Congress voted to cancel",                           # rejected 25-72
+    "119-sjres-103": "Congress used a law called the Congressional Review Act",  # rejected 48-50
+    "119-sjres-139": "Congress used the Congressional Review Act",        # rejected 46-52
+    "119-sjres-141": "Congress is using its power",                       # rejected 50-50
+    # House debate rules: these are effects of the bills they brought to the floor, not of the rule.
+    "119-hres-122": "Changes the law to let Congress vote",
+    "119-hres-432": "Cancels Executive Order 14251",
+    "119-hres-916": "Cuts federal money to schools",
+    "119-hres-1075": "Cancels rebates for people",
+    "119-hres-1115": "Stops the federal government from banning lead bullets",
+    # The pay is held during a shutdown and paid when it ends.
+    "119-sres-526": "make Senators lose pay",
+}
+
+
+@pytest.mark.parametrize("bill_id", FALSE_OUTCOMES)
+def test_pages_do_not_claim_what_did_not_happen(real_service, bill_id):
+    page = _page(real_service, bill_id)
+    assert not _shows(FALSE_OUTCOMES[bill_id], render.render_bill_page(page, "2026-10-30"))
+    assert not _shows(FALSE_OUTCOMES[bill_id], json.dumps(_bill_meta(page)))
+
+
+def test_no_shown_summary_says_congress_acted_on_a_bill_it_did_not_pass(real_service):
+    """Real data. A sentence that opens with "Congress voted to cancel...", "Congress used..." and the
+    like is a claim about the outcome, so both chambers must have passed the bill. An override
+    vote means they had."""
+    acted = re.compile(r"^Congress (?:has |is )?(?:used|uses|using|voted|cancell?ed|blocked|overturned|repealed|stopped)\b")
+    passed = ("Became law", "Passed both chambers", "Veto overrid")
+    wrong = []
+    for bill_id in real_service._ai_summaries:
+        summary = real_service.displayable_summary(bill_id)
+        if not summary or not any(acted.match(p) for p in summary.get("provisions") or []):
+            continue
+        page = _page(real_service, bill_id)
+        if page and not page["status"]["text"].startswith(passed):
+            wrong.append(bill_id)
+    assert wrong == []
+
+
 @pytest.mark.parametrize("chamber, bill_ids", [
     ("House", list(WRONG_HEADLINES)),
     ("Senate", [bill_id for bill_id in WRONG_HEADLINES if bill_id != "117-hr-5118"]),  # no Senate roll call

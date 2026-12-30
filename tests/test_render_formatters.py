@@ -344,6 +344,14 @@ def test_bill_status_no_decisive_vote():
     assert bill_status(None, {"House": None, "Senate": None}, "s")["text"] == "No final vote yet"
 
 
+def test_bill_status_drops_yet_when_the_bills_congress_is_over():
+    assert bill_status(None, {}, "s", congress_over=True) == {"text": "No final vote", "variant": "moving"}
+    # A vote that was taken, or a law, reads the same either way.
+    passed = {"House": _d(PASS, "Passed", 237, 169, "2024-03-01")}
+    assert bill_status(None, passed, "hr", congress_over=True)["text"] == "Passed the House 237–169"
+    assert bill_status([{"number": "118-1"}], {}, "hr", congress_over=True)["text"] == "Became law"
+
+
 def test_bill_status_ignores_impeachment_verdicts():
     verdict = _d("Verdict on an article of impeachment (needed two-thirds)", "Not Guilty", 57, 43, "2021-02-13")
     assert bill_status(None, {"Senate": verdict}, "hres")["text"] == "No final vote yet"

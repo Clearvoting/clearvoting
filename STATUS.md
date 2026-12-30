@@ -24,16 +24,33 @@ Eastern on Sunday, January 3, 2027:
 - A saved California, Florida or Texas district is deleted on the reader's next visit after the switch.
 - The AI job runs by hand only, and fails if no credential is set.
 
+**Second update of December 30, 2026: `outcome-claims`.** It corrects what bill pages say about outcomes:
+- Seventeen summaries that misstated what had happened are withheld, with an entry under Corrections that lists them. One
+  line that would stop being true on January 3 is gone from H.R. 139.
+- The summary heading says "What it would do" unless the bill became law, or is a resolution that needs no signature and
+  was adopted.
+- A resolution adopted without a roll call (by voice vote, for example) counts as adopted when its published text says so.
+- "No final vote yet" drops "yet" once our newest bills belong to a later Congress.
+- "The official summary is below" appears only when there is one.
+- A test now fails if a shown summary opens with "Congress voted...", "Congress used..." and the like about a bill both
+  chambers did not pass.
+
 **Next.** Until a data sync runs after January 3, the site lists the members of the 119th Congress, with the date of that
 list. The first scheduled sync is Saturday, January 9. To update sooner, run the weekly sync by hand once Congress.gov lists
 the new members. If it fails at "Sync members", that list was still incomplete: the site keeps the old one, and the sync can
 be run again. The January 2 sync makes one very large data commit (about 95,000 lines), which is expected.
 
 **Not done yet.**
-- New summaries for the eight withheld bills (needs an AI run).
-- ZIP data on the new district lines for California, Florida and Texas.
+- New summaries for the 25 bills withheld on December 30 (needs an AI run). Two more have lines that are out of date:
+  H.Res. 24 and H.Res. 1512 of the 117th. S.J.Res. 82 and S.J.Res. 84 (119th) say a rule no longer applies, though neither
+  took effect.
+- Four concurrent resolutions that both chambers adopted name only the chamber that took a roll call (S.Con.Res. 5 and 14 of
+  the 117th, H.Con.Res. 25 and 57 of the 118th).
+- H.Con.Res. 86 (119th) was adopted by both chambers without the President's signature. Whether that binds the President
+  is disputed, and its page doesn't say so.
+- ZIP data on the new district lines for California, Florida and Texas. The Census Bureau's ready-made ZIP table is due in
+  2027, but its block-by-block file for the 120th Congress is already posted, so the table could be built from that.
 - H.R. 5334 has Senate votes from before its text changed, and its page doesn't say so.
-- 20 bills with no summary of any kind say "the official summary is below", and there isn't one.
 
 The session notes below are history. The operational notes, weekly jobs and key files are still current.
 

@@ -17,7 +17,7 @@ PAGE_KEYS = {
     "bill_id", "congress", "bill_type", "number", "title", "has_summary", "summary_withheld", "one_liner",
     "provisions", "official_summary", "official_first_paragraph", "status", "head", "roll_calls",
     "sponsor", "sponsor_covered", "cosponsors_count", "policy_area", "introduced_date", "laws",
-    "legislation_url",
+    "legislation_url", "adopted",
 }
 RC_KEYS = {
     "key", "chamber", "congress", "session", "vote_number", "date", "question", "plain",
