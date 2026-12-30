@@ -862,7 +862,12 @@ _SEAL_VARIANTS = ("final", "moving", "pending", "ballot")
 # hres/sres, which the text alone cannot tell (T1.2 bill_status decides it from the type).
 _FINAL_SEAL_PREFIXES = ("Became law", "Passed both chambers")
 _SIMPLE_RESOLUTIONS = ("hres", "sres")
-_PENDING_SEAL_TEXT = "No plain-English summary yet"
+
+
+def no_summary_label(withheld: bool = False) -> str:
+    """The label beside an official title: the summary was written and withheld, or never written.
+    site.js noSummaryLabel is its twin for the rows JS builds."""
+    return "Plain-English summary withheld" if withheld else "No plain-English summary yet"
 
 
 def _record_href(congress, bill_type, number) -> str:
@@ -986,7 +991,7 @@ def render_latest_vote_card(vote: dict | None, ai_updated: str | None = None) ->
     else:
         title = bill.get("title") or format_bill_code(str(bill["type"]).lower(), bill["number"])
         headline = (f'<p class="card-headline official clamp2">{h(title)}</p>'
-                    f'<p class="card-seal">{render_seal(_PENDING_SEAL_TEXT, "pending")}</p>')
+                    f'<p class="card-seal">{render_seal(no_summary_label(vote.get("summary_withheld")), "pending")}</p>')
         link_text = "See the vote and the official summary →"
         attribution = ""
     seal_text = vote.get("outcome") or ""
@@ -1058,7 +1063,7 @@ def _record_lead(bill: dict) -> str:
         parts += [
             f'<p class="lead-headline official"><a href="{h(href)}">{h(headline)}</a></p>',
             _full_title(title) if capped else "",
-            f"<p>{render_seal(_PENDING_SEAL_TEXT, 'pending')}</p>",
+            f"<p>{render_seal(no_summary_label(bill.get('summary_withheld')), 'pending')}</p>",
         ]
     return f'<article class="record-lead">{"".join(parts)}</article>'
 
@@ -1072,8 +1077,9 @@ def _record_row(bill: dict) -> str:
     if bill.get("one_liner"):
         headline = f'<span class="row-headline">{h(bill["one_liner"])}</span>'
     else:
+        seal = render_seal(no_summary_label(bill.get("summary_withheld")), "pending")
         headline = (f'<span class="row-headline row-headline--official">{h(bill.get("title") or code)}</span>'
-                    f'<span class="row-seal">{render_seal(_PENDING_SEAL_TEXT, "pending")}</span>')
+                    f'<span class="row-seal">{seal}</span>')
     return (
         f'<li><a class="bill-row" href="{h(href)}">'
         f'<span class="row-meta"><span class="kicker">{h(code)}</span>'
@@ -1113,9 +1119,9 @@ def render_record(bills: list | None, last_sync: str | None, since: str | None =
     stamp = f"As of {h(format_date(last_sync[:10]))} · {scope}" if last_sync else scope[0].upper() + scope[1:]
     stamp += ", newest activity first"
     if missing == 1:
-        stamp += f" · 1 of the {len(rows)} bills below doesn't have a plain-English summary yet and shows its official title"
+        stamp += f" · 1 of the {len(rows)} bills below shows its official title instead of a plain-English summary"
     elif missing:
-        stamp += f" · {missing} of the {len(rows)} bills below don't have a plain-English summary yet and show their official title"
+        stamp += f" · {missing} of the {len(rows)} bills below show their official title instead of a plain-English summary"
     parts = [opening, head, f'<p class="stamp meta">{stamp}.</p>', _record_lead(rows[0])]
     if len(rows) > 1:
         parts.append(f'<ul class="record-list">{"".join(_record_row(b) for b in rows[1:])}</ul>')
@@ -1153,7 +1159,6 @@ def render_home(counts: dict, coverage: dict, vote: dict | None, bills: list | N
 COVERED_STATE_NAMES = dict(COVERED_STATES)
 HOUSE_LOOKUP_URL = "https://www.house.gov/representatives/find-your-representative"
 _DELEGATION_SITE_URL = "https://clearvoting.org"
-_PENDING_SEAL = "No plain-English summary yet"
 _COUNT_WORDS = {2: "two", 3: "three", 4: "four"}
 _NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 _BILL_ID_RE = re.compile(r"^(\d+)-([a-z]+)-(\d+)$")
@@ -1202,7 +1207,7 @@ def _latest_vote_fields(latest: dict | None, ds) -> dict | None:
         "bill_url": f"/bill?congress={congress}&type={quote(bill_type)}&number={number}",
         "headline": one_liner or _bill_title(ds, congress, bill_type, number) or code,
         "displayable": bool(one_liner),
-        "seal": "" if one_liner else _PENDING_SEAL,
+        "seal": "" if one_liner else no_summary_label(ds.summary_withheld(latest["bill_id"])),
         "chip": chip["text"],
         "chip_class": f"chip--{chip['variant']}",
         "date_short": format_date(date, short=True) if date else "",
@@ -1258,7 +1263,7 @@ def _signal_line(signal: dict | None) -> str:
         headline = h(signal.get("headline") or "")
     else:
         headline = (f'<span class="official">{h(signal.get("headline") or "")}</span> '
-                    f'<span class="seal seal--pending">{h(signal.get("seal") or _PENDING_SEAL)}</span>')
+                    f'<span class="seal seal--pending">{h(signal.get("seal") or no_summary_label())}</span>')
     dated = f' · {h(signal["date_short"])}' if signal.get("date_short") else ""
     chip_class = h(signal.get("chip_class") or "chip--other")
     return (f'<span class="person-signal">Latest final vote{dated} · {headline} — '
@@ -1847,7 +1852,6 @@ _MP_RC_KEY = re.compile(r"^(house|senate)/(\d{1,3})_(\d)_(\d{1,5})$")
 _MP_FEC_ID = re.compile(r"^[HSP][0-9A-Z]{8}$")
 _MP_NAME_SUFFIXES = frozenset({"Jr.", "Sr.", "II", "III", "IV"})
 _MP_TOTAL_KEYS = ("total_receipts", "total_individual", "total_pac", "total_disbursements")
-_MP_PENDING = "No plain-English summary yet"
 
 
 def _mp_join(*parts: str) -> str:
@@ -2126,7 +2130,7 @@ def render_sponsored(bills: list, name: str, bioguide: str, total: int | None = 
         one_liner = bill.get("one_liner")
         headline = one_liner or bill.get("title") or ""
         head_class = "row-headline" if one_liner else "row-headline row-headline--official"
-        pending = "" if one_liner else render_seal(_MP_PENDING, "pending")
+        pending = "" if one_liner else render_seal(no_summary_label(bill.get("summary_withheld")), "pending")
         introduced = _mp_short_date(bill.get("introduced_date"))
         intro = f'<span class="meta">Introduced {h(introduced)}</span>' if introduced else ""
         status = bill.get("status") or {}
@@ -2279,7 +2283,7 @@ def _mp_bill_group_node(group: dict) -> dict:
     lead = group.get("lead") or {}
     displayable = bool(group.get("displayable"))
     href = _mp_bill_href(group.get("congress"), group.get("bill_type"), group.get("bill_number"))
-    pending = None if displayable else render_seal_node(_MP_PENDING, "pending")
+    pending = None if displayable else render_seal_node(no_summary_label(group.get("summary_withheld")), "pending")
     meta = [format_bill_code(group.get("bill_type"), group.get("bill_number")),
             _mp_phrase(lead), _mp_short_date(lead.get("date"))]
     row = render_vote_row_node(href, _mp_chip_node(lead.get("vote")), group.get("headline") or "",
@@ -2520,7 +2524,7 @@ def _head_outcome(head: dict) -> str:
 
 
 # Bills whose whole text was replaced on the floor while their Congress.gov page kept its number
-# and, for two of them, the old name. Facts from the Congress.gov summaries, text versions and
+# and, for some of them, a name from another version. Facts from the Congress.gov summaries, text versions and
 # roll calls in bills.json and votes/. The sentence stands under the title and is the page's
 # share description.
 TEXT_REPLACED = {
@@ -2530,7 +2534,17 @@ TEXT_REPLACED = {
     "119-s-1318": "The House replaced this bill's text before its vote on April 29, 2026. The version it passed "
                   "is the Foreign Intelligence Accountability Act and the Anti-CBDC Surveillance State Act. "
                   "Every vote on this page came after that change.",
-    "117-hr-4521": "This bill's text was replaced twice. The House passed it on February 4, 2022 as the America "
+    # The two votes on each side of the change are on the page; the August 7 vote on the substitute
+    # (Senate roll call 226) shows the text was still the House's on August 3.
+    "119-hr-6500": "The Senate replaced this bill's text before its vote on August 8, 2026. The version it "
+                   "passed is the Continuing Appropriations and Extensions Act, 2027. The votes on January 12 "
+                   "and August 3, 2026 came before that change. The votes on August 8 and September 1, 2026 "
+                   "came after it.",
+    "119-hr-7147": "The Senate replaced this bill's text on March 27, 2026. The version it passed is the "
+                   "Homeland Security and Further Additional Continuing Appropriations Act, 2026. Every vote "
+                   "on this page came before that change.",
+    "117-hr-4521": "Congress.gov lists this bill as the Strategic Competition Act of 2021. Its text was "
+                   "replaced twice. The House passed it on February 4, 2022 as the America "
                    "COMPETES Act of 2022. The Senate passed a different version on March 28, 2022 as the United "
                    "States Innovation and Competition Act of 2021.",
 }
@@ -2551,7 +2565,7 @@ def render_bill_head(page: dict) -> str:
     displayable = bill_displayable(page)
     seals = render_seal(str(status.get("text") or ""), variant)
     if not displayable:
-        seals += " " + render_seal(_PENDING_SEAL_TEXT, "pending")
+        seals += " " + render_seal(no_summary_label(page.get("summary_withheld")), "pending")
     code = format_bill_code(page["bill_type"], page["number"])
     parts = [
         '<header class="bill-header">',
@@ -2600,9 +2614,14 @@ def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
             '<a href="/methodology#report">Something wrong here? Tell us</a></p>'
         )
     else:
-        parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet; '
-                     "the official summary is below.</p>")
         official = page.get("official_summary")
+        if page.get("summary_withheld"):
+            parts.append('<p class="note">We withheld our plain-English summary because it didn\'t pass our '
+                         '<a href="/methodology#ai">accuracy checks</a>'
+                         f'{"; the official summary is below" if official else ""}.</p>')
+        else:
+            parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet; '
+                         "the official summary is below.</p>")
         if official:
             # T1.8 already chose the summary, skipped a title-only first paragraph and stripped
             # markup (first_paragraph_text); the renderer only escapes it.

@@ -143,7 +143,7 @@
             ? el('span', { className: 'row-headline' }, bill.one_liner)
             : el('span', { className: 'row-headline row-headline--official' }, bill.title || code);
         const pending = bill.one_liner ? null
-            : el('span', { className: 'row-seal' }, el('span', { className: 'seal seal--pending' }, 'No plain-English summary yet'));
+            : el('span', { className: 'row-seal' }, el('span', { className: 'seal seal--pending' }, noSummaryLabel(bill.summary_withheld)));
         return el('li', null, el('a', { className: 'bill-row', href: billHref(bill) }, meta, headline, pending));
     }
 

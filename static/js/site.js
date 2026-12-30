@@ -24,6 +24,7 @@ const STRINGS = {
     invalidEmail: "That doesn't look like an email address.",
     pageError: "We couldn't load this page right now. Please try again in a moment, or use Report an error below to tell us.",
     noSummary: 'No plain-English summary yet',
+    summaryWithheld: 'Plain-English summary withheld',
     noFinalVotes: 'No final votes on bills in our record yet',
     latestFinalVote: 'Latest final vote',
     notInChamber: 'Not in the {chamber} for this vote',
@@ -383,6 +384,11 @@ function seal(text, variant) {
     return el('span', { className: `seal seal--${kind}` }, text);
 }
 
+// The label beside an official title, the twin of render.no_summary_label.
+function noSummaryLabel(withheld) {
+    return t(withheld ? 'summaryWithheld' : 'noSummary');
+}
+
 // The vote chip (§6.4). options.short → the roll-call table form (data-short);
 // options.chamber ("House"/"Senate") names the chamber in the absent chip.
 function chip(position, options) {
@@ -417,7 +423,7 @@ function voteRow(data) {
     const headline = el('span', { className: data.displayable ? 'row-headline' : 'row-headline row-headline--official' }, data.headline || '');
     const meta = el('span', { className: 'meta' }, (data.meta || []).filter(Boolean).join(' · '));
     const parts = [chip(data.position, { chamber: data.chamber }), headline];
-    if (!data.displayable) parts.push(seal(t('noSummary'), 'pending'));
+    if (!data.displayable) parts.push(seal(noSummaryLabel(data.summary_withheld), 'pending'));
     parts.push(meta);
     return data.href ? el('a', { className: 'vote-row', href: data.href }, ...parts) : el('div', { className: 'vote-row' }, ...parts);
 }
@@ -1298,7 +1304,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         STRINGS, BILL_TYPE_LABELS, QUESTION_CLASSES, POSITIONS, SHORT_LABELS,
         t, formatBillCode, ordinal, displayName, formatDate, questionClass, plainQuestion,
-        resultPhrase, outcomeSentence, positionChip, initials,
+        resultPhrase, outcomeSentence, positionChip, initials, noSummaryLabel,
         newLinesInForce, readHome, rememberDistrict, forgetHome, homePlace, homeHref, initHome,
         initZipInPlace, fillRepsSlot, slotBindForm, slotPick,
     };

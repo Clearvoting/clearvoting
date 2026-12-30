@@ -9,6 +9,7 @@ import pytest
 import sync
 from app import render
 from app.main import _bill_meta
+from app.routers.bills import LIST_FIELDS
 from app.services.data_service import DataService
 
 ROOT = Path(__file__).parent.parent
@@ -102,14 +103,107 @@ async def test_member_vote_rows_honor_the_withheld_flag(tmp_path, withheld):
         assert (row["one_liner"], row["has_plain_summary"], row["direction"]) == expected
 
 
+# --- A withheld summary says so; a summary never written keeps its own words ---
+
+WITHHELD_LABEL = "Plain-English summary withheld"
+MISSING_LABEL = "No plain-English summary yet"
+WITHHELD_NOTE = ("We withheld our plain-English summary because it didn't pass our "
+                 '<a href="/methodology#ai">accuracy checks</a>')
+MISSING_NOTE = "We haven't written a plain-English summary for this bill yet"
+
+
+def _states_dir(tmp_path) -> DataService:
+    """S. 1 has a summary, S. 2's is withheld, S. 3 never had one. All three were voted on."""
+    numbers = ("1", "2", "3")
+    files = {
+        "members.json": {"members": [{"bioguideId": "B000002", "name": "Beta, Bea", "stateCode": "NY",
+                                      "state": "New York", "chamber": "Senate"}]},
+        "bills.json": {"bills": [
+            {"congress": 119, "type": "S", "number": n, "title": f"Official Title {n}", "introducedDate": f"2026-01-0{n}",
+             "latestAction": {"actionDate": "2026-02-11"}, "sponsors": [{"bioguideId": "B000002"}]} for n in numbers]},
+        "ai_summaries.json": {"119-s-1": {"one_liner": "A headline", "provisions": ["One"]},
+                              "119-s-2": {"one_liner": "A wrong headline", "provisions": ["Two"], "needs_review": True}},
+        "votes_index.json": {"latest": "senate/119_2_00002", "bills": {}, "roll_calls": {
+            f"senate/119_2_0000{n}": {"document": f"S. {n}", "bill": f"119-s-{n}", "class": "D", "date": "2026-02-11",
+                                      "question": "On Passage of the Bill", "plain": "Final vote to pass",
+                                      "result": "Bill Passed", "counts": {"yeas": 60, "nays": 40, "present": 0, "absent": 0}}
+            for n in numbers}},
+        "member_votes/B000002.json": {"votes": [
+            {"congress": 119, "session": 2, "vote_number": int(n), "chamber": "Senate", "vote": "Yea", "date": "2026-02-11",
+             "bill_id": f"119-s-{n}", "policy_area": "Health", "result": "Bill Passed"} for n in numbers]},
+    }
+    for name, payload in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload))
+    return DataService(tmp_path)
+
+
+def _labels(html: str) -> tuple[int, int]:
+    return html.count(WITHHELD_LABEL), html.count(MISSING_LABEL)
+
+
+def test_every_real_bill_page_gives_the_true_reason(real_service):
+    seen = {True: 0, False: 0}
+    for bill_id in real_service._bill_lookup():
+        if real_service.displayable_summary(bill_id):
+            continue
+        withheld = bill_id in real_service._ai_summaries
+        page = _page(real_service, bill_id)
+        what = render.render_what_it_does(page, None)
+        assert ((WITHHELD_NOTE in what), (MISSING_NOTE in what)) == (withheld, not withheld), bill_id
+        assert _labels(render.render_bill_head(page)) == (int(withheld), int(not withheld)), bill_id
+        if withheld:  # never points at an official summary the page doesn't have
+            assert ("the official summary is below" in what) == bool(page["official_summary"]), bill_id
+        seen[withheld] += 1
+    assert seen[True] == real_service.coverage_counts()["withheld"]
+    assert seen[False] == real_service.coverage_counts()["missing"]
+
+
+def test_home_and_browse_lists_tell_withheld_from_missing(tmp_path):
+    ds = _states_dir(tmp_path)
+    rows = {b["number"]: b for b in ds.get_bills()["bills"]}
+    assert [rows[n]["summary_withheld"] for n in "123"] == [False, True, False]
+    assert "summary_withheld" in LIST_FIELDS   # the browse list in app.js reads it
+    assert _labels(render._record_row(rows["2"])) == _labels(render._record_lead(rows["2"])) == (1, 0)
+    assert _labels(render._record_row(rows["3"])) == _labels(render._record_lead(rows["3"])) == (0, 1)
+    assert _labels(render._record_row(rows["1"])) == (0, 0)
+
+
+def test_home_stamp_is_true_of_withheld_and_missing_summaries(tmp_path):
+    rows = {b["number"]: b for b in _states_dir(tmp_path).get_bills()["bills"]}
+    both = render.render_record([rows["1"], rows["2"], rows["3"]], None)
+    assert "2 of the 3 bills below show their official title instead of a plain-English summary." in both
+    one = render.render_record([rows["1"], rows["2"]], None)
+    assert "1 of the 2 bills below shows its official title instead of a plain-English summary." in one
+    assert "summary yet and" not in both + one
+
+
+def test_latest_vote_card_says_withheld(tmp_path):
+    vote = _states_dir(tmp_path).get_latest_vote()
+    assert _labels(render.render_latest_vote_card(vote)) == (1, 0)
+    assert _labels(render.render_latest_vote_card({**vote, "summary_withheld": False})) == (0, 1)
+
+
+def test_member_pages_and_state_rows_say_withheld(tmp_path):
+    ds = _states_dir(tmp_path)
+    page = ds.get_member_page("B000002")
+    assert _labels(render.render_sponsored(page["sponsored"], "Bea Beta", "B000002")) == (1, 1)
+    nodes = {g["bill_id"]: json.dumps(render._mp_bill_group_node(g)) for g in page["record"]["groups"]}
+    assert [_labels(nodes[f"119-s-{n}"]) for n in "123"] == [(0, 0), (1, 0), (0, 1)]
+    seals = [render._latest_vote_fields({"bill_id": f"119-s-{n}", "position": "Yea", "date": "2026-02-11"}, ds)["seal"]
+             for n in "123"]
+    assert seals == ["", WITHHELD_LABEL, MISSING_LABEL]
+
+
 # --- The line and the title for bills whose text was replaced ---
 
 def test_replaced_text_bills():
-    assert set(render.TEXT_REPLACED) == {"117-hr-4521", "119-s-1318", "119-s-1383"}
+    assert set(render.TEXT_REPLACED) == {"117-hr-4521", "119-hr-6500", "119-hr-7147", "119-s-1318", "119-s-1383"}
     assert set(render.REPLACED_TITLES) == {"119-s-1318", "119-s-1383"}
 
 
-@pytest.mark.parametrize("bill_id", ["117-hr-4521", "119-s-1318", "119-s-1383"])
+@pytest.mark.parametrize("bill_id", ["117-hr-4521", "119-hr-6500", "119-hr-7147", "119-s-1318", "119-s-1383"])
 def test_replaced_text_line_and_title(real_service, bill_id):
     page = _page(real_service, bill_id)
     sentence = render.TEXT_REPLACED[bill_id]
@@ -128,8 +222,35 @@ def test_replaced_text_line_and_title(real_service, bill_id):
         assert f"{page['title']} | ClearVoting" in meta["title"]   # not cut inside the brackets
 
 
+def test_hr_4521_line_explains_the_listed_name(real_service):
+    line = render.TEXT_REPLACED["117-hr-4521"]
+    title = _page(real_service, "117-hr-4521")["title"]
+    assert line.startswith(f"Congress.gov lists this bill as the {title}. Its text was replaced twice. ")
+
+
+def _vote_days(ds: DataService, bill_id: str) -> list[tuple[str, str]]:
+    return sorted((rc["date"][:10], rc["chamber"]) for rc in _page(ds, bill_id)["roll_calls"])
+
+
+def test_hr_7147_line_matches_the_votes_on_its_page(real_service):
+    line = render.TEXT_REPLACED["119-hr-7147"]
+    assert "The Senate replaced this bill's text on March 27, 2026." in line
+    assert "Every vote on this page came before that change." in line
+    votes = _vote_days(real_service, "119-hr-7147")
+    assert votes and all(day < "2026-03-27" for day, _ in votes)
+
+
+def test_hr_6500_line_matches_the_votes_on_its_page(real_service):
+    line = render.TEXT_REPLACED["119-hr-6500"]
+    assert "The Senate replaced this bill's text before its vote on August 8, 2026." in line
+    assert _vote_days(real_service, "119-hr-6500") == [
+        ("2026-01-12", "house"), ("2026-08-03", "senate"), ("2026-08-08", "senate"), ("2026-09-01", "house")]
+    assert "The votes on January 12 and August 3, 2026 came before that change." in line
+    assert "The votes on August 8 and September 1, 2026 came after it." in line
+
+
 def test_other_bills_carry_no_replaced_text_line(real_service):
-    page = _page(real_service, "119-hr-7147")
+    page = _page(real_service, "119-hr-4795")
     html = render.render_bill_page(page, "2026-10-30")
     assert "text later replaced" not in html and "replaced" not in html.split("</header>", 1)[0]
 

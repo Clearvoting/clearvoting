@@ -654,12 +654,13 @@ class DataService:
 
     def _with_plain_summary(self, bill: dict) -> dict:
         """A shallow copy of the bill with the displayable AI fields, its activity date
-        and its derived status seal. Withheld and missing summaries look the same."""
+        and its derived status seal. A withheld summary shows none of its text, only the flag."""
         bill_id = self._bill_id_of(bill)
         summary = self._display_summary(bill)
         return {
             **bill,
             "one_liner": summary.get("one_liner") or None,
+            "summary_withheld": self.summary_withheld(bill_id),
             "provisions": summary.get("provisions") or [],
             "issue_categories": summary.get("issue_categories") or [],
             "activity_date": self._activity_dates.get(bill_id) or None,
@@ -668,11 +669,16 @@ class DataService:
 
     def displayable_summary(self, bill_id: str) -> dict | None:
         """The AI summary a reader may see (§2.5 C): it exists and needs_review is not true.
-        A withheld summary is treated exactly like a missing one on every surface."""
+        A withheld summary's text is as absent as a missing one's on every surface; only the
+        label tells them apart (summary_withheld)."""
         summary = self._ai_summaries.get(str(bill_id or "").lower())
         if not summary or summary.get("needs_review"):
             return None
         return summary
+
+    def summary_withheld(self, bill_id: str) -> bool:
+        """A summary was written for this bill and is not shown (needs_review)."""
+        return str(bill_id or "").lower() in self._ai_summaries and not self.displayable_summary(bill_id)
 
     def seat_up_2026(self, member: dict, state_code: str | None = None) -> str | None:
         """§7.4: every House seat is on the Nov 3, 2026 ballot ("regular", or "regular_new_map"
@@ -836,6 +842,7 @@ class DataService:
             },
             "one_liner": one_liner,
             "has_summary": one_liner is not None,
+            "summary_withheld": self.summary_withheld(bill_id),
             # T1.8's one covered builder: every covered member of that chamber; a member
             # missing from the roll call reads position None, "Not in the {chamber} for this vote".
             "covered": self.covered_positions(
@@ -898,8 +905,7 @@ class DataService:
         if self._coverage is None:
             bill_ids = [self._bill_id_of(b) for b in self._bills]
             shown = sum(1 for bill_id in bill_ids if self.displayable_summary(bill_id))
-            withheld = sum(1 for bill_id in bill_ids
-                           if bill_id in self._ai_summaries and not self.displayable_summary(bill_id))
+            withheld = sum(1 for bill_id in bill_ids if self.summary_withheld(bill_id))
             nominations = sum(
                 1 for key, rc in self._index_roll_calls().items()
                 if key.startswith("senate/")
@@ -1012,6 +1018,7 @@ class DataService:
             "introduced_date": row.get("introduced_date") or "",
             "policy_area": row.get("policy_area") or "",
             "one_liner": self._plain_one_liner(bill_id),
+            "summary_withheld": self.summary_withheld(bill_id),
             "status": self._bill_status_for(bill, bill_id),
         }
 
@@ -1027,6 +1034,9 @@ class DataService:
         bills = self._bill_lookup()
         chosen = filter_record_votes(votes, topic, position, plain, self._plain_one_liner)
         groups = group_record(chosen, self._index_roll_calls(), bills, self._plain_one_liner)
+        for group in groups:
+            if group["kind"] == "bill":
+                group["summary_withheld"] = self.summary_withheld(group["bill_id"])
         bill_ids = {row["bill_id"] for row in votes if row.get("bill_id")}
         return {
             "groups": groups,
@@ -1268,6 +1278,7 @@ class DataService:
             "number": number,
             "title": bill.get("title") or "",
             "has_summary": has_summary,
+            "summary_withheld": self.summary_withheld(bill_id),
             "one_liner": (summary.get("one_liner") or None) if has_summary else None,
             "provisions": list(summary.get("provisions") or []) if has_summary else [],
             "official_summary": official,

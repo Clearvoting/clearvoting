@@ -445,7 +445,7 @@ def test_sponsored_rows_are_capped_at_six_newest_first_with_a_status(tmp_path):
     assert page["sponsored_count"] == 8
     assert [b["number"] for b in page["sponsored"]] == ["8", "7", "6", "5", "4", "3"]
     assert set(page["sponsored"][0]) == {"congress", "type", "number", "title", "introduced_date",
-                                         "policy_area", "one_liner", "status"}
+                                         "policy_area", "one_liner", "summary_withheld", "status"}
     assert [b["one_liner"] for b in page["sponsored"][:2]] == ["Plain eight", None]
     for row in page["sponsored"]:
         assert isinstance(row["status"]["text"], str) and row["status"]["text"]
@@ -550,6 +550,9 @@ def real_service():
 
 
 def test_real_schumer_recent_votes_follow_the_published_rule(real_service):
+    # A departed member's vote file stays on disk, so the roster decides.
+    if real_service.get_member_detail("S000148") is None:
+        pytest.skip("S000148 is no longer in the roster")
     picked = real_service.get_member_page("S000148")["recent_votes"]
     assert 1 <= len(picked) <= 8
     rows = json.loads((REAL / "member_votes" / "S000148.json").read_text())["votes"]

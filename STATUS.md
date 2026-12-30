@@ -28,12 +28,14 @@ list. The first scheduled sync is Saturday, January 9. To update sooner, run the
 the new members. If it fails at "Sync members", that list was still incomplete: the site keeps the old one, and the sync can
 be run again. The January 2 sync makes one very large data commit (about 95,000 lines), which is expected.
 
+**Bill-page wording (branch `fix/bill-page-wording`, built on `congress-120`, December 29, 2026).**
+- A withheld summary now says it was withheld, on the bill page and in every list. Bills that never had one keep their wording.
+- H.R. 7147 and H.R. 6500 say which recorded votes came before the text changed (five bills now carry such a line). The line
+  on H.R. 4521 says which name Congress.gov lists it under.
+
 **Not done yet.**
 - New summaries for the eight withheld bills (needs an AI run).
 - ZIP data on the new district lines for California, Florida and Texas.
-- The pages of withheld bills say a summary hasn't been written yet. They should say it was withheld.
-- H.R. 7147 and H.R. 6500 show their final title beside a House vote on an earlier version, with no line saying so. The line
-  on H.R. 4521 doesn't explain the name the bill is listed under.
 
 The session notes below are history. The operational notes, weekly jobs and key files are still current.
 

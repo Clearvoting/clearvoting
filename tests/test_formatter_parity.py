@@ -209,6 +209,18 @@ def test_names_codes_ordinals_and_dates_match_python():
 
 
 @needs_node
+def test_no_summary_label_matches_python():
+    _assert_same([["noSummaryLabel", [True]], ["noSummaryLabel", [False]], ["noSummaryLabel", []]],
+                 [render.no_summary_label(True), render.no_summary_label(False), render.no_summary_label(False)])
+
+
+def test_browse_list_uses_the_shared_no_summary_label():
+    js = (ROOT / "static" / "js" / "app.js").read_text()
+    assert "noSummaryLabel(bill.summary_withheld)" in js
+    assert "plain-English summary" not in js   # one copy of the words, in site.js
+
+
+@needs_node
 def test_vote_vocabulary_matches_python_on_synthetic_rows():
     _assert_same(*_formatter_calls(_synthetic_pairs()))
 
