@@ -395,4 +395,5 @@ def test_committed_overviews_match_the_builder():
             if member["latest_vote"]:
                 assert index[member["latest_vote"]["rc"]]["class"] == "D"
     assert {c: p["districts_expected"] for c, p in payloads.items()} == {"CA": 52, "FL": 28, "NY": 26, "TX": 38}
-    assert {c: len(p["senators"]) for c, p in payloads.items()} == {"CA": 2, "FL": 2, "NY": 2, "TX": 2}
+    # One of a state's two seats can be empty, or its new senator not yet listed by Congress.gov.
+    assert all(len(p["senators"]) in (1, 2) for p in payloads.values())

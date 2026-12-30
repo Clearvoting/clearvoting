@@ -3267,7 +3267,8 @@
         "Critics say this adds reporting requirements by making agencies send reports to Congress every three years through 2028.",
         "Critics say this overlaps with research programs that already exist at these agencies."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-5746": {
     "one_liner": "Extend NASA's authority to lease its property through 2031",
@@ -3289,7 +3290,8 @@
         "Critics say this lets private companies profit from NASA property and equipment that taxpayers funded.",
         "Critics say the bill extends leasing of non-excess property without checking if rental terms are fair to taxpayers."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-7": {
     "one_liner": "Strengthen rules against paying women less than men for the same work",
@@ -9375,7 +9377,8 @@
         "Critics say US manufacturers will lose sales because they have to compete with duty-free imports from 32 African countries.",
         "Critics say allowing African countries to use Chinese fabric and still avoid US import taxes gives an unfair advantage to Chinese textile companies."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-6945": {
     "one_liner": "Let states use welfare funds for pregnancy centers",
@@ -9455,7 +9458,8 @@
         "Critics say border patrol and ICE have faced criticism for detention conditions and civil rights violations during enforcement operations.",
         "Critics say the TSA funding supports an agency that has faced criticism for long security lines and screening effectiveness."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-7006": {
     "one_liner": "Fund the Treasury, State Department, federal courts and foreign aid programs for 2026",
@@ -10187,7 +10191,8 @@
         "Critics say creating a new advisory committee requires staff salaries, meeting costs, travel expenses, and report writing that takes resources away from direct veteran care.",
         "Critics say the VA already has ways to get input on accessibility issues without adding another committee layer."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-s-2503": {
     "one_liner": "Require more aircraft to use tracking technology and increase aviation safety reviews",
@@ -23608,7 +23613,8 @@
         "Critics say the ban on using eminent domain, while protecting landowners, could leave permanent gaps in the trail if key private landowners choose not to sell.",
         "Critics say requiring both the Forest Service and the Continental Divide Trail Coalition to send separate yearly reports to Congress creates overlapping paperwork without guaranteeing faster progress on the trail."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-5274": {
     "one_liner": "Give Customs and Border Protection workers tools and training to avoid fentanyl exposure",
@@ -25767,7 +25773,8 @@
         "Critics say the bill does not define how many veterans are affected or set a timeline for completing the identification process, which could leave the program open-ended.",
         "Critics say relying on a nonprofit contract for the first 10 years may create gaps in oversight, since the bill does not name standards the nonprofit must meet."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-7959": {
     "one_liner": "Strengthen protections and payment rules for people who report tax cheats to the IRS",
@@ -35975,7 +35982,8 @@
       "Education",
       "Taxes"
     ],
-    "direction": "in_favor"
+    "direction": "in_favor",
+    "needs_review": true
   },
   "119-hr-4541": {
     "one_liner": "Extend breast and cervical cancer screenings and young women's education programs through 2030 and 2031",

@@ -151,7 +151,7 @@ def test_methodology_coverage_and_ai_sections():
             "January 2021 in the House or Senate.") in out
     assert "the 1,469 Senate votes on nominations since January 2021 aren't included yet." in out
     assert ("1,435 of 1,610 bills have a plain-English summary. 60 have none yet, and 115 summaries "
-            "are withheld because they did not pass our automated accuracy check; those bills show "
+            "are withheld because they did not pass our accuracy checks; those bills show "
             "their official title. Plain-English summaries were last updated July 7, 2026.") in out
     assert "1,200 summaries were spot-checked by a second AI review." in out
     assert "Member summaries are withdrawn until they can be rewritten without stance labels." in out
@@ -298,7 +298,7 @@ async def test_methodology_page():
     assert f"the {counts['nominations']:,} Senate votes on nominations" in html
     assert ("Roll calls and bills are synced weekly; the edition line on every page shows the last "
             "sync and the newest roll call.") in html
-    assert "No corrections logged yet." in html
+    assert '<ol class="corrections">' in html
     assert "the Texas seat held by John Cornyn is up for its regular election" in html
     assert re.search(r"Of the \w+ senators we cover", html)
     assert not PARTY_LEAK.search(html)

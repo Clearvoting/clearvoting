@@ -5,7 +5,39 @@
 **URL:** ClearVoting.org
 **Elevated:** Co-primary project (Mar 2026) based on LinkedIn traction
 
-## SESSION HANDOFF (2026-09-26) — REDESIGN BUILT & VERIFIED; PR next (read this first)
+## CURRENT STATE (2026-12-30) — read this first
+
+**Live.** The September 2026 redesign was merged on October 22, 2026 (PR #34) and has been live since October 23. `main`
+deploys to Render on every push. The weekly data sync runs on Saturdays and has lately finished anywhere between 10 AM and
+9 PM Eastern, so don't merge on a Saturday.
+
+**Merged on December 30, 2026: `congress-120`.** It prepares the site for the 120th Congress, which starts at noon
+Eastern on Sunday, January 3, 2027:
+- The site switches by itself at that moment. A California, Florida or Texas ZIP code then shows the senators and a link to
+  house.gov, not a House member, because our ZIP table still uses the old district lines.
+- The "Seats on the ballot" section disappears at the same moment.
+- The weekly checks keep passing when members leave or a seat is empty.
+- Eight plain-English summaries of replaced bill text are withheld, with an entry under Corrections on the methodology page.
+- Three bills say when their text was replaced (S. 1383, S. 1318, H.R. 4521). Two of those titles end in "(text later
+  replaced)".
+- A saved California, Florida or Texas district is deleted on the reader's next visit after the switch.
+- The AI job runs by hand only, and fails if no credential is set.
+
+**Next.** Until a data sync runs after January 3, the site lists the members of the 119th Congress, with the date of that
+list. The first scheduled sync is Saturday, January 9. To update sooner, run the weekly sync by hand once Congress.gov lists
+the new members. If it fails at "Sync members", that list was still incomplete: the site keeps the old one, and the sync can
+be run again. The January 2 sync makes one very large data commit (about 95,000 lines), which is expected.
+
+**Not done yet.**
+- New summaries for the eight withheld bills (needs an AI run).
+- ZIP data on the new district lines for California, Florida and Texas.
+- The pages of withheld bills say a summary hasn't been written yet. They should say it was withheld.
+- H.R. 7147 and H.R. 6500 show their final title beside a House vote on an earlier version, with no line saying so. The line
+  on H.R. 4521 doesn't explain the name the bill is listed under.
+
+The session notes below are history. The operational notes, weekly jobs and key files are still current.
+
+## SESSION HANDOFF (2026-09-26) — REDESIGN BUILT & VERIFIED (history)
 
 **State.** All 40 plan tasks built and reviewed on branch `redesign/2026-09` (worktree `~/.clearvote-worktrees/redesign-2026-09`),
 plus two QA fixes (district pages no longer repeat their h1 — `71d55b5`; the ZIP finder says "5-digit ZIP code" — `1d4908c`).
@@ -129,8 +161,9 @@ and live.** One open PR (#24, docs-only: the review report + this STATUS update)
 
 ### Weekly GitHub Actions
 - weekly-sync.yml (Saturdays) — government data sync, reliable.
-- ai-sync.yml (Sundays) — AI generation; dormant until the CLAUDE_CODE_OAUTH_TOKEN
-  secret exists (Max subscription, preferred) or ANTHROPIC_API_KEY (pay-per-token).
+- ai-sync.yml (started by hand; no schedule) — AI generation; fails with a message until the
+  CLAUDE_CODE_OAUTH_TOKEN secret exists (Max subscription, preferred) or ANTHROPIC_API_KEY
+  (pay-per-token). Put the Sunday schedule back when one is added.
 - tests.yml — pytest on every push/PR.
 - Party affiliations hidden by default. "Facts only. No opinions. No spin."
 

@@ -82,12 +82,6 @@ def test_senate_2026_seats():
         assert type(seat["class"]) is int and seat["class"] in (1, 2, 3)
 
 
-def test_senate_2026_seats_are_real_members():
-    members = {m["bioguideId"] for m in _load(SYNCED / "members.json")["members"]}
-    for seat in _load(SYNCED / "senate_2026.json")["seats"]:
-        assert seat["bioguideId"] in members
-
-
 # --- Fixture slices (§10 #22) ---
 
 def test_fixture_sanctioned_files_mirror_real_ones():

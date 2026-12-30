@@ -4,7 +4,7 @@
    This file adds only what belongs to this reader (the Latest Vote
    per-state line, from cv-home) and the browse panel at the foot.
    site.js loads first and provides el, displayName, chip,
-   formatBillCode and formatDate, and runs the shared page inits.
+   formatBillCode, formatDate and readHome, and runs the shared page inits.
    ============================================ */
 (function () {
     'use strict';
@@ -30,16 +30,6 @@
     });
 
     function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
-
-    // Read-only here: cv-home is written only by site.js on the reader's own act (spec §5.4).
-    function readHome() {
-        try {
-            const raw = localStorage.getItem('cv-home');
-            const home = raw ? JSON.parse(raw) : null;
-            if (home && STATE_NAMES[home.state]) return home;
-        } catch (e) { /* storage blocked or malformed: behave as a first visit */ }
-        return null;
-    }
 
     function billHref(bill) {
         return `/bill?congress=${encodeURIComponent(bill.congress)}` +

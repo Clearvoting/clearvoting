@@ -47,6 +47,7 @@ def _rc(**overrides):
         "members": [],
     }
     rc.update(overrides)
+    rc.setdefault("current", rc["congress"] == 119)
     return rc
 
 

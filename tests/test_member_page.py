@@ -646,8 +646,9 @@ async def test_detail_reveals_speaker_votes_only_with_show_party():
 
 
 def test_real_speaker_not_voting_rows_are_not_shown_as_voted(real_service):
-    if not (REAL / "member_votes" / "H001095.json").exists():
-        pytest.skip("H001095 not in the real data")
+    # A departed member's vote file stays on disk, so the roster decides.
+    if real_service.get_member_detail("H001095") is None:
+        pytest.skip("H001095 is no longer in the roster")
     first = real_service.get_member_page("H001095")
     pages = [first] + [real_service.get_member_page("H001095", n) for n in range(2, first["record"]["pages"] + 1)]
     raw = {_key(r): r["vote"] for r in json.loads((REAL / "member_votes" / "H001095.json").read_text())["votes"]}

@@ -44,11 +44,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from app.render import parse_threshold, plain_question, question_class
+from app.render import current_congress, parse_threshold, plain_question, question_class
 from app.services.cache import CacheService
 from app.services.congress_api import CongressAPIClient
 from app.services.data_service import (
-    CURRENT_CONGRESS, _latest_official_summary, _parse_vote_date, roll_call_key, state_overview_payload,
+    _latest_official_summary, _parse_vote_date, roll_call_key, state_overview_payload,
 )
 from app.services.senate_votes import SenateVoteService
 
@@ -71,6 +71,7 @@ CONGRESSES = [
     (117, 1), (117, 2),
     (118, 1), (118, 2),
     (119, 1), (119, 2),
+    (120, 1), (120, 2),
 ]
 
 # Default states to sync — update this list when expanding coverage
@@ -440,10 +441,12 @@ async def sync_house_votes(client: CongressAPIClient, output_dir: Path, congress
 
 # Stored bill records are re-fetched too (F002). A record used to be fetched once, so its
 # laws, latestAction and summaries kept their first values and enacted bills never showed
-# "Became law". Every record from an earlier Congress was first fetched after that Congress
-# ended, so only current-Congress records can be stale.
+# "Became law". Only records of the current Congress and of one that ended in the last
+# BILL_REFRESH_PREVIOUS_DAYS can be stale: bills passed in a Congress's last weeks become law
+# after it ends. (Every record of the 118th and earlier was first fetched after its end.)
 BILL_REFRESH_CAP = 80   # re-fetches per run, most urgent first; new bills are not capped
-BILL_REFRESH_DAYS = 7   # the sweep re-checks a current-Congress bill with no law after a week
+BILL_REFRESH_DAYS = 7   # the sweep re-checks a refreshable bill with no law after a week
+BILL_REFRESH_PREVIOUS_DAYS = 90  # long enough for one full sweep of the 119th at the cap
 _LAW_TYPES = frozenset({"hr", "s", "hjres", "sjres"})  # simple and concurrent resolutions never become law
 _FINAL_TEXT_TYPES = frozenset({"Enrolled Bill", "Public Law"})
 
@@ -453,15 +456,16 @@ def _bill_key(bill: dict) -> str:
     return f"{bill.get('congress', 119)}-{str(bill.get('type', '')).lower()}-{bill.get('number', '')}"
 
 
-def _bill_refresh_rank(bill: dict, newest_vote: str, sweep_cutoff: str) -> tuple | None:
+def _bill_refresh_rank(bill: dict, newest_vote: str, sweep_cutoff: str, congresses: set[int]) -> tuple | None:
     """Sort key of a stored record that needs re-fetching (most urgent first), or None.
+    Only bills of `congresses` are re-fetched.
 
     Tier 0: a roll call on the bill is newer than its latestAction.
     Tier 1: a bill with no law has an enrolled or public-law text version.
     Tier 2, the sweep: no law, and last checked on or before sweep_cutoff, oldest first.
     "Checked" is fetchedDate (ClearVote's own stamp of the last fetch) or, on a record
     fetched before that stamp existed, Congress.gov's updateDate."""
-    if bill.get("congress") != CURRENT_CONGRESS:
+    if bill.get("congress") not in congresses:
         return None
     checked = str(bill.get("fetchedDate") or bill.get("updateDate") or "")[:10]
     action = str((bill.get("latestAction") or {}).get("actionDate") or "")[:10]
@@ -509,6 +513,9 @@ async def sync_bills_from_votes(client: CongressAPIClient, output_dir: Path, rat
     bills_path = output_dir / "bills.json"
     today = today or datetime.now(timezone.utc).date().isoformat()
     sweep_cutoff = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=BILL_REFRESH_DAYS)).date().isoformat()
+
+    day = datetime.fromisoformat(f"{today}T23:59:59+00:00")
+    refreshable = {current_congress(day), current_congress(day - timedelta(days=BILL_REFRESH_PREVIOUS_DAYS))}
 
     # Collect unique bill references as (congress, ref) tuples from both chambers,
     # and each bill's newest roll-call date
@@ -579,7 +586,7 @@ async def sync_bills_from_votes(client: CongressAPIClient, output_dir: Path, rat
     # Re-fetch stored records that may be stale, most urgent first, replacing each in place
     due = []
     for key, pos in existing_keys.items():
-        rank = _bill_refresh_rank(existing_bills[pos], newest_votes.get(key, ""), sweep_cutoff)
+        rank = _bill_refresh_rank(existing_bills[pos], newest_votes.get(key, ""), sweep_cutoff, refreshable)
         if rank is not None:
             due.append((rank, key))
     to_refresh = [key for _, key in sorted(due)][:max_refreshes]
@@ -1100,8 +1107,10 @@ async def sync_bill_arguments(
     return stats
 
 
-async def build_member_votes(output_dir: Path, anthropic_key: str | None = None) -> int:
-    """Cross-reference votes with members to build per-member voting records.
+async def build_member_votes(output_dir: Path, anthropic_key: str | None = None,
+                             now: datetime | None = None) -> int:
+    """Cross-reference votes with members to build per-member voting records. A member with
+    no votes yet is recorded in the current Congress (at `now`, default the clock).
 
     When anthropic_key is set, vote one-liners will be generated through
     the writer-grader loop (not yet implemented — currently uses _get_one_liner fallback).
@@ -1140,6 +1149,8 @@ async def build_member_votes(output_dir: Path, anthropic_key: str | None = None)
         except json.JSONDecodeError:
             print("  Warning: ai_summaries.json is malformed — using raw titles")
             ai_summaries = {}
+    # A withheld summary is treated exactly like a missing one (DataService.displayable_summary).
+    ai_summaries = {key: s for key, s in ai_summaries.items() if not s.get("needs_review")}
 
     def _iso_vote_date(raw: str) -> str:
         """Senate XML dates are display strings ("September 9, 2025,  06:46 PM")
@@ -1300,7 +1311,7 @@ async def build_member_votes(output_dir: Path, anthropic_key: str | None = None)
 
         record = {
             "member_id": bioguide_id,
-            "congresses": congresses_seen if congresses_seen else [119],
+            "congresses": congresses_seen or [current_congress(now or datetime.now(timezone.utc))],
             "stats": {
                 "total_votes": total,
                 "yea_count": yea,

@@ -22,7 +22,7 @@ PAGE_KEYS = {
 RC_KEYS = {
     "key", "chamber", "congress", "session", "vote_number", "date", "question", "plain",
     "class", "result", "counts", "threshold", "document", "seal", "outcome", "state_tallies",
-    "rendered", "members", "covered",
+    "rendered", "members", "covered", "current",
 }
 ROW_KEYS = {"first_name", "last_name", "state", "vote", "bioguide_id", "covered_id", "district"}
 
@@ -46,7 +46,7 @@ def _vote_file_reads(fn):
 def _member(bioguide, name, state, chamber, district=None):
     row = {"bioguideId": bioguide, "name": name, "stateCode": state, "state": state,
            "chamber": chamber, "partyName": "Democratic",
-           "terms": {"item": [{"chamber": chamber, "startYear": 2021}]}}
+           "terms": {"item": [{"chamber": chamber, "startYear": 2025}]}}
     if district is not None:
         row["district"] = district
     return row

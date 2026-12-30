@@ -236,7 +236,10 @@ def test_js_vocabulary_never_uses_the_banned_verbs():
 
 # --- cv-home rules under node (plan T2.3; spec §5.4, C-13) ---
 
+# Before the new district lines of January 2027: these scripts save Texas districts, which
+# site.js ignores after that (tests/test_congress_120.py covers both sides of the switch).
 _HOME_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 function memoryStorage() {
   const data = {};
   return { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = String(v); },
@@ -289,6 +292,7 @@ def test_cv_home_is_written_from_mine_and_only_for_covered_districts():
 
 
 _MINE_REFERRER_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 const data = {};
 const local = { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = String(v); },
                 removeItem: (k) => { delete data[k]; } };
@@ -350,6 +354,7 @@ def test_bill_slot_reuses_the_shared_builders_and_cv_home_rules():
 
 
 _SLOT_SCRIPT = r"""
+Date.now = () => Date.UTC(2026, 9, 22, 18);
 let focused = null;
 const created = [];
 class FakeNode {

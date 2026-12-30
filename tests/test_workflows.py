@@ -179,6 +179,24 @@ def test_ai_credentials_reach_only_the_steps_that_use_them():
     assert "          ANTHROPIC_API_KEY: ''\n" in body["Run AI generation (subscription)"]
 
 
+def test_ai_sync_runs_only_when_started_by_hand():
+    triggers = _code(_text("ai-sync.yml").split("\non:\n", 1)[1].split("\npermissions:\n", 1)[0])
+    assert "workflow_dispatch:" in triggers
+    assert "schedule" not in triggers and "cron" not in triggers
+
+
+def test_ai_sync_without_a_credential_fails_with_a_message(tmp_path):
+    """It used to end green in seconds, so a run that wrote nothing looked like a success."""
+    script = _script(dict(_steps(_text("ai-sync.yml")))["Check for credentials"])
+    output = tmp_path / "github_output"
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(output),
+           "ANTHROPIC_API_KEY": "", "CLAUDE_CODE_OAUTH_TOKEN": ""}
+    run = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
+    assert run.returncode == 1
+    assert run.stdout.startswith("::error::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY secret is set")
+    assert output.read_text() == "mode=none\n"   # the always() steps after it are skipped on this
+
+
 def test_claude_cli_is_pinned_to_an_exact_version():
     installs = re.findall(r"run: (npm .*)$", _text("ai-sync.yml"), re.M)
     assert len(installs) == 1
