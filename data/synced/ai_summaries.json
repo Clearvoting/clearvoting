@@ -22,7 +22,8 @@
         "Critics say the costs for building new military facilities and maintaining family housing add billions more to defense spending.",
         "Critics say this funds NATO Security Investment Program while domestic veterans services and social programs need more resources."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-23": {
     "one_liner": "Sanction foreign people who help the International Criminal Court prosecute Americans and allies",
@@ -179,7 +180,8 @@
         "Critics say the March 27, 2025 deadline gives committees too little time to write careful budget bills.",
         "Critics say the special rules that limit Senate debate would rush important budget decisions without enough review."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-1039": {
     "one_liner": "Require the VA to study and improve benefit notices sent to veterans",
@@ -3345,7 +3347,8 @@
         "Critics say the regional technology hubs would use taxpayer money to subsidize private companies that should fund their own research and development.",
         "Critics say extending the Manufacturing USA Program through 2026 continues government spending on programs that duplicate what private companies already do."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-s-1251": {
     "one_liner": "Create a USDA program to help farmers sell carbon credits",
@@ -4439,7 +4442,8 @@
         "Critics say using one month of existing GI Bill benefits for each month in this program reduces veterans' remaining education money for college degrees.",
         "Critics say the VA paying tuition costs to training companies for up to 8,000 veterans annually adds government spending without requiring job placement guarantees."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hr-1715": {
     "one_liner": "Direct federal agencies to research better weather forecasting using artificial intelligence",
@@ -7323,7 +7327,8 @@
         "Critics say letting agencies decide whether reports should be ended could eliminate important oversight that protects the public.",
         "Critics say making agencies list which congressional committees get reports puts bureaucrats in charge of deciding what Congress needs to know."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-s-3853": {
     "one_liner": "Expand compensation for people who got sick from government radiation exposure",
@@ -8370,7 +8375,8 @@
         "Critics say stopping the SEC from limiting these fund sales removes important protections for ordinary investors.",
         "Critics say this allows funds to put investor money into less regulated private investments without proper oversight."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-3400": {
     "one_liner": "Let VA doctors work in US territories for up to one year",
@@ -9326,7 +9332,8 @@
         "Critics say raising loan limits for apartment owners and income limits for housing grants will cost taxpayers more money without clear limits on spending.",
         "Critics say removing the requirement for permanent frames on mobile homes could make them less safe during storms and other disasters."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-6504": {
     "one_liner": "Extend duty-free rules for clothing imports from Haiti through 2028",
@@ -9351,7 +9358,8 @@
         "Critics say the refund provision will cost the US Treasury money by returning duties already collected on Haiti imports since September 30, 2025.",
         "Critics say extending preferential treatment through 2028 gives Haiti an unfair advantage over other countries that must pay full import duties."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-6500": {
     "one_liner": "Extend no-tax imports from 32 African countries through 2028",
@@ -9534,7 +9542,8 @@
         "Critics say removing the requirement for VA counselors to provide campus services could mean veterans get help from people without specialized VA training.",
         "Critics say veterans might receive incorrect information about VA benefits if non-VA staff provide counseling services on college campuses."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-1009": {
     "one_liner": "Sets House rules to allow votes on pregnancy center funding, college pregnancy resources, and Minnesota land issues",
@@ -10788,7 +10797,8 @@
         "Critics say the bill ends the government's authority to approve or deny natural gas import deals on a case-by-case basis, eliminating a check that screens whether foreign suppliers could create supply risks if those sources were disrupted.",
         "Critics say removing both the export and import approval rules at the same time takes away all federal oversight of cross-border natural gas trade, with no remaining process to assess the effect on domestic energy prices."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hr-839": {
     "one_liner": "Require U.S. officials to push China to be more open about currency policies",
@@ -10835,7 +10845,8 @@
         "Critics say ending the Greenhouse Gas Reduction Fund cuts off financial and technical help that states and nonprofits relied on to run local projects that reduce greenhouse gas emissions.",
         "Critics say communities \u2014 especially those that depended on this federal assistance \u2014 will lose access to both the money and the technical support needed to carry out emission-reduction work."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hconres-58": {
     "one_liner": "Denounce socialism and oppose socialist policies in the United States",
@@ -12088,7 +12099,8 @@
         "Critics say creating the Sustainable Finance Advisory Committee and tasking the SEC (the agency that oversees stock markets) with steering capital toward certain types of investments goes beyond the SEC's core mission of protecting investors and keeping markets fair.",
         "Critics say the bill does not define clear standards for what counts as an 'environmentally sustainable investment,' which could lead to inconsistent reporting across companies and make the data hard to compare."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-1155": {
     "one_liner": "Block imports from a Chinese region and sanction those using forced labor there",
@@ -14236,7 +14248,8 @@
         "Critics say some spending rules in the bill would remove limits on how federal health dollars can be used, including restrictions tied to abortion-related services that have been in place for decades.",
         "Critics say paying for Medicare, Medicaid, and Social Security Administration operations without any reforms allows the cost of those programs to keep growing and adds to the federal deficit."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-485": {
     "one_liner": "Renew and expand federal child abuse prevention programs through 2027",
@@ -14470,7 +14483,8 @@
         "Critics say extending the deadline to December 30, 2022 keeps funds open longer than other government groups are allowed, which some argue creates unequal treatment compared to states and cities that had earlier cutoff dates.",
         "Critics say allowing more time to spend Coronavirus Relief Fund money past the original December 31, 2021 deadline makes it harder to track whether the spending is still tied to actual COVID-19 pandemic needs."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-5221": {
     "one_liner": "Require more federal health agencies to meet with urban Native American groups",
@@ -14895,7 +14909,8 @@
         "Critics say creating the Pisgah East and Pisgah West wilderness areas depends on all current non-conforming uses stopping first, which could create long delays and legal disputes over when those uses have fully ended.",
         "Critics say requiring a Defense Department study on how Western wilderness expansion affects military aviation training suggests the bill could limit where the military trains, which may hurt readiness before the study is even complete."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-842": {
     "one_liner": "Expand union and worker protections under federal labor law",
@@ -19391,7 +19406,8 @@
         "Critics say accrediting groups use broad standards to check education quality, and limiting them to only Congress-approved rules could make it harder to catch low-quality programs before students enroll.",
         "Critics say the bill's rule against requiring colleges to avoid treating people differently by race or sex could conflict with existing federal civil rights laws that schools are already required to follow."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hr-1516": {
     "one_liner": "Cut DHS funding to colleges with ties to Chinese government programs",
@@ -19442,7 +19458,8 @@
         "Critics say requiring managers to prove two options are financially equal before using other factors sets a nearly impossible standard, making the tie-breaker exception unusable in practice.",
         "Critics say the bill limits how plan managers can respond to risks like stranded fossil fuel assets or governance failures, which can have real financial consequences for retirees."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hr-7152": {
     "one_liner": "Create a registry of Korean American families separated from relatives in North Korea",
@@ -20423,7 +20440,8 @@
         "Critics say requiring the Federal Reserve to report on plans to close racial and ethnic employment gaps could conflict with how it currently sets interest rates and manages the money supply.",
         "Critics say the bill does not define what counts as success in closing racial gaps, which makes it hard to measure whether the Federal Reserve's required reports and plans are working."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-2499": {
     "one_liner": "Give federal firefighters workers' compensation for job-related illnesses",
@@ -20501,7 +20519,8 @@
         "Critics say the original Restaurant Revitalization Fund had problems with fraud and mismanagement, and sending another $60 billion through the same program could repeat those issues.",
         "Critics say the bill focuses only on restaurants and food businesses, leaving out other hard-hit small businesses like retail shops and service providers that faced similar COVID-19 losses."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-3344": {
     "one_liner": "Help Central and Eastern European countries secure their phone and internet networks",
@@ -20650,7 +20669,8 @@
         "Critics say the changes to how money is divided among states, tribes, and territories could shift funding away from areas with the highest poverty rates.",
         "Critics say the updated rules on administration and measurement add new reporting requirements that smaller community agencies may struggle to meet."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-5914": {
     "one_liner": "Move a senior fraud protection grant program to a new agency and extend it to 2028",
@@ -21430,7 +21450,8 @@
         "Critics say giving one new office the authority to bring civil and administrative actions against packers \u2014 separate from the DOJ \u2014 could lead to duplicate investigations that create legal confusion for companies and slow down the process.",
         "Critics say the bill does not set a budget limit or staff cap for the new office, which means Congress has no clear control over how much the office will spend on lawyers, experts, and legal actions."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-7670": {
     "one_liner": "Require the Small Business Administration to report on contracts given to women-owned small businesses",
@@ -22143,7 +22164,8 @@
         "Critics say the 30-day waiver limit gives the President very little room to manage diplomatic talks with China, since any pause expires quickly and requires a public certification that could complicate negotiations.",
         "Critics say requiring China to meet all four conditions at once \u2014 on Uyghurs, Taiwan, Hong Kong, and IP theft \u2014 before any sanctions are lifted makes it nearly impossible to reward partial progress on any single issue."
       ]
-    }
+    },
+    "needs_review": true
   },
   "118-hr-4790": {
     "one_liner": "Limit what information public companies must share with investors",
@@ -23134,7 +23156,8 @@
         "Critics say adding three months of free health coverage, raising the readjustment payment, and increasing the pay rate used to calculate workers compensation claims all raise program costs, but the bill does not include specific dollar figures or spending caps to limit those increases.",
         "Critics say reauthorizing Peace Corps funding through September 2025 without requiring measurable performance goals means Congress is committing federal dollars without clear proof the program is meeting its stated mission."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-1066": {
     "one_liner": "Set the federal government's share of wildfire aid at 75% or more",
@@ -23471,7 +23494,8 @@
         "Critics say removing location rules means Medicare pays for telehealth visits from anywhere, which could increase total Medicare spending without a clear cap on new costs.",
         "Critics say audio-only visits for general and mental health care may lead to missed diagnoses that an in-person or video exam would have caught, raising safety concerns for patients."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-4118": {
     "one_liner": "Create federal grants and new offices to reduce violence in communities with high homicide rates",
@@ -23522,7 +23546,8 @@
         "Critics say the automatic yearly increase tied to the Consumer Price Index means companies cannot know their exact fee when planning a merger years in advance, making deal finances harder to predict.",
         "Critics say setting fees through automatic yearly adjustments removes Congress from the process of deciding how much companies must pay, a decision they argue should require a vote each time fees go up."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-4404": {
     "one_liner": "Add a section of the Kissimmee River in Florida to the national protected rivers list",
@@ -23926,7 +23951,8 @@
         "Critics say the bill does not set a minimum amount of grant money each department must receive, so smaller or less connected governments may end up with little to no funding.",
         "Critics say there are no clear rules in the bill requiring departments to show results, so there is no way to know if the money for training or cameras actually changes how officers behave."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-6493": {
     "one_liner": "Extend and expand college drug and alcohol prevention programs through 2028",
@@ -24336,7 +24362,8 @@
         "Critics say the Fair Housing and Equal Opportunity office gets funding but the bill's spending restrictions place no time limit on resolving discrimination complaints, leaving renters and home buyers who filed cases waiting for years with no required deadline.",
         "Critics say funding Amtrak's inspector general on a separate line from the Department of Transportation's own inspector general creates an oversight gap \u2014 spending that crosses both agencies can fall between the two offices with neither one fully accountable."
       ]
-    }
+    },
+    "needs_review": true
   },
   "117-hr-8373": {
     "one_liner": "Protect the legal right to access and provide contraception",
@@ -25267,7 +25294,8 @@
         "Critics say the December 31, 2031 deadline gives aircraft operators more than five years to install ADS-B In equipment, which they argue is too slow a response given recent close-call and collision incidents in busy airspace.",
         "Critics say the bill does not set specific time limits for how long supervisory air traffic controllers can work at their post \u2014 it only tells the FAA to create those limits \u2014 leaving the key safety details undefined."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-1156": {
     "one_liner": "Express support for tax policies that help working families",
@@ -26317,7 +26345,8 @@
         "Critics say the law applies to all public elementary and middle school students, affecting children as young as kindergarten age, and removes the ability of school staff to use a student's preferred name or pronouns without first going through a formal consent process.",
         "Critics say schools that serve low-income communities depend heavily on federal education funds, and the threat of losing that funding could pressure those schools to act against the needs of individual students."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hr-1993": {
     "one_liner": "Create a coin marking the 25th anniversary of the September 11 attacks",
@@ -26689,7 +26718,8 @@
         "Critics say the law does not define what counts as 'failing to comply substantially,' which means states may not know exactly what behavior triggers the mandatory funding cutoff.",
         "Critics say removing the federal government's ability to choose a smaller penalty forces a one-size-fits-all response that does not account for the size or cause of a state's violation."
       ]
-    }
+    },
+    "needs_review": true
   },
   "119-hres-1336": {
     "one_liner": "Let the House vote on a budget bill the same day it is proposed",
@@ -32655,7 +32685,8 @@
       "Healthcare",
       "Cost of Living"
     ],
-    "direction": "in_favor"
+    "direction": "in_favor",
+    "needs_review": true
   },
   "119-hr-5371": {
     "one_liner": "Reopen the government after a shutdown and fully fund veterans and agriculture through 2026",
@@ -35833,7 +35864,8 @@
       "Veterans & Military",
       "Healthcare"
     ],
-    "direction": "in_favor"
+    "direction": "in_favor",
+    "needs_review": true
   },
   "119-hr-8897": {
     "one_liner": "Test a new airport security lane for adults traveling with young children",

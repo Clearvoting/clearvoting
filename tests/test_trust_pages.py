@@ -151,7 +151,7 @@ def test_methodology_coverage_and_ai_sections():
             "January 2021 in the House or Senate.") in out
     assert "the 1,469 Senate votes on nominations since January 2021 aren't included yet." in out
     assert ("1,435 of 1,610 bills have a plain-English summary. 60 have none yet, and 115 summaries "
-            "are withheld because they did not pass our accuracy checks; those bills show "
+            "are withheld until they pass our accuracy checks; those bills show "
             "their official title. Plain-English summaries were last updated July 7, 2026.") in out
     assert "1,200 summaries were spot-checked by a second AI review." in out
     assert "Member summaries are withdrawn until they can be rewritten without stance labels." in out

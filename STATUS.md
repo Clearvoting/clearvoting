@@ -5,7 +5,7 @@
 **URL:** ClearVoting.org
 **Elevated:** Co-primary project (Mar 2026) based on LinkedIn traction
 
-## CURRENT STATE (2026-12-31) — read this first
+## CURRENT STATE (2027-01-01) — read this first
 
 **Live.** The September 2026 redesign was merged on October 22, 2026 (PR #34) and has been live since October 23. `main`
 deploys to Render on every push. The weekly data sync runs on Saturdays and has lately finished anywhere between 10 AM and
@@ -20,7 +20,7 @@ Eastern on Sunday, January 3, 2027:
 - Eight plain-English summaries of replaced bill text are withheld, with an entry under Corrections on the methodology page.
 - A withheld summary now says it was withheld, on the bill page and in every list. Bills that never had one keep their wording.
 - Five bills say when their text was replaced (S. 1383, S. 1318, H.R. 4521, H.R. 7147, H.R. 6500). The titles of S. 1383 and
-  S. 1318 end in "(text later replaced)".
+  S. 1318 say so too.
 - A saved California, Florida or Texas district is deleted on the reader's next visit after the switch.
 - The AI job runs by hand only, and fails if no credential is set.
 
@@ -35,13 +35,36 @@ Eastern on Sunday, January 3, 2027:
 - A test now fails if a shown summary opens with "Congress voted...", "Congress used..." and the like about a bill both
   chambers did not pass.
 
+**Live since January 1, 2027: `replaced-texts`.** In December the Senate replaced the text of four bills, after our summaries were
+written. The home page named the newest vote after the old text. Found on January 1 by a review:
+- Thirty-two more summaries are withheld. Thirty-one described an earlier version of the bill than the last one Congress voted on
+  (the corrections log on /methodology lists them), and H.Res. 1009 (118th) is a debate rule.
+- Seven more bills say on their page when the text was replaced, or added to (S. 1353). Which votes came before the change is
+  worked out from the votes on the page (`text_replaced_note` in `app/render.py`).
+- About 460 bill pages now say that Congress.gov's own summary describes the bill before a chamber passed or changed it.
+- Five more titles carry a mark in lists, in front of the name (`TITLE_MARKS`, seven in all): four because some votes beside them were on another
+  text, and S. 1353 because its name covers only one part of the bill. The mark on S. 1383 now names the SAVE America Act.
+- When a chamber accepted the other chamber's changes and added more, the vote's sentence now says so (eleven votes).
+- A summary is withheld by itself once Congress.gov lists a text that a chamber passed ("Engrossed ...") after the one the
+  summary was written from, or while the sync has not been able to list a bill's newest text. A new summary names the day of
+  its text (`text_date`); the ones without it count as written on October 30, 2026. After reading a passed text that leaves
+  the summary true, add the bill and the text's date to `CHECKED_AMENDMENTS` in `app/services/data_service.py`.
+- The rule misses a change Congress.gov does not list (S. 1353): add that bill to `TEXT_REPLACED`, which counts too.
+- Thirty of the 32 are left over from before July 2, 2026. Until then the AI writer was given the first official description of a
+  bill, the introduced version. That was fixed (#25) and the laws were redone on July 7 (#27), but not the bills that did not
+  become law.
+
 **Next.** Until a data sync runs after January 3, the site lists the members of the 119th Congress, with the date of that
 list. The first scheduled sync is Saturday, January 9. To update sooner, run the weekly sync by hand once Congress.gov lists
 the new members. If it fails at "Sync members", that list was still incomplete: the site keeps the old one, and the sync can
 be run again. The January 2 sync makes one very large data commit (about 95,000 lines), which is expected.
 
 **Not done yet.**
-- New summaries for the 25 bills withheld in these two updates (needs an AI run). Two more have lines that are out of date:
+- Compare the summaries still shown with the text Congress last voted on. Of the 1,472, 1,134 have the words they had before the
+  July 2 fix. For this update they were only screened. A full reading began the same day and is finding more wrong ones.
+- Five older laws have the opposite problem: the headline of the final law also stands over earlier votes on a different text
+  (H.R. 1437, 4346, 6833 and 7776, and S. 2938, all 117th).
+- New summaries for the 57 bills withheld in these three updates (needs an AI run; the AI job skips a bill that already has one). Two more have lines that are out of date:
   H.Res. 24 and H.Res. 1512 of the 117th. S.J.Res. 82 and S.J.Res. 84 (119th) say a rule no longer applies, though neither
   took effect.
 - Four concurrent resolutions that both chambers adopted name only the chamber that took a roll call (S.Con.Res. 5 and 14 of

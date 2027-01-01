@@ -15,7 +15,7 @@ REAL = Path(__file__).resolve().parent.parent / "data" / "synced"
 
 PAGE_KEYS = {
     "bill_id", "congress", "bill_type", "number", "title", "has_summary", "summary_withheld", "one_liner",
-    "provisions", "official_summary", "official_first_paragraph", "status", "head", "roll_calls",
+    "provisions", "official_summary", "official_summary_date", "official_summary_before", "official_first_paragraph", "status", "head", "roll_calls",
     "sponsor", "sponsor_covered", "cosponsors_count", "policy_area", "introduced_date", "laws",
     "legislation_url", "adopted",
 }

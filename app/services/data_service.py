@@ -35,6 +35,13 @@ def roll_call_key(chamber, congress, session, vote_number) -> str:
     return f"{str(chamber).strip().lower()}/{int(congress)}_{int(session)}_{int(vote_number):05d}"
 
 
+# The day the summaries without a `text_date` of their own were written. sync.py gives a new one the day
+# of the text it was written from ('' when it can't tell).
+SUMMARIES_WRITTEN = "2026-10-30"
+# Bill -> the day of a passed text that was read against the summary, which still holds. H.R. 3937: the Senate
+# only added where the money from the land sale goes.
+CHECKED_AMENDMENTS = {"119-hr-3937": "2026-12-18"}
+
 # §3.2: five digits, optionally followed by a ZIP+4 suffix; surrounding spaces are ignored.
 # ASCII digits and fullmatch (F044): \d also takes other scripts' digits, and '$' a trailing newline.
 ZIP_INPUT_RE = re.compile(r"^\s*([0-9]{5})(?:[-\s]?[0-9]{4})?\s*\Z")
@@ -49,18 +56,54 @@ def normalize_zip(raw: str | None) -> str | None:
     return match.group(1) if match else None
 
 
-def _latest_official_summary(bill: dict) -> str:
+def _official_summary_entry(bill: dict) -> dict:
     """Congress.gov orders summaries oldest-first, so [0] is the introduced
     version — which can describe provisions that never became law (e.g. the
     IRA's introduced summary is Build Back Better). Prefer the Public Law
     summary; otherwise the newest by actionDate."""
     summaries = bill.get("summaries")
     if not isinstance(summaries, list) or not summaries:
-        return ""
+        return {}
     law = [s for s in summaries if "public law" in (s.get("actionDesc") or "").lower()]
-    pool = law or summaries
-    best = max(pool, key=lambda s: s.get("actionDate") or "")
-    return best.get("text", "") or ""
+    return max(law or summaries, key=lambda s: s.get("actionDate") or "")
+
+
+def _text_versions(bill: dict) -> list[dict]:
+    """Congress.gov's list of the bill's texts; [] while the record has only a {count, url} reference to it."""
+    versions = bill.get("textVersions")
+    return [v for v in versions if isinstance(v, dict)] if isinstance(versions, list) else []
+
+
+def _text_changed_date(bill: dict, bill_id: str) -> str:
+    """The newest day a chamber is known to have changed the other chamber's bill: an "Engrossed Amendment" in
+    Congress.gov's list of texts, or a change recorded by hand in render.TEXT_REPLACED, since Congress.gov
+    does not list every one. '' without either. A chamber that changes its own bill before passing it leaves
+    no such text."""
+    days = [str(v.get("date") or "")[:10] for v in _text_versions(bill)
+            if str(v.get("type") or "").startswith("Engrossed Amendment")]
+    return max([*days, (render.TEXT_REPLACED.get(bill_id) or ("",))[0] or ""])
+
+
+def _official_summary_before(bill: dict, bill_id: str) -> str | None:
+    """What happened after the version the official summary describes: "the text changed", "the House passed
+    it" or None. Congress.gov can take months to summarize a new text, or never do it. A chamber can also
+    change its own bill when it passes it, and no list says whether it did."""
+    entry = _official_summary_entry(bill)
+    day = str(entry.get("actionDate") or "")[:10]
+    if not day or str(entry.get("actionDesc") or "").startswith("Other Summary Version"):
+        return None     # the second is Congress.gov's summary of a draft: of the new text, not of an old one
+    if day < _text_changed_date(bill, bill_id):
+        return "the text changed"
+    if str(entry.get("actionDesc") or "").startswith(("Introduced", "Reported")):
+        for version in _text_versions(bill):
+            chamber = {"Engrossed in House": "House", "Engrossed in Senate": "Senate"}.get(version.get("type"))
+            if chamber and day < str(version.get("date") or "")[:10]:
+                return f"the {chamber} passed it"
+    return None
+
+
+def _latest_official_summary(bill: dict) -> str:
+    return _official_summary_entry(bill).get("text", "") or ""
 
 
 _STATE_CODE_RE = re.compile(r"[A-Z]{2}")
@@ -491,13 +534,17 @@ class DataService:
         self._members = self._read_json("members.json").get("members", [])
         self._bills = self._read_json("bills.json").get("bills", [])
         for bill in self._bills:   # in memory only: bills.json keeps Congress.gov's title
-            if bill.get("title") and bill["title"] == render.REPLACED_TITLES.get(self._bill_id_of(bill)):
-                bill["title"] += render.REPLACED_TITLE_SUFFIX
+            listed, mark = render.TITLE_MARKS.get(self._bill_id_of(bill), (None, ""))
+            if listed and bill.get("title") == listed:
+                bill["title"] = f"{mark} {listed}"
         if not self._members:
             logger.error("Loaded 0 members from %s — site will serve empty member data", self.data_dir / "members.json")
         if not self._bills:
             logger.error("Loaded 0 bills from %s — site will serve empty bill data", self.data_dir / "bills.json")
         self._ai_summaries = self._read_json("ai_summaries.json")
+        self._outdated_summaries = {bill_id for bill in self._bills
+                                    if (bill_id := self._bill_id_of(bill)) in self._ai_summaries
+                                    and self._amended_since_summary(bill, bill_id)}
         self._member_summaries = self._read_optional_json("member_summaries.json")
         self._donations = self._read_optional_json("donations.json")
         self._audit_grades = self._read_optional_json("audit_grades.json")
@@ -669,16 +716,32 @@ class DataService:
         }
 
     def displayable_summary(self, bill_id: str) -> dict | None:
-        """The AI summary a reader may see (§2.5 C): it exists and needs_review is not true.
+        """The AI summary a reader may see (§2.5 C): it exists, needs_review is not true, and no
+        chamber has amended the bill since it was written (_amended_since_summary).
         A withheld summary's text is as absent as a missing one's on every surface; only the
         label tells them apart (summary_withheld)."""
-        summary = self._ai_summaries.get(str(bill_id or "").lower())
-        if not summary or summary.get("needs_review"):
+        key = str(bill_id or "").lower()
+        summary = self._ai_summaries.get(key)
+        if not summary or summary.get("needs_review") or key in self._outdated_summaries:
             return None
         return summary
 
+    def _amended_since_summary(self, bill: dict, bill_id: str) -> bool:
+        """A chamber passed a text ("Engrossed ...") newer than the one the summary describes. It can
+        differ from the earlier text in anything but the bill number, so the summary waits for a new
+        one or for a person, who adds the bill to CHECKED_AMENDMENTS. It also waits while the list of
+        texts is only a {count, url} reference: the sync leaves one when it could not list a new text."""
+        versions = bill.get("textVersions")
+        if isinstance(versions, dict) and versions.get("count"):
+            return True
+        passed = max([_text_changed_date(bill, bill_id), *(
+            str(v.get("date") or "")[:10] for v in _text_versions(bill) if str(v.get("type") or "").startswith("Engrossed"))])
+        # A text_date of '' means the sync could not date what the writer read, so any passed text is newer.
+        written = str((self._ai_summaries.get(bill_id) or {}).get("text_date", SUMMARIES_WRITTEN) or "")
+        return passed > max(written, CHECKED_AMENDMENTS.get(bill_id, ""))
+
     def summary_withheld(self, bill_id: str) -> bool:
-        """A summary was written for this bill and is not shown (needs_review)."""
+        """A summary was written for this bill and is not shown (displayable_summary says why)."""
         return str(bill_id or "").lower() in self._ai_summaries and not self.displayable_summary(bill_id)
 
     def seat_up_2026(self, member: dict, state_code: str | None = None) -> str | None:
@@ -839,7 +902,7 @@ class DataService:
                 "congress": bill.get("congress"),
                 "type": parsed[0],
                 "number": parsed[1],
-                "title": bill.get("title", ""),
+                "title": render.title_beside_vote(bill.get("title") or "", bill_id, date_iso),
             },
             "one_liner": one_liner,
             "has_summary": one_liner is not None,
@@ -1304,6 +1367,8 @@ class DataService:
             "one_liner": (summary.get("one_liner") or None) if has_summary else None,
             "provisions": list(summary.get("provisions") or []) if has_summary else [],
             "official_summary": official,
+            "official_summary_date": _official_summary_entry(bill).get("actionDate"),
+            "official_summary_before": _official_summary_before(bill, bill_id),
             "official_first_paragraph": first_paragraph_text(official) if official else None,
             "status": self._bill_status_for(bill, bill_id),
             "adopted": self._adopted(bill),

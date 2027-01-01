@@ -338,7 +338,10 @@ function outcomeSentence(rc, chamber) {
         if (outcome === 'passed') {
             let verb = 'passed it';
             if (isAdoptRow(row)) verb = 'adopted it';
-            else if (row.plain === PLAIN_CONCUR) verb = `accepted the ${otherChamber(chamber)}'s changes`;
+            else if (row.plain === PLAIN_CONCUR) {
+                verb = `accepted the ${otherChamber(chamber)}'s changes`;
+                if (/\bwith\b.*\b(amendment|amdt)\b/i.test(String(rc.question || ''))) verb += ' with further changes';
+            }
             return `The ${ch} ${verb}, ${yeas} to ${nays}, on ${when}.`;
         }
         const need = NEEDED_SENTENCE[threshold] ? `; ${NEEDED_SENTENCE[threshold]}` : '';

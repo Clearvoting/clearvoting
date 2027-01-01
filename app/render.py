@@ -309,6 +309,8 @@ def outcome_sentence(rc: dict, chamber: str | None) -> str | None:
                 verb = "adopted it"
             elif row["id"] == "concur":
                 verb = f"accepted the {_other_chamber(chamber)}'s changes"
+                if re.search(r"\bwith\b.*\b(amendment|amdt)\b", str(rc.get("question") or ""), re.I):
+                    verb += " with further changes"
             else:
                 verb = "passed it"
             return f"The {ch} {verb}, {yeas} to {nays}, on {when}."
@@ -1207,7 +1209,8 @@ def _latest_vote_fields(latest: dict | None, ds) -> dict | None:
         **latest,
         "bill_code": code,
         "bill_url": f"/bill?congress={congress}&type={quote(bill_type)}&number={number}",
-        "headline": one_liner or _bill_title(ds, congress, bill_type, number) or code,
+        "headline": (one_liner or title_beside_vote(_bill_title(ds, congress, bill_type, number),
+                                                    str(latest["bill_id"]), date) or code),
         "displayable": bool(one_liner),
         "seal": "" if one_liner else no_summary_label(ds.summary_withheld(latest["bill_id"])),
         "chip": chip["text"],
@@ -1684,7 +1687,7 @@ def _methodology_ai(counts: dict, rules: dict) -> str:
         + "</ol>"
         f"<p>{_trust_count(counts['shown'])} of {_trust_count(counts['bills'])} bills have a "
         f"plain-English summary. {_trust_count(counts['missing'])} have none yet, and "
-        f"{_trust_count(counts['withheld'])} summaries are withheld because they did not pass our "
+        f"{_trust_count(counts['withheld'])} summaries are withheld until they pass our "
         f"accuracy checks; those bills show their official title.{updated_txt}</p>"
         f"<p>{_trust_count(counts['audited'])} summaries were spot-checked by a second AI review.</p>"
         "<p>Member summaries are withdrawn until they can be rewritten without stance labels.</p>"
@@ -2525,43 +2528,106 @@ def _head_outcome(head: dict) -> str:
     return "The latest recorded vote: " + sentence[:1].lower() + sentence[1:]
 
 
-# Bills whose whole text was replaced on the floor while their Congress.gov page kept its number
-# and, for some of them, a name from another version. Facts from the Congress.gov summaries, text versions and
-# roll calls in bills.json and votes/. The sentence stands under the title and is the page's
-# share description.
+# Bills whose text was replaced on the floor (S. 1353: added to) while their Congress.gov page kept its number and,
+# for some of them, a name from another version: the day of the change, and what happened. Facts from the
+# Congress.gov summaries, text versions and roll calls in bills.json and votes/, and from the texts on congress.gov.
+# text_replaced_note adds which of the page's votes came before the change.
 TEXT_REPLACED = {
-    "119-s-1383": "The House replaced this bill's text before its vote on February 11, 2026. The version it "
-                  "passed is the Safeguard American Voter Eligibility Act, or SAVE America Act. Every vote on "
-                  "this page came after that change.",
-    "119-s-1318": "The House replaced this bill's text before its vote on April 29, 2026. The version it passed "
-                  "is the Foreign Intelligence Accountability Act and the Anti-CBDC Surveillance State Act. "
-                  "Every vote on this page came after that change.",
-    # The two votes on each side of the change are on the page; the August 7 vote on the substitute
-    # (Senate roll call 226) shows the text was still the House's on August 3.
-    "119-hr-6500": "The Senate replaced this bill's text before its vote on August 8, 2026. The version it "
-                   "passed is the Continuing Appropriations and Extensions Act, 2027. The votes on January 12 "
-                   "and August 3, 2026 came before that change. The votes on August 8 and September 1, 2026 "
-                   "came after it.",
-    "119-hr-7147": "The Senate replaced this bill's text on March 27, 2026. The version it passed is the "
-                   "Homeland Security and Further Additional Continuing Appropriations Act, 2026. Every vote "
-                   "on this page came before that change.",
-    "117-hr-4521": "Congress.gov lists this bill as the Strategic Competition Act of 2021. Its text was "
-                   "replaced twice. The House passed it on February 4, 2022 as the America "
-                   "COMPETES Act of 2022. The Senate passed a different version on March 28, 2022 as the United "
-                   "States Innovation and Competition Act of 2021.",
+    "119-s-1383": ("2026-02-11", "The House replaced this bill's text before its vote on February 11, 2026. The version "
+                                 "it passed is the Safeguard American Voter Eligibility Act, or SAVE America Act."),
+    "119-s-1318": ("2026-04-29", "The House replaced this bill's text before its vote on April 29, 2026. The version it "
+                                 "passed is the Foreign Intelligence Accountability Act and the Anti-CBDC Surveillance "
+                                 "State Act."),
+    # The August 7 vote on the substitute (Senate roll call 226) shows the text was still the House's on August 3.
+    "119-hr-6500": ("2026-08-08", "The Senate replaced this bill's text before its vote on August 8, 2026. The version it "
+                                  "passed is the Continuing Appropriations and Extensions Act, 2027."),
+    "119-hr-7147": ("2026-03-27", "The Senate replaced this bill's text on March 27, 2026. The version it passed is the "
+                                  "Homeland Security and Further Additional Continuing Appropriations Act, 2026."),
+    # Senate roll calls 479 (the new text), 480 (passage) and 481 (the legislative branch), in that order.
+    "119-hr-3944": ("2025-08-01", "On August 1, 2025, after passing this bill, the Senate added funding for the "
+                                  "legislative branch in a separate vote, 81 to 15. Before passing it, the Senate had "
+                                  "replaced the text to fund agriculture as well."),
+    "119-hr-6504": ("2026-12-11", "The Senate replaced this bill's text on December 11, 2026. It is now about exempting "
+                                  "relief payments after two Texas wildfires from federal income tax. The House's "
+                                  "earlier text was about duty-free imports from Haiti."),
+    "119-hr-6703": ("2026-12-15", "The Senate replaced this bill's text on December 15, 2026. The version it passed is the "
+                                  "America the Beautiful Act, about national parks and public lands. The House accepted "
+                                  "that version with changes the next day, in its vote on H.Res. 1704. The House's "
+                                  "earlier text was about health insurance."),
+    "119-hr-7613": ("2026-12-10", "The Senate replaced this bill's text on December 10, 2026. The version it passed is the "
+                                  "ROTOR Act."),
+    "119-hr-9237": ("2026-12-11", "The Senate replaced this bill's text on December 11, 2026."),
+    "119-s-1353": ("2026-12-16", "The House added an extension of FISA Title VII, which includes Section 702 surveillance, "
+                                 "to this bill before its vote on December 16, 2026."),
+    # Both of its votes were on the motion that put the new text in, so "came after that change" would not be true.
+    "118-s-2073": (None, "The Senate replaced this bill's text in July 2024. The new text is the Kids Online Safety and "
+                         "Privacy Act, and both votes on this page were on it. The earlier text was about agency reports."),
+    # Replaced twice, so no one day divides its votes.
+    "117-hr-4521": (None, "Congress.gov lists this bill as the Strategic Competition Act of 2021. Its text was "
+                          "replaced twice. The House passed it on February 4, 2022 as the America "
+                          "COMPETES Act of 2022. The Senate passed a different version on March 28, 2022 as the United "
+                          "States Innovation and Competition Act of 2021."),
 }
-# Bills still listed under the name of the replaced text. DataService adds the suffix to exactly
-# these titles at load, so member pages and lists do not show the old name alone.
-REPLACED_TITLES = {
-    "119-s-1383": "Veterans Accessibility Advisory Committee Act of 2025",
-    "119-s-1318": "Fallen Servicemembers Religious Heritage Restoration Act",
+
+
+def _day_list(days: list[str]) -> str:
+    """'January 12 and August 3, 2026' from ISO days; the year once when they share it."""
+    words = [format_date(day) for day in days]
+    if len({day[:4] for day in days}) == 1:
+        words = [word.rsplit(",", 1)[0] for word in words[:-1]] + words[-1:]
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + f" and {words[-1]}"
+
+
+def text_replaced_note(page: dict) -> str:
+    """What happened to the bill's text, and which votes on the page came before it. Every roll call is on
+    the page, so the votes are read from it: a later one never makes the sentence false."""
+    changed, facts = TEXT_REPLACED[page["bill_id"]]
+    days = sorted({str(rc.get("date") or "")[:10] for rc in page.get("roll_calls") or []} - {""})
+    if not changed or not days:
+        return facts
+    before, after = [d for d in days if d < changed], [d for d in days if d >= changed]
+    if not before or not after:
+        return f"{facts} Every vote on this page came {'before' if before else 'after'} that change."
+    sides = [f"The vote{'s' if len(side) > 1 else ''} on {_day_list(side)} came {word}"
+             for side, word in ((before, "before that change."), (after, "after it."))]
+    return " ".join([facts, *sides])
+
+
+# Bills whose listed name misleads beside their votes: the name of a text that was replaced, the name of the new
+# text beside votes on the old one, or the name of one part. (listed title, mark). DataService puts the mark in
+# front of exactly these titles at load, because lists cut long names. The bill page has TEXT_REPLACED's note.
+TITLE_MARKS = {
+    "119-s-1383": ("Veterans Accessibility Advisory Committee Act of 2025",
+                   "(text later replaced by the SAVE America Act)"),
+    "119-s-1318": ("Fallen Servicemembers Religious Heritage Restoration Act", "(text later replaced)"),
+    "119-hr-3944": ("Military Construction and Veterans Affairs, Agriculture, and Legislative Branch Appropriations Act, "
+                    "2026", "(text replaced in August 2025)"),
+    "119-hr-6504": ("An act to treat amounts received as a result of the Texas Smokehouse Creek Fire and the Texas Windy "
+                    "Deuce Fire as qualified wildfire relief payments.", "(text replaced in December 2026)"),
+    "119-hr-6703": ("America the Beautiful Act", "(text replaced in December 2026)"),
+    "119-hr-7613": ("ROTOR Act", "(text replaced in December 2026)"),
+    "119-s-1353": ("A bill to extend the authority for modifications to the Second Division Memorial in the District of "
+                   "Columbia.", "(also extends FISA surveillance powers)"),
 }
-REPLACED_TITLE_SUFFIX = " (text later replaced)"
+
+
+def split_title_mark(title: str) -> tuple[str, str]:
+    """A bill's title as DataService gives it -> (Congress.gov's name, the mark in front of it or '')."""
+    mark = next((mark for _, mark in TITLE_MARKS.values() if title.startswith(f"{mark} ")), "")
+    return title[len(mark) + 1:] if mark else title, mark
+
+
+def title_beside_vote(title: str, bill_id: str, day: str) -> str:
+    """The title for one dated vote. "(text replaced in ...)" marks the new text's name, which fits a vote on or
+    after the change, so there it stands alone. Every other mark stays."""
+    name, mark = split_title_mark(title)
+    changed = (TEXT_REPLACED.get(bill_id) or ("",))[0] or ""
+    return name if mark.startswith("(text replaced in ") and str(day or "")[:10] >= changed else title
 
 
 def render_bill_head(page: dict) -> str:
     """Story head: kicker with seals, the .bill-header h1, deck, outcome sentence and tally."""
-    title = str(page.get("title") or "")
+    title, _ = split_title_mark(str(page.get("title") or ""))    # the note below says what the mark says
     status = page.get("status") or {"text": "No final vote yet", "variant": "moving"}
     variant = "final" if status.get("variant") == "final" else "moving"
     displayable = bill_displayable(page)
@@ -2586,7 +2652,7 @@ def render_bill_head(page: dict) -> str:
         if capped:
             parts.append(_full_title(title))
     if page["bill_id"] in TEXT_REPLACED:
-        parts.append(f'<p class="note">{h(TEXT_REPLACED[page["bill_id"]])}</p>')
+        parts.append(f'<p class="note">{h(text_replaced_note(page))}</p>')
     head = page.get("head")
     if head:
         parts.append(f'<p class="outcome">{h(_head_outcome(head))}</p>')
@@ -2606,6 +2672,15 @@ def in_effect(page: dict) -> bool:
     if kind in ("hconres", "sconres"):  # both chambers can vote yes and still differ on the text
         return bool(page.get("adopted"))
     return kind in ("hres", "sres") and bool(status.get("variant") == "final" or page.get("adopted"))
+
+
+def _official_summary_age(page: dict) -> str:
+    """A sentence for an official summary of an earlier version (DataService._official_summary_before). Its
+    date is the day of the version it describes, not the day Congress.gov wrote it."""
+    if not page.get("official_summary_before"):
+        return ""
+    return (f" It describes the bill as of {h(format_date(page['official_summary_date']))}, "
+            f"before {h(page['official_summary_before'])}.")
 
 
 def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
@@ -2632,12 +2707,12 @@ def render_what_it_does(page: dict, ai_summaries_updated: str | None) -> str:
     else:
         official = page.get("official_summary")
         if page.get("summary_withheld"):
-            parts.append('<p class="note">We withheld our plain-English summary because it didn\'t pass our '
+            parts.append('<p class="note">We are withholding our plain-English summary until it passes our '
                          '<a href="/methodology#ai">accuracy checks</a>'
-                         f'{"; the official summary is below" if official else ""}.</p>')
+                         f'{"; the official summary is below" if official else ""}.{_official_summary_age(page)}</p>')
         else:
             parts.append('<p class="note">We haven\'t written a plain-English summary for this bill yet'
-                         f'{"; the official summary is below" if official else ""}.</p>')
+                         f'{"; the official summary is below" if official else ""}.{_official_summary_age(page)}</p>')
         if official:
             # T1.8 already chose the summary, skipped a title-only first paragraph and stripped
             # markup (first_paragraph_text); the renderer only escapes it.
@@ -2667,9 +2742,10 @@ def render_official_summary_slot(page: dict) -> str:
     if congress_url:
         noscript = (f'<noscript><p><a href="{h(congress_url)}" rel="noopener">'
                     "Read the full summary on Congress.gov →</a></p></noscript>")
+    age = _official_summary_age(page).strip()
     # Not class="official": that is T2.1's site-wide Lora type role.
     return ('<section class="section official-summary-section" aria-labelledby="official-h">'
-            '<h2 id="official-h">Official summary</h2>'
+            f'<h2 id="official-h">Official summary</h2>{f"""<p class="meta">{age}</p>""" if age else ""}'
             '<details class="official-full" data-summary-slot>'
             "<summary>Show the official summary</summary>"
             f'<div class="official-summary" id="official-summary-body"></div>{noscript}'

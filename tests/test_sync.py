@@ -1479,7 +1479,8 @@ async def test_fetch_bill_texts_backs_off_and_retries_on_429(tmp_path):
 
 @pytest.mark.asyncio
 async def test_fetch_bill_texts_stops_run_on_persistent_429(tmp_path):
-    """If 429s persist through retries, the run stops instead of hammering on."""
+    """If 429s persist through retries, no more texts are asked for. The lists come from another host, and
+    without its list a bill's summary is withheld for a week."""
     from sync import fetch_bill_texts
     _write_json(tmp_path / "bills.json", {"bills": [
         {"congress": 119, "type": "HR", "number": "1", "title": "A",
@@ -1497,8 +1498,25 @@ async def test_fetch_bill_texts_stops_run_on_persistent_429(tmp_path):
         count = await fetch_bill_texts(mock_client, tmp_path, rate_limit=0)
 
     assert count == 0
-    # The second bill was never attempted — the run aborted after persistent 429s
-    assert mock_client.get_bill_text.call_count == 1
+    # Three tries at the first bill's text and none at the second's (the mock has no fourth answer); both lists are kept.
+    assert mock_client.get_bill_text.call_count == 2
+    for bill in json.loads((tmp_path / "bills.json").read_text())["bills"]:
+        assert bill["textVersions"] == _text_listing()["textVersions"]
+
+
+@pytest.mark.asyncio
+async def test_fetch_bill_texts_keeps_the_newest_list_while_the_text_fails(tmp_path):
+    """Two weeks in a row the text can't be read. The second week's list has the Senate's amendment."""
+    from sync import fetch_bill_texts
+    _write_json(tmp_path / "bills.json", {"bills": [
+        {"congress": 119, "type": "HR", "number": "1", "title": "A", "textVersions": {"count": 1, "url": "x"}}]})
+    house = {"date": "2026-11-02", "type": "Engrossed in House", "formats": [{"type": "Formatted Text", "url": "https://example.test/t.htm"}]}
+    senate = {**house, "date": "2026-12-11", "type": "Engrossed Amendment Senate"}
+    for versions in ([house], [senate, house]):
+        mock_client = MagicMock()
+        mock_client.get_bill_text = AsyncMock(return_value={"textVersions": versions})
+        assert await fetch_bill_texts(mock_client, tmp_path, rate_limit=0) == 0     # not on congress.gov: never read
+        assert json.loads((tmp_path / "bills.json").read_text())["bills"][0]["textVersions"] == versions
 
 
 @pytest.mark.asyncio

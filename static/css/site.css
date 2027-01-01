@@ -183,7 +183,7 @@ a.person:hover .person-name, a.person-name:hover { color: var(--blue-dim); text-
 .person-seat { font-family: var(--font-ui); font-size: var(--t-ui); font-weight: 500; color: var(--ink-soft); }
 .person-signal { font-family: var(--font-ui); font-size: var(--t-ui); font-weight: 500; color: var(--ink); }
 .person-signal .chip { white-space: normal; }
-.person-signal .official { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.person-signal .official { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .person--split > .btn--secondary { grid-column: 1 / -1; justify-self: start; }
 .person--vacant { grid-template-columns: minmax(0, 1fr); }
 .party, .speaker-pick { font-family: var(--font-ui); font-size: var(--t-ui); font-weight: 600; color: var(--ink-soft); }

@@ -48,7 +48,7 @@ from app.render import current_congress, parse_threshold, plain_question, questi
 from app.services.cache import CacheService
 from app.services.congress_api import CongressAPIClient
 from app.services.data_service import (
-    _latest_official_summary, _parse_vote_date, roll_call_key, state_overview_payload,
+    _latest_official_summary, _official_summary_entry, _parse_vote_date, roll_call_key, state_overview_payload,
 )
 from app.services.senate_votes import SenateVoteService
 
@@ -691,6 +691,17 @@ def _bill_text_excerpt(bill: dict) -> str:
     return max(with_text, key=lambda v: v.get("date") or "").get("text", "")
 
 
+def _summary_text_date(bill: dict) -> str:
+    """The day of what the AI writer reads: the newest text whose body is on file (_bill_text_excerpt), else
+    the version the official summary describes; '' without either. A newer text can be on the list without its
+    body, so its day would be a claim the summary can't back. DataService withholds the summary while a
+    chamber has passed a text after this day."""
+    versions = bill.get("textVersions")
+    read = [str(v.get("date") or "")[:10] for v in (versions if isinstance(versions, list) else [])
+            if isinstance(v, dict) and v.get("text")]
+    return max(read) if read else str(_official_summary_entry(bill).get("actionDate") or "")[:10]
+
+
 # Bill text is fetched only from www.congress.gov (every formats[].url today), never from
 # whatever host an API response or a redirect names, and never more than 5 MB (F049).
 _BILL_TEXT_HOSTS = frozenset({"www.congress.gov", "congress.gov"})
@@ -716,9 +727,9 @@ async def fetch_bill_texts(client, output_dir: Path, rate_limit: float = 0.3, ma
     already carry text are skipped, so weekly runs only fetch new bills.
 
     www.congress.gov rate-limits aggressively from CI (July 4 sync failure):
-    429s back off and retry twice, persistent 429s end the run with progress
-    saved, and max_fetches caps a run so a backlog can't blow the CI step
-    timeout — the next run resumes where this one stopped.
+    429s back off and retry twice, persistent 429s end the downloads with progress
+    saved (the lists of texts are still read), and max_fetches caps a run so a
+    backlog can't blow the CI step timeout — the next run resumes where this one stopped.
 
     The URL must pass _is_bill_text_url before the request and again after redirects,
     and the body is read in chunks up to _BILL_TEXT_MAX_BYTES."""
@@ -732,7 +743,7 @@ async def fetch_bill_texts(client, output_dir: Path, rate_limit: float = 0.3, ma
     to_fetch = [b for b in bills if not _bill_text_excerpt(b)]
     print(f"  {len(to_fetch)} bills missing text (of {len(bills)})")
 
-    fetched = 0
+    fetched = listed = 0
     rate_limited_out = False
     for i, bill in enumerate(to_fetch):
         if max_fetches is not None and fetched >= max_fetches:
@@ -750,6 +761,12 @@ async def fetch_bill_texts(client, output_dir: Path, rate_limit: float = 0.3, ma
         versions = [v for v in versions if isinstance(v, dict)]
         if not versions:
             continue
+        if bill.get("textVersions") != versions:
+            # Kept even if the body below can't be read: DataService looks for newly passed texts in the list.
+            bill["textVersions"] = versions
+            listed += 1
+        if rate_limited_out:
+            continue    # the lists come from api.congress.gov, which still answers
         latest = max(versions, key=lambda v: v.get("date") or "")
         formats = latest.get("formats") or []
         url = next((f.get("url") for f in formats if f.get("type") == "Formatted Text"), None) \
@@ -791,8 +808,8 @@ async def fetch_bill_texts(client, output_dir: Path, rate_limit: float = 0.3, ma
                 print(f"    Error fetching text body for {congress}-{bt}-{bn}: {e}")
                 break
         if rate_limited_out:
-            print("  Persistent 429s from congress.gov — stopping this run; progress saved, next run resumes")
-            break
+            print("  Persistent 429s from congress.gov — no more texts this run, only the lists; next run resumes")
+            continue
         if body is None:
             continue
         # Unescape after stripping tags: an escaped "&lt;tag&gt;" in the text is content, not markup.
@@ -808,7 +825,7 @@ async def fetch_bill_texts(client, output_dir: Path, rate_limit: float = 0.3, ma
         if rate_limit:
             await asyncio.sleep(rate_limit)
 
-    if fetched:
+    if fetched or listed:
         _atomic_write_json(bills_path, bills_data)
     print(f"  Fetched text for {fetched} bills")
     return fetched
@@ -934,6 +951,7 @@ async def sync_bill_summaries(
             else:
                 stats["passed"] += 1
 
+            summary_data["text_date"] = _summary_text_date(bill)
             existing[key] = summary_data
             stats["total"] += 1
             grade_dist[result.best_grade.grade] = grade_dist.get(result.best_grade.grade, 0) + 1
@@ -2244,6 +2262,7 @@ async def _run_audit(anthropic_key: str | None) -> None:
                 regen_stats["passed"] += 1
                 print(f"    Fixed ({result.best_grade.grade})")
 
+            new_summary["text_date"] = _summary_text_date(bill)
             existing[key] = new_summary
             _atomic_write_json(summaries_path, existing)
 

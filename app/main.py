@@ -109,7 +109,11 @@ def _og_title(title: str) -> str:
     render.cut_words(text, n) can return n + 1 characters (the '…'), so the cut is at 89.
     """
     base = title.removesuffix(_TITLE_SUFFIX)
-    return base if len(base) <= _OG_TITLE_MAX else cut_words(base, _OG_TITLE_MAX - 1)
+    if len(base) <= _OG_TITLE_MAX:
+        return base
+    # A bill's mark (render.TITLE_MARKS) says why its name misleads, so the cut shortens the name before it.
+    mark = next((f" {mark}" for _, mark in render.TITLE_MARKS.values() if base.endswith(f" {mark}")), "")
+    return cut_words(base.removesuffix(mark), _OG_TITLE_MAX - 1 - len(mark)) + mark
 
 
 def _normalize_bill_params(congress, bill_type, number) -> tuple[int, str, int] | None:
@@ -539,13 +543,13 @@ def _bill_meta(page: dict) -> dict:
     official = page.get("title") or ""
     if bill_displayable(page):  # the same predicate as the page's H1 (T7.1)
         headline = page["one_liner"]
-    elif official.endswith(render.REPLACED_TITLE_SUFFIX):
-        headline = official     # a cut would drop the words that say the name is out of date
     else:
-        headline = cut_words(official, 70)
+        name, mark = render.split_title_mark(official)
+        headline = f"{cut_words(name, 70)} {mark}".strip()
     return {
         "title": f"{code} — {headline} | ClearVoting",
-        "description": render.TEXT_REPLACED.get(page.get("bill_id")) or official or headline,
+        "description": (render.text_replaced_note(page) if page.get("bill_id") in render.TEXT_REPLACED
+                        else official or headline),
         "og_type": "article",
         "url": f"{SITE_URL}/bill?congress={page['congress']}&type={page['bill_type']}&number={page['number']}",
         "image": _og_image("bill"),
